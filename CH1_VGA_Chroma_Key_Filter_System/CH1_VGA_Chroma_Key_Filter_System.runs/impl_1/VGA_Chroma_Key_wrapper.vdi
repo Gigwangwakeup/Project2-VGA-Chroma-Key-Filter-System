@@ -1,0 +1,202 @@
+#-----------------------------------------------------------
+# Vivado v2020.2 (64-bit)
+# SW Build 3064766 on Wed Nov 18 09:12:45 MST 2020
+# IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
+# Start of session at: Tue Dec 15 21:41:40 2026
+# Process ID: 56676
+# Current directory: D:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.runs/impl_1
+# Command line: vivado.exe -log VGA_Chroma_Key_wrapper.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source VGA_Chroma_Key_wrapper.tcl -notrace
+# Log file: D:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.runs/impl_1/VGA_Chroma_Key_wrapper.vdi
+# Journal file: D:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.runs/impl_1\vivado.jou
+#-----------------------------------------------------------
+source VGA_Chroma_Key_wrapper.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'd:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2020.2/data/ip'.
+WARNING: [IP_Flow 19-4995] The host OS only allows 260 characters in a normal path. The IP cache path is more than 80 characters. If you experience issues with IP caching, please consider changing the IP cache to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter. 
+Current IP cache path is D:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.cache/ip 
+Command: link_design -top VGA_Chroma_Key_wrapper -part xc7a35tcpg236-1
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.163 . Memory (MB): peak = 1106.039 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 390 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2020.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_microblaze_0_0/VGA_Chroma_Key_microblaze_0_0.xdc] for cell 'VGA_Chroma_Key_i/microblaze_0/U0'
+Finished Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_microblaze_0_0/VGA_Chroma_Key_microblaze_0_0.xdc] for cell 'VGA_Chroma_Key_i/microblaze_0/U0'
+Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_0_0/VGA_Chroma_Key_axi_uartlite_0_0_board.xdc] for cell 'VGA_Chroma_Key_i/axi_uartlite_Mobile/U0'
+Finished Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_0_0/VGA_Chroma_Key_axi_uartlite_0_0_board.xdc] for cell 'VGA_Chroma_Key_i/axi_uartlite_Mobile/U0'
+Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_0_0/VGA_Chroma_Key_axi_uartlite_0_0.xdc] for cell 'VGA_Chroma_Key_i/axi_uartlite_Mobile/U0'
+Finished Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_0_0/VGA_Chroma_Key_axi_uartlite_0_0.xdc] for cell 'VGA_Chroma_Key_i/axi_uartlite_Mobile/U0'
+Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_clk_wiz_0/VGA_Chroma_Key_clk_wiz_0_board.xdc] for cell 'VGA_Chroma_Key_i/clk_wiz/inst'
+Finished Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_clk_wiz_0/VGA_Chroma_Key_clk_wiz_0_board.xdc] for cell 'VGA_Chroma_Key_i/clk_wiz/inst'
+Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_clk_wiz_0/VGA_Chroma_Key_clk_wiz_0.xdc] for cell 'VGA_Chroma_Key_i/clk_wiz/inst'
+INFO: [Timing 38-35] Done setting XDC timing constraints. [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_clk_wiz_0/VGA_Chroma_Key_clk_wiz_0.xdc:57]
+INFO: [Timing 38-2] Deriving generated clocks [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_clk_wiz_0/VGA_Chroma_Key_clk_wiz_0.xdc:57]
+get_clocks: Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 1505.773 ; gain = 399.734
+Finished Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_clk_wiz_0/VGA_Chroma_Key_clk_wiz_0.xdc] for cell 'VGA_Chroma_Key_i/clk_wiz/inst'
+Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_microblaze_0_axi_intc_0/VGA_Chroma_Key_microblaze_0_axi_intc_0.xdc] for cell 'VGA_Chroma_Key_i/microblaze_0_axi_intc/U0'
+Finished Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_microblaze_0_axi_intc_0/VGA_Chroma_Key_microblaze_0_axi_intc_0.xdc] for cell 'VGA_Chroma_Key_i/microblaze_0_axi_intc/U0'
+Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_mdm_1_0/VGA_Chroma_Key_mdm_1_0.xdc] for cell 'VGA_Chroma_Key_i/mdm_1/U0'
+Finished Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_mdm_1_0/VGA_Chroma_Key_mdm_1_0.xdc] for cell 'VGA_Chroma_Key_i/mdm_1/U0'
+Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_rst_clk_wiz_100M_0/VGA_Chroma_Key_rst_clk_wiz_100M_0_board.xdc] for cell 'VGA_Chroma_Key_i/rst_clk_wiz_100M/U0'
+Finished Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_rst_clk_wiz_100M_0/VGA_Chroma_Key_rst_clk_wiz_100M_0_board.xdc] for cell 'VGA_Chroma_Key_i/rst_clk_wiz_100M/U0'
+Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_rst_clk_wiz_100M_0/VGA_Chroma_Key_rst_clk_wiz_100M_0.xdc] for cell 'VGA_Chroma_Key_i/rst_clk_wiz_100M/U0'
+Finished Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_rst_clk_wiz_100M_0/VGA_Chroma_Key_rst_clk_wiz_100M_0.xdc] for cell 'VGA_Chroma_Key_i/rst_clk_wiz_100M/U0'
+Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_1_0/VGA_Chroma_Key_axi_uartlite_1_0_board.xdc] for cell 'VGA_Chroma_Key_i/axi_uartlite_PC/U0'
+Finished Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_1_0/VGA_Chroma_Key_axi_uartlite_1_0_board.xdc] for cell 'VGA_Chroma_Key_i/axi_uartlite_PC/U0'
+Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_1_0/VGA_Chroma_Key_axi_uartlite_1_0.xdc] for cell 'VGA_Chroma_Key_i/axi_uartlite_PC/U0'
+Finished Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_1_0/VGA_Chroma_Key_axi_uartlite_1_0.xdc] for cell 'VGA_Chroma_Key_i/axi_uartlite_PC/U0'
+Parsing XDC File [D:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/Chroma_Key_Filter.xdc]
+Finished Parsing XDC File [D:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/Chroma_Key_Filter.xdc]
+Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_microblaze_0_axi_intc_0/VGA_Chroma_Key_microblaze_0_axi_intc_0_clocks.xdc] for cell 'VGA_Chroma_Key_i/microblaze_0_axi_intc/U0'
+Finished Parsing XDC File [d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_microblaze_0_axi_intc_0/VGA_Chroma_Key_microblaze_0_axi_intc_0_clocks.xdc] for cell 'VGA_Chroma_Key_i/microblaze_0_axi_intc/U0'
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Generating merged BMM file for the design top 'VGA_Chroma_Key_wrapper'...
+INFO: [Memdata 28-144] Successfully populated the BRAM INIT strings from the following elf files: d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_microblaze_0_0/data/mb_bootloop_le.elf 
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1505.773 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 164 instances were transformed.
+  LUT6_2 => LUT6_2 (LUT5, LUT6): 80 instances
+  RAM128X1S => RAM128X1S (MUXF7, RAMS64E(x2)): 12 instances
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 32 instances
+  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 24 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 16 instances
+
+13 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:18 ; elapsed = 00:00:22 . Memory (MB): peak = 1505.773 ; gain = 399.734
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a35t'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 1505.773 ; gain = 0.000
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [Timing 38-2] Deriving generated clocks
+Ending Cache Timing Information Task | Checksum: 180bfda83
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.409 . Memory (MB): peak = 1524.812 ; gain = 19.039
+
+Starting Logic Optimization Task
+
+Phase 1 Retarget
+INFO: [Opt 31-138] Pushed 2 inverter(s) to 2 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 1 Retarget | Checksum: 1842c900a
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.701 . Memory (MB): peak = 1726.703 ; gain = 0.000
+INFO: [Opt 31-389] Phase Retarget created 7 cells and removed 60 cells
+INFO: [Opt 31-1021] In phase Retarget, 4 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 2 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 2 Constant propagation | Checksum: 1960016f7
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.789 . Memory (MB): peak = 1726.703 ; gain = 0.000
+INFO: [Opt 31-389] Phase Constant propagation created 5 cells and removed 22 cells
+INFO: [Opt 31-1021] In phase Constant propagation, 1 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 3 Sweep
+Phase 3 Sweep | Checksum: 10c9b1228
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1726.703 ; gain = 0.000
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 20 cells
+INFO: [Opt 31-1021] In phase Sweep, 1 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 4 BUFG optimization
+INFO: [Opt 31-194] Inserted BUFG VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG_inst to drive 40 load(s) on clock net VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG
+INFO: [Opt 31-193] Inserted 1 BUFG(s) on clock nets
+Phase 4 BUFG optimization | Checksum: 176eb7cb9
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1726.703 ; gain = 0.000
+INFO: [Opt 31-662] Phase BUFG optimization created 1 cells of which 1 are BUFGs and removed 0 cells.
+
+Phase 5 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 5 Shift Register Optimization | Checksum: 176eb7cb9
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1726.703 ; gain = 0.000
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 6 Post Processing Netlist
+Phase 6 Post Processing Netlist | Checksum: 176eb7cb9
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1726.703 ; gain = 0.000
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+INFO: [Opt 31-1021] In phase Post Processing Netlist, 1 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |               7  |              60  |                                              4  |
+|  Constant propagation         |               5  |              22  |                                              1  |
+|  Sweep                        |               0  |              20  |                                              1  |
+|  BUFG optimization            |               1  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                              1  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.014 . Memory (MB): peak = 1726.703 ; gain = 0.000
+Ending Logic Optimization Task | Checksum: 19697283e
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 1726.703 ; gain = 0.000
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+INFO: [Pwropt 34-9] Applying IDT optimizations ...
+INFO: [Pwropt 34-10] Applying ODC optimizations ...
+
+Finished Running Vector-less Activity Propagation
+
+
+Starting PowerOpt Patch Enables Task
+INFO: [Pwropt 34-162] WRITE_MODE attribute of 0 BRAM(s) out of a total of 17 has been updated to save power. Run report_power_opt to get a complete listing of the BRAMs updated.
+INFO: [Pwropt 34-201] Structural ODC has moved 0 WE to EN ports
+Number of BRAM Ports augmented: 1 newly gated: 12 Total Ports: 34
+Ending PowerOpt Patch Enables Task | Checksum: 12b439452
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.122 . Memory (MB): peak = 1902.246 ; gain = 0.000
+Ending Power Optimization Task | Checksum: 12b439452
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 1902.246 ; gain = 175.543
+
+Starting Final Cleanup Task
+
+Starting Logic Optimization Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Logic Optimization Task | Checksum: 1cacc94dd
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.840 . Memory (MB): peak = 1902.246 ; gain = 0.000
+Ending Final Cleanup Task | Checksum: 1cacc94dd
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 1902.246 ; gain = 0.000
+
+Starting Netlist Obfuscation Task
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1902.246 ; gain = 0.000
+Ending Netlist Obfuscation Task | Checksum: 1cacc94dd
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1902.246 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+43 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:15 ; elapsed = 00:00:12 . Memory (MB): peak = 1902.246 ; gain = 396.473
+INFO: [Timing 38-35] Done setting XDC timing constraints.
