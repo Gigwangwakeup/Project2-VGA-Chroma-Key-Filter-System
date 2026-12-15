@@ -1,0 +1,12 @@
+vhdl xil_defaultlib  \
+"../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_microblaze_0_0/sim/VGA_Chroma_Key_microblaze_0_0.vhd" \
+"../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_0_0/sim/VGA_Chroma_Key_axi_uartlite_0_0.vhd" \
+"../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_dlmb_v10_0/sim/VGA_Chroma_Key_dlmb_v10_0.vhd" \
+"../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_ilmb_v10_0/sim/VGA_Chroma_Key_ilmb_v10_0.vhd" \
+"../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_dlmb_bram_if_cntlr_0/sim/VGA_Chroma_Key_dlmb_bram_if_cntlr_0.vhd" \
+"../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_ilmb_bram_if_cntlr_0/sim/VGA_Chroma_Key_ilmb_bram_if_cntlr_0.vhd" \
+"../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_microblaze_0_axi_intc_0/sim/VGA_Chroma_Key_microblaze_0_axi_intc_0.vhd" \
+"../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_mdm_1_0/sim/VGA_Chroma_Key_mdm_1_0.vhd" \
+"../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_rst_clk_wiz_100M_0/sim/VGA_Chroma_Key_rst_clk_wiz_100M_0.vhd" \
+
+nosort
