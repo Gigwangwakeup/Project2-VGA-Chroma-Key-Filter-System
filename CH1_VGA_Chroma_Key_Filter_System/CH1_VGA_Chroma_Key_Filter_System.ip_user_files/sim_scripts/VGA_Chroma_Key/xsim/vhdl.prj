@@ -8,5 +8,6 @@ vhdl xil_defaultlib  \
 "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_microblaze_0_axi_intc_0/sim/VGA_Chroma_Key_microblaze_0_axi_intc_0.vhd" \
 "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_mdm_1_0/sim/VGA_Chroma_Key_mdm_1_0.vhd" \
 "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_rst_clk_wiz_100M_0/sim/VGA_Chroma_Key_rst_clk_wiz_100M_0.vhd" \
+"../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_1_0/sim/VGA_Chroma_Key_axi_uartlite_1_0.vhd" \
 
 nosort

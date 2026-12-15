@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x82E2A8302012B663",
+      "boundary_crc": "0xB911BEB80E057A2D",
       "device": "xc7a35tcpg236-1",
       "gen_directory": "../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key",
       "name": "VGA_Chroma_Key",
@@ -12,7 +12,7 @@
     },
     "design_tree": {
       "microblaze_0": "",
-      "axi_uartlite_0": "",
+      "axi_uartlite_Mobile": "",
       "clk_wiz": "",
       "microblaze_0_local_memory": {
         "dlmb_v10": "",
@@ -26,16 +26,18 @@
         "s00_couplers": {},
         "m00_couplers": {},
         "m01_couplers": {},
-        "m02_couplers": {}
+        "m02_couplers": {},
+        "m03_couplers": {}
       },
       "microblaze_0_axi_intc": "",
       "microblaze_0_xlconcat": "",
       "mdm_1": "",
       "rst_clk_wiz_100M": "",
+      "axi_uartlite_PC": "",
       "VGA_OV7670_0": ""
     },
     "interface_ports": {
-      "usb_uart": {
+      "usb_uart_0": {
         "mode": "Master",
         "vlnv": "xilinx.com:interface:uart_rtl:1.0"
       }
@@ -78,7 +80,7 @@
         "direction": "I",
         "parameters": {
           "CLK_DOMAIN": {
-            "value": "VGA_Chroma_Key_i_cam_clk_0",
+            "value": "VGA_Chroma_Key_i_cam_clk",
             "value_src": "default"
           },
           "FREQ_HZ": {
@@ -160,6 +162,31 @@
             "value_src": "default"
           }
         }
+      },
+      "o_tx": {
+        "type": "data",
+        "direction": "O",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      },
+      "i_rx": {
+        "type": "data",
+        "direction": "I",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      },
+      "i_mode_sw": {
+        "direction": "I",
+        "left": "3",
+        "right": "0"
       }
     },
     "components": {
@@ -234,17 +261,17 @@
           }
         }
       },
-      "axi_uartlite_0": {
+      "axi_uartlite_Mobile": {
         "vlnv": "xilinx.com:ip:axi_uartlite:2.0",
         "xci_name": "VGA_Chroma_Key_axi_uartlite_0_0",
         "xci_path": "ip\\VGA_Chroma_Key_axi_uartlite_0_0\\VGA_Chroma_Key_axi_uartlite_0_0.xci",
-        "inst_hier_path": "axi_uartlite_0",
+        "inst_hier_path": "axi_uartlite_Mobile",
         "parameters": {
           "C_BAUDRATE": {
             "value": "115200"
           },
           "UARTLITE_BOARD_INTERFACE": {
-            "value": "usb_uart"
+            "value": "Custom"
           },
           "USE_BOARD_FLOW": {
             "value": "true"
@@ -257,6 +284,12 @@
         "xci_path": "ip\\VGA_Chroma_Key_clk_wiz_0\\VGA_Chroma_Key_clk_wiz_0.xci",
         "inst_hier_path": "clk_wiz",
         "parameters": {
+          "CLKOUT1_JITTER": {
+            "value": "151.636"
+          },
+          "CLKOUT1_REQUESTED_OUT_FREQ": {
+            "value": "50"
+          },
           "CLKOUT2_JITTER": {
             "value": "175.402"
           },
@@ -271,6 +304,9 @@
           },
           "CLK_IN1_BOARD_INTERFACE": {
             "value": "sys_clock"
+          },
+          "MMCM_CLKOUT0_DIVIDE_F": {
+            "value": "20.000"
           },
           "MMCM_CLKOUT1_DIVIDE": {
             "value": "40"
@@ -384,30 +420,6 @@
           }
         },
         "interface_nets": {
-          "microblaze_0_ilmb": {
-            "interface_ports": [
-              "ILMB",
-              "ilmb_v10/LMB_M"
-            ]
-          },
-          "microblaze_0_ilmb_cntlr": {
-            "interface_ports": [
-              "ilmb_bram_if_cntlr/BRAM_PORT",
-              "lmb_bram/BRAM_PORTB"
-            ]
-          },
-          "microblaze_0_ilmb_bus": {
-            "interface_ports": [
-              "ilmb_v10/LMB_Sl_0",
-              "ilmb_bram_if_cntlr/SLMB"
-            ]
-          },
-          "microblaze_0_dlmb": {
-            "interface_ports": [
-              "DLMB",
-              "dlmb_v10/LMB_M"
-            ]
-          },
           "microblaze_0_dlmb_cntlr": {
             "interface_ports": [
               "dlmb_bram_if_cntlr/BRAM_PORT",
@@ -418,6 +430,30 @@
             "interface_ports": [
               "dlmb_v10/LMB_Sl_0",
               "dlmb_bram_if_cntlr/SLMB"
+            ]
+          },
+          "microblaze_0_ilmb": {
+            "interface_ports": [
+              "ILMB",
+              "ilmb_v10/LMB_M"
+            ]
+          },
+          "microblaze_0_ilmb_bus": {
+            "interface_ports": [
+              "ilmb_v10/LMB_Sl_0",
+              "ilmb_bram_if_cntlr/SLMB"
+            ]
+          },
+          "microblaze_0_ilmb_cntlr": {
+            "interface_ports": [
+              "ilmb_bram_if_cntlr/BRAM_PORT",
+              "lmb_bram/BRAM_PORTB"
+            ]
+          },
+          "microblaze_0_dlmb": {
+            "interface_ports": [
+              "DLMB",
+              "dlmb_v10/LMB_M"
             ]
           }
         },
@@ -449,7 +485,7 @@
         "xci_name": "VGA_Chroma_Key_microblaze_0_axi_periph_0",
         "parameters": {
           "NUM_MI": {
-            "value": "3"
+            "value": "4"
           }
         },
         "interface_ports": {
@@ -466,6 +502,10 @@
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
           },
           "M02_AXI": {
+            "mode": "Master",
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+          },
+          "M03_AXI": {
             "mode": "Master",
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
           }
@@ -547,6 +587,22 @@
           "M02_ARESETN": {
             "type": "rst",
             "direction": "I"
+          },
+          "M03_ACLK": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_BUSIF": {
+                "value": "M03_AXI"
+              },
+              "ASSOCIATED_RESET": {
+                "value": "M03_ARESETN"
+              }
+            }
+          },
+          "M03_ARESETN": {
+            "type": "rst",
+            "direction": "I"
           }
         },
         "components": {
@@ -557,7 +613,7 @@
             "inst_hier_path": "microblaze_0_axi_periph/xbar",
             "parameters": {
               "NUM_MI": {
-                "value": "3"
+                "value": "4"
               },
               "NUM_SI": {
                 "value": "1"
@@ -572,7 +628,8 @@
                 "bridges": [
                   "M00_AXI",
                   "M01_AXI",
-                  "M02_AXI"
+                  "M02_AXI",
+                  "M03_AXI"
                 ]
               }
             }
@@ -792,6 +849,60 @@
                 ]
               }
             }
+          },
+          "m03_couplers": {
+            "interface_ports": {
+              "M_AXI": {
+                "mode": "Master",
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+              },
+              "S_AXI": {
+                "mode": "Slave",
+                "vlnv": "xilinx.com:interface:aximm_rtl:1.0"
+              }
+            },
+            "ports": {
+              "M_ACLK": {
+                "type": "clk",
+                "direction": "I",
+                "parameters": {
+                  "ASSOCIATED_BUSIF": {
+                    "value": "M_AXI"
+                  },
+                  "ASSOCIATED_RESET": {
+                    "value": "M_ARESETN"
+                  }
+                }
+              },
+              "M_ARESETN": {
+                "type": "rst",
+                "direction": "I"
+              },
+              "S_ACLK": {
+                "type": "clk",
+                "direction": "I",
+                "parameters": {
+                  "ASSOCIATED_BUSIF": {
+                    "value": "S_AXI"
+                  },
+                  "ASSOCIATED_RESET": {
+                    "value": "S_ARESETN"
+                  }
+                }
+              },
+              "S_ARESETN": {
+                "type": "rst",
+                "direction": "I"
+              }
+            },
+            "interface_nets": {
+              "m03_couplers_to_m03_couplers": {
+                "interface_ports": [
+                  "S_AXI",
+                  "M_AXI"
+                ]
+              }
+            }
           }
         },
         "interface_nets": {
@@ -799,18 +910,6 @@
             "interface_ports": [
               "S00_AXI",
               "s00_couplers/S_AXI"
-            ]
-          },
-          "m01_couplers_to_microblaze_0_axi_periph": {
-            "interface_ports": [
-              "M01_AXI",
-              "m01_couplers/M_AXI"
-            ]
-          },
-          "xbar_to_m00_couplers": {
-            "interface_ports": [
-              "xbar/M00_AXI",
-              "m00_couplers/S_AXI"
             ]
           },
           "m00_couplers_to_microblaze_0_axi_periph": {
@@ -825,10 +924,22 @@
               "xbar/S00_AXI"
             ]
           },
-          "xbar_to_m02_couplers": {
+          "xbar_to_m00_couplers": {
             "interface_ports": [
-              "xbar/M02_AXI",
-              "m02_couplers/S_AXI"
+              "xbar/M00_AXI",
+              "m00_couplers/S_AXI"
+            ]
+          },
+          "m01_couplers_to_microblaze_0_axi_periph": {
+            "interface_ports": [
+              "M01_AXI",
+              "m01_couplers/M_AXI"
+            ]
+          },
+          "xbar_to_m01_couplers": {
+            "interface_ports": [
+              "xbar/M01_AXI",
+              "m01_couplers/S_AXI"
             ]
           },
           "m02_couplers_to_microblaze_0_axi_periph": {
@@ -837,10 +948,22 @@
               "m02_couplers/M_AXI"
             ]
           },
-          "xbar_to_m01_couplers": {
+          "xbar_to_m03_couplers": {
             "interface_ports": [
-              "xbar/M01_AXI",
-              "m01_couplers/S_AXI"
+              "xbar/M03_AXI",
+              "m03_couplers/S_AXI"
+            ]
+          },
+          "m03_couplers_to_microblaze_0_axi_periph": {
+            "interface_ports": [
+              "M03_AXI",
+              "m03_couplers/M_AXI"
+            ]
+          },
+          "xbar_to_m02_couplers": {
+            "interface_ports": [
+              "xbar/M02_AXI",
+              "m02_couplers/S_AXI"
             ]
           }
         },
@@ -854,9 +977,11 @@
               "m00_couplers/M_ACLK",
               "m01_couplers/M_ACLK",
               "m02_couplers/M_ACLK",
+              "m03_couplers/M_ACLK",
               "m00_couplers/S_ACLK",
               "m01_couplers/S_ACLK",
-              "m02_couplers/S_ACLK"
+              "m02_couplers/S_ACLK",
+              "m03_couplers/S_ACLK"
             ]
           },
           "microblaze_0_axi_periph_ARESETN_net": {
@@ -868,9 +993,11 @@
               "m00_couplers/M_ARESETN",
               "m01_couplers/M_ARESETN",
               "m02_couplers/M_ARESETN",
+              "m03_couplers/M_ARESETN",
               "m00_couplers/S_ARESETN",
               "m01_couplers/S_ARESETN",
-              "m02_couplers/S_ARESETN"
+              "m02_couplers/S_ARESETN",
+              "m03_couplers/S_ARESETN"
             ]
           }
         }
@@ -912,6 +1039,20 @@
           }
         }
       },
+      "axi_uartlite_PC": {
+        "vlnv": "xilinx.com:ip:axi_uartlite:2.0",
+        "xci_name": "VGA_Chroma_Key_axi_uartlite_1_0",
+        "xci_path": "ip\\VGA_Chroma_Key_axi_uartlite_1_0\\VGA_Chroma_Key_axi_uartlite_1_0.xci",
+        "inst_hier_path": "axi_uartlite_PC",
+        "parameters": {
+          "UARTLITE_BOARD_INTERFACE": {
+            "value": "usb_uart"
+          },
+          "USE_BOARD_FLOW": {
+            "value": "true"
+          }
+        }
+      },
       "VGA_OV7670_0": {
         "vlnv": "xilinx.com:user:VGA_OV7670:1.0",
         "xci_name": "VGA_Chroma_Key_VGA_OV7670_0_0",
@@ -920,10 +1061,10 @@
       }
     },
     "interface_nets": {
-      "axi_uartlite_0_UART": {
+      "microblaze_0_axi_periph_M03_AXI": {
         "interface_ports": [
-          "usb_uart",
-          "axi_uartlite_0/UART"
+          "microblaze_0_axi_periph/M03_AXI",
+          "axi_uartlite_PC/S_AXI"
         ]
       },
       "microblaze_0_ilmb_1": {
@@ -932,16 +1073,16 @@
           "microblaze_0_local_memory/ILMB"
         ]
       },
+      "microblaze_0_debug": {
+        "interface_ports": [
+          "mdm_1/MBDEBUG_0",
+          "microblaze_0/DEBUG"
+        ]
+      },
       "microblaze_0_axi_dp": {
         "interface_ports": [
           "microblaze_0_axi_periph/S00_AXI",
           "microblaze_0/M_AXI_DP"
-        ]
-      },
-      "microblaze_0_dlmb_1": {
-        "interface_ports": [
-          "microblaze_0/DLMB",
-          "microblaze_0_local_memory/DLMB"
         ]
       },
       "microblaze_0_intc_axi": {
@@ -956,22 +1097,28 @@
           "microblaze_0/INTERRUPT"
         ]
       },
-      "microblaze_0_debug": {
+      "microblaze_0_axi_periph_M01_AXI": {
         "interface_ports": [
-          "mdm_1/MBDEBUG_0",
-          "microblaze_0/DEBUG"
+          "microblaze_0_axi_periph/M01_AXI",
+          "VGA_OV7670_0/S00_AXI"
         ]
       },
       "microblaze_0_axi_periph_M02_AXI": {
         "interface_ports": [
           "microblaze_0_axi_periph/M02_AXI",
-          "axi_uartlite_0/S_AXI"
+          "axi_uartlite_Mobile/S_AXI"
         ]
       },
-      "microblaze_0_axi_periph_M01_AXI": {
+      "microblaze_0_dlmb_1": {
         "interface_ports": [
-          "microblaze_0_axi_periph/M01_AXI",
-          "VGA_OV7670_0/S00_AXI"
+          "microblaze_0/DLMB",
+          "microblaze_0_local_memory/DLMB"
+        ]
+      },
+      "axi_uartlite_1_UART": {
+        "interface_ports": [
+          "usb_uart_0",
+          "axi_uartlite_PC/UART"
         ]
       }
     },
@@ -1008,9 +1155,11 @@
           "microblaze_0_axi_periph/S00_ARESETN",
           "microblaze_0_axi_periph/M00_ARESETN",
           "microblaze_0_axi_intc/s_axi_aresetn",
-          "axi_uartlite_0/s_axi_aresetn",
+          "axi_uartlite_Mobile/s_axi_aresetn",
           "microblaze_0_axi_periph/M02_ARESETN",
           "microblaze_0_axi_periph/M01_ARESETN",
+          "axi_uartlite_PC/s_axi_aresetn",
+          "microblaze_0_axi_periph/M03_ARESETN",
           "VGA_OV7670_0/s00_axi_aresetn"
         ]
       },
@@ -1031,10 +1180,12 @@
           "microblaze_0_axi_intc/processor_clk",
           "microblaze_0_local_memory/LMB_Clk",
           "rst_clk_wiz_100M/slowest_sync_clk",
-          "axi_uartlite_0/s_axi_aclk",
+          "axi_uartlite_Mobile/s_axi_aclk",
           "microblaze_0_axi_periph/M02_ACLK",
-          "VGA_OV7670_0/s00_axi_aclk",
-          "microblaze_0_axi_periph/M01_ACLK"
+          "microblaze_0_axi_periph/M01_ACLK",
+          "axi_uartlite_PC/s_axi_aclk",
+          "microblaze_0_axi_periph/M03_ACLK",
+          "VGA_OV7670_0/s00_axi_aclk"
         ]
       },
       "i_cam_data_0_1": {
@@ -1109,6 +1260,36 @@
           "clk_wiz/clk_out2",
           "o_clk_25"
         ]
+      },
+      "axi_uartlite_0_interrupt": {
+        "ports": [
+          "axi_uartlite_Mobile/interrupt",
+          "microblaze_0_xlconcat/In0"
+        ]
+      },
+      "axi_uartlite_1_interrupt": {
+        "ports": [
+          "axi_uartlite_PC/interrupt",
+          "microblaze_0_xlconcat/In1"
+        ]
+      },
+      "axi_uartlite_PC_tx": {
+        "ports": [
+          "axi_uartlite_Mobile/tx",
+          "o_tx"
+        ]
+      },
+      "i_rx_1": {
+        "ports": [
+          "i_rx",
+          "axi_uartlite_Mobile/rx"
+        ]
+      },
+      "i_mode_sw_0_1": {
+        "ports": [
+          "i_mode_sw",
+          "VGA_OV7670_0/i_mode_sw"
+        ]
       }
     },
     "addressing": {
@@ -1122,14 +1303,19 @@
                 "range": "64K"
               },
               "SEG_axi_uartlite_0_Reg": {
-                "address_block": "/axi_uartlite_0/S_AXI/Reg",
+                "address_block": "/axi_uartlite_Mobile/S_AXI/Reg",
                 "offset": "0x40600000",
+                "range": "64K"
+              },
+              "SEG_axi_uartlite_1_Reg": {
+                "address_block": "/axi_uartlite_PC/S_AXI/Reg",
+                "offset": "0x40610000",
                 "range": "64K"
               },
               "SEG_dlmb_bram_if_cntlr_Mem": {
                 "address_block": "/microblaze_0_local_memory/dlmb_bram_if_cntlr/SLMB/Mem",
                 "offset": "0x00000000",
-                "range": "64K"
+                "range": "16K"
               },
               "SEG_microblaze_0_axi_intc_Reg": {
                 "address_block": "/microblaze_0_axi_intc/S_AXI/Reg",
@@ -1143,7 +1329,7 @@
               "SEG_ilmb_bram_if_cntlr_Mem": {
                 "address_block": "/microblaze_0_local_memory/ilmb_bram_if_cntlr/SLMB/Mem",
                 "offset": "0x00000000",
-                "range": "64K"
+                "range": "16K"
               }
             }
           }

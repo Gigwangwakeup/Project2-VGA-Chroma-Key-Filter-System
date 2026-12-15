@@ -70,6 +70,8 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "synth_1" START { ROLLUP_AUTO }
+set_param chipscope.maxJobs 4
+set_param xicom.use_bs_reader 1
 set_msg_config -id {Common 17-41} -limit 10000000
 set_msg_config -id {HDL-1065} -limit 10000
 OPTRACE "Creating in-memory project" START { }
@@ -110,6 +112,9 @@ set_property used_in_implementation false [get_files -all d:/github/Project2-VGA
 set_property used_in_implementation false [get_files -all d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_rst_clk_wiz_100M_0/VGA_Chroma_Key_rst_clk_wiz_100M_0_board.xdc]
 set_property used_in_implementation false [get_files -all d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_rst_clk_wiz_100M_0/VGA_Chroma_Key_rst_clk_wiz_100M_0.xdc]
 set_property used_in_implementation false [get_files -all d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_xbar_0/VGA_Chroma_Key_xbar_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_1_0/VGA_Chroma_Key_axi_uartlite_1_0_board.xdc]
+set_property used_in_implementation false [get_files -all d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_1_0/VGA_Chroma_Key_axi_uartlite_1_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_1_0/VGA_Chroma_Key_axi_uartlite_1_0.xdc]
 set_property used_in_implementation false [get_files -all d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/VGA_Chroma_Key_ooc.xdc]
 set_property used_in_implementation false [get_files -all d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_microblaze_0_0/data/mb_bootloop_le.elf]
 

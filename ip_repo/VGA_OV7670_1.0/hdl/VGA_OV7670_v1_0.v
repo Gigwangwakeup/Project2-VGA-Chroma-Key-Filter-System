@@ -13,6 +13,7 @@ module VGA_OV7670_v1_0 #(
     parameter integer C_S00_AXI_ADDR_WIDTH = 4
 ) (
     // Users to add ports here
+    input wire [3:0] i_mode_sw,
     // external port(OV7670)       	
     // output logic       o_clk_25,
     input  wire       i_cam_clk,
@@ -54,7 +55,7 @@ module VGA_OV7670_v1_0 #(
     input  wire                                  s00_axi_rready
 );
     // my code begin
-    wire [3:0] w_filter_sel;
+    // wire [3:0] w_filter_sel;
     // my code end
 
     // Instantiation of Axi Bus Interface S00_AXI
@@ -63,7 +64,7 @@ module VGA_OV7670_v1_0 #(
         .C_S_AXI_ADDR_WIDTH(C_S00_AXI_ADDR_WIDTH)
     ) VGA_OV7670_v1_0_S00_AXI_inst (
         // my code begin
-        .o_filter_sel (w_filter_sel),
+        .o_filter_sel (),
         // my code end
         .S_AXI_ACLK   (s00_axi_aclk),
         .S_AXI_ARESETN(s00_axi_aresetn),
@@ -94,7 +95,7 @@ module VGA_OV7670_v1_0 #(
         .i_clk       (s00_axi_aclk),
         .i_rst       (s00_axi_aresetn),
         // sw
-        .i_mode_sw   (w_filter_sel),
+        .i_mode_sw   (i_mode_sw),
         // external port(OV7670)
         // output logic       o_clk_25,
         .i_cam_clk   (i_cam_clk),

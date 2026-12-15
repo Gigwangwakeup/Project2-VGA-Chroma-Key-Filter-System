@@ -6,13 +6,13 @@
   "C:/Xilinx/Vivado/2020.2/data/ip/xpm/xpm_VCOMP.vhd" \
 -endlib
 -makelib ies_lib/xil_defaultlib \
-  "../../../bd/VGA_Chroma_Key/ipshared/6e0b/hdl/VGA_OV7670_v1_0_S00_AXI.v" \
+  "../../../bd/VGA_Chroma_Key/ipshared/06a8/hdl/VGA_OV7670_v1_0_S00_AXI.v" \
 -endlib
 -makelib ies_lib/xil_defaultlib -sv \
-  "../../../bd/VGA_Chroma_Key/ipshared/6e0b/hdl/VGA_OV7670_top.sv" \
+  "../../../bd/VGA_Chroma_Key/ipshared/06a8/hdl/VGA_OV7670_top.sv" \
 -endlib
 -makelib ies_lib/xil_defaultlib \
-  "../../../bd/VGA_Chroma_Key/ipshared/6e0b/hdl/VGA_OV7670_v1_0.v" \
+  "../../../bd/VGA_Chroma_Key/ipshared/06a8/hdl/VGA_OV7670_v1_0.v" \
   "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_VGA_OV7670_0_0/sim/VGA_Chroma_Key_VGA_OV7670_0_0.v" \
 -endlib
 -makelib ies_lib/microblaze_v11_0_4 \
@@ -113,6 +113,11 @@
 -endlib
 -makelib ies_lib/xil_defaultlib \
   "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_xbar_0/sim/VGA_Chroma_Key_xbar_0.v" \
+-endlib
+-makelib ies_lib/xil_defaultlib \
+  "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_1_0/sim/VGA_Chroma_Key_axi_uartlite_1_0.vhd" \
+-endlib
+-makelib ies_lib/xil_defaultlib \
   "../../../bd/VGA_Chroma_Key/sim/VGA_Chroma_Key.v" \
 -endlib
 -makelib ies_lib/xil_defaultlib \
