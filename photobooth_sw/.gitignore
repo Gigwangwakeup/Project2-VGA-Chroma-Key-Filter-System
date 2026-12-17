@@ -1,0 +1,40 @@
+# ============================================================
+# Photobooth (Python / pygame) .gitignore
+# ============================================================
+
+# ---- Python 캐시 / 빌드 ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+*.spec
+
+# ---- 가상환경 ----
+.venv/
+venv/
+env/
+ENV/
+
+# ---- 촬영 결과물 (사진 / 스트립) — 코드가 자동 생성 ----
+output/
+
+# ---- 개인 로컬 설정 (필요 시 사용) ----
+config.local.yaml
+.env
+
+# ---- 도구 / 에디터 ----
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.log
+
+# ---- OS ----
+Thumbs.db
+Desktop.ini
+.DS_Store
