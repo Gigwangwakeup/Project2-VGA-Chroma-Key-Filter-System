@@ -87,7 +87,7 @@ set_property XPM_LIBRARIES {XPM_CDC XPM_MEMORY} [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language Verilog [current_project]
 set_property board_part digilentinc.com:basys3:part0:1.2 [current_project]
-set_property ip_repo_paths d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0 [current_project]
+set_property ip_repo_paths d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo [current_project]
 update_ip_catalog
 set_property ip_output_repo d:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]

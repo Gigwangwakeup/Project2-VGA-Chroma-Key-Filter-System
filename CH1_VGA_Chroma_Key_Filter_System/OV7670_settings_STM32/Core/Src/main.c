@@ -92,7 +92,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
   OV7670_Init(&hi2c1);
   OV7670_ResetSW();
-  OV7670_SetResolution(QQVGA);
+  OV7670_SetResolution(QVGA);
   OV7670_SetColorFormat(RGB565);
   OV7670_AutoExposureMode(1);
   OV7670_SetBrightness(120);

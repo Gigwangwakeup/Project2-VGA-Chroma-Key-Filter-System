@@ -13,25 +13,25 @@
     <AddressSpace Name="VGA_Chroma_Key_i_microblaze_0.VGA_Chroma_Key_i_microblaze_0_local_memory_dlmb_bram_if_cntlr" Begin="0" End="16383">
       <AddressSpaceRange Name="VGA_Chroma_Key_i_microblaze_0.VGA_Chroma_Key_i_microblaze_0_local_memory_dlmb_bram_if_cntlr" Begin="0" End="16383" CoreMemory_Width="0" MemoryType="RAM_SP" MemoryConfiguration="">
         <BusBlock>
-          <BitLane MemType="RAMB36" Placement="X0Y3" Read_Width="0">
+          <BitLane MemType="RAMB36" Placement="X1Y12" Read_Width="0">
             <DataWidth MSB="7" LSB="0"/>
             <AddressRange Begin="0" End="4095"/>
             <BitLayout pattern=""/>
             <Parity ON="false" NumBits="0"/>
           </BitLane>
-          <BitLane MemType="RAMB36" Placement="X0Y2" Read_Width="0">
+          <BitLane MemType="RAMB36" Placement="X2Y12" Read_Width="0">
             <DataWidth MSB="15" LSB="8"/>
             <AddressRange Begin="0" End="4095"/>
             <BitLayout pattern=""/>
             <Parity ON="false" NumBits="0"/>
           </BitLane>
-          <BitLane MemType="RAMB36" Placement="X0Y0" Read_Width="0">
+          <BitLane MemType="RAMB36" Placement="X1Y13" Read_Width="0">
             <DataWidth MSB="23" LSB="16"/>
             <AddressRange Begin="0" End="4095"/>
             <BitLayout pattern=""/>
             <Parity ON="false" NumBits="0"/>
           </BitLane>
-          <BitLane MemType="RAMB36" Placement="X0Y1" Read_Width="0">
+          <BitLane MemType="RAMB36" Placement="X2Y13" Read_Width="0">
             <DataWidth MSB="31" LSB="24"/>
             <AddressRange Begin="0" End="4095"/>
             <BitLayout pattern=""/>

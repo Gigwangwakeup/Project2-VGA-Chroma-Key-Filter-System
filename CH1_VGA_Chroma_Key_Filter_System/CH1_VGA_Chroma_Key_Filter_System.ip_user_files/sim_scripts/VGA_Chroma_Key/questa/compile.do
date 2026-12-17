@@ -53,13 +53,13 @@ vcom -work xpm  -93 \
 "C:/Xilinx/Vivado/2020.2/data/ip/xpm/xpm_VCOMP.vhd" \
 
 vlog -work xil_defaultlib  "+incdir+../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/d0f7" "+incdir+../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/ec67/hdl" \
-"../../../bd/VGA_Chroma_Key/ipshared/06a8/hdl/VGA_OV7670_v1_0_S00_AXI.v" \
+"../../../bd/VGA_Chroma_Key/ipshared/03bb/hdl/VGA_OV7670_v1_0_S00_AXI.v" \
 
 vlog -work xil_defaultlib  -sv "+incdir+../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/d0f7" "+incdir+../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/ec67/hdl" \
-"../../../bd/VGA_Chroma_Key/ipshared/06a8/hdl/VGA_OV7670_top.sv" \
+"../../../bd/VGA_Chroma_Key/ipshared/03bb/hdl/VGA_OV7670_top.sv" \
 
 vlog -work xil_defaultlib  "+incdir+../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/d0f7" "+incdir+../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/ec67/hdl" \
-"../../../bd/VGA_Chroma_Key/ipshared/06a8/hdl/VGA_OV7670_v1_0.v" \
+"../../../bd/VGA_Chroma_Key/ipshared/03bb/hdl/VGA_OV7670_v1_0.v" \
 "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_VGA_OV7670_0_0/sim/VGA_Chroma_Key_VGA_OV7670_0_0.v" \
 
 vcom -work microblaze_v11_0_4  -93 \
@@ -165,6 +165,14 @@ vcom -work xil_defaultlib  -93 \
 "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_1_0/sim/VGA_Chroma_Key_axi_uartlite_1_0.vhd" \
 
 vlog -work xil_defaultlib  "+incdir+../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/d0f7" "+incdir+../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/ec67/hdl" \
+"../../../bd/VGA_Chroma_Key/ipshared/cce8/hdl/sccbip_v1_0_S00_AXI.v" \
+
+vlog -work xil_defaultlib  -sv "+incdir+../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/d0f7" "+incdir+../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/ec67/hdl" \
+"../../../bd/VGA_Chroma_Key/ipshared/cce8/src/ov7670_sccb.sv" \
+
+vlog -work xil_defaultlib  "+incdir+../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/d0f7" "+incdir+../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/ec67/hdl" \
+"../../../bd/VGA_Chroma_Key/ipshared/cce8/hdl/sccbip_v1_0.v" \
+"../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_sccbip_0_0/sim/VGA_Chroma_Key_sccbip_0_0.v" \
 "../../../bd/VGA_Chroma_Key/sim/VGA_Chroma_Key.v" \
 
 vlog -work xil_defaultlib \

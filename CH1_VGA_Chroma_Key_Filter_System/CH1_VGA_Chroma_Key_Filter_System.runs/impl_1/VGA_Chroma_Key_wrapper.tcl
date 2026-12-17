@@ -135,7 +135,7 @@ OPTRACE "create in-memory project" END { }
 OPTRACE "set parameters" START { }
   set_property webtalk.parent_dir D:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.cache/wt [current_project]
   set_property parent.project_path D:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.xpr [current_project]
-  set_property ip_repo_paths d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0 [current_project]
+  set_property ip_repo_paths D:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo [current_project]
   update_ip_catalog
   set_property ip_output_repo D:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.cache/ip [current_project]
   set_property ip_cache_permissions {read write} [current_project]

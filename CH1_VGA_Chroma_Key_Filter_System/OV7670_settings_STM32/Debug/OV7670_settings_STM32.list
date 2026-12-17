@@ -1136,8 +1136,8 @@ int main(void)
  80009ee:	f7ff fd89 	bl	8000504 <OV7670_Init>
   OV7670_ResetSW();
  80009f2:	f7ff fdd5 	bl	80005a0 <OV7670_ResetSW>
-  OV7670_SetResolution(QQVGA);
- 80009f6:	2002      	movs	r0, #2
+  OV7670_SetResolution(QVGA);
+ 80009f6:	2001      	movs	r0, #1
  80009f8:	f7ff fe2a 	bl	8000650 <OV7670_SetResolution>
   OV7670_SetColorFormat(RGB565);
  80009fc:	2001      	movs	r0, #1

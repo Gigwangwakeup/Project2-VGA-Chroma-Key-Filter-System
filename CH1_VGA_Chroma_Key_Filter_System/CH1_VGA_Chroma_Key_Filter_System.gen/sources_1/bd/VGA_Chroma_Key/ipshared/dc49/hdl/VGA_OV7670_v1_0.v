@@ -13,7 +13,8 @@ module VGA_OV7670_v1_0 #(
     parameter integer C_S00_AXI_ADDR_WIDTH = 4
 ) (
     // Users to add ports here
-    input wire [3:0] i_mode_sw,
+    input  wire [3:0] i_mode_sw,
+    input  wire       i_chromakey_sw,
     // external port(OV7670)       	
     // output logic       o_clk_25,
     input  wire       i_cam_clk,
@@ -92,22 +93,23 @@ module VGA_OV7670_v1_0 #(
     // Add user logic here
     vga_ov7670_top U_VGA_OV7670_TOP (
         // clock, reset
-        .i_clk       (s00_axi_aclk),
-        .i_rst       (s00_axi_aresetn),
+        .i_clk         (s00_axi_aclk),
+        .i_rst         (s00_axi_aresetn),
         // sw
-        .i_mode_sw   (i_mode_sw),
+        .i_chromakey_sw(i_chromakey_sw),
+        .i_mode_sw     (i_mode_sw),
         // external port(OV7670)
         // output logic       o_clk_25,
-        .i_cam_clk   (i_cam_clk),
-        .i_cam_href  (i_cam_href),
-        .i_cam_vsync (i_cam_vsync),
-        .i_cam_data  (i_cam_data),
+        .i_cam_clk     (i_cam_clk),
+        .i_cam_href    (i_cam_href),
+        .i_cam_vsync   (i_cam_vsync),
+        .i_cam_data    (i_cam_data),
         // external port(VGA)
-        .o_Hsync     (o_Hsync),
-        .o_Vsync     (o_Vsync),
-        .o_port_red  (o_port_red),
-        .o_port_green(o_port_green),
-        .o_port_blue (o_port_blue)
+        .o_Hsync       (o_Hsync),
+        .o_Vsync       (o_Vsync),
+        .o_port_red    (o_port_red),
+        .o_port_green  (o_port_green),
+        .o_port_blue   (o_port_blue)
     );
     // User logic ends
 

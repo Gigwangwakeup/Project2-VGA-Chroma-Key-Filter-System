@@ -199,7 +199,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>FREQ_HZ</spirit:name>
-          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.S00_AXI.FREQ_HZ">50000000</spirit:value>
+          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.S00_AXI.FREQ_HZ">100000000</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -508,7 +508,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>FREQ_HZ</spirit:name>
-          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.S00_AXI_CLK.FREQ_HZ">50000000</spirit:value>
+          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.S00_AXI_CLK.FREQ_HZ">100000000</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -671,11 +671,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Tue Dec 15 12:38:08 UTC 2026</spirit:value>
+            <spirit:value>Thu Dec 17 05:27:32 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:edaabae0</spirit:value>
+            <spirit:value>9:bf86ab04</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -686,7 +686,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:edaabae0</spirit:value>
+            <spirit:value>9:bf86ab04</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -702,11 +702,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Tue Dec 15 12:38:08 UTC 2026</spirit:value>
+            <spirit:value>Thu Dec 17 05:27:32 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:edaabae0</spirit:value>
+            <spirit:value>9:bf86ab04</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -722,11 +722,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Tue Dec 15 12:38:08 UTC 2026</spirit:value>
+            <spirit:value>Thu Dec 17 05:27:32 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:e0eecc12</spirit:value>
+            <spirit:value>9:3e89fc0b</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -742,11 +742,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Tue Dec 15 12:38:08 UTC 2026</spirit:value>
+            <spirit:value>Thu Dec 17 05:27:32 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:e0eecc12</spirit:value>
+            <spirit:value>9:3e89fc0b</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -760,6 +760,19 @@
             <spirit:left spirit:format="long">3</spirit:left>
             <spirit:right spirit:format="long">0</spirit:right>
           </spirit:vector>
+          <spirit:wireTypeDefs>
+            <spirit:wireTypeDef>
+              <spirit:typeName>wire</spirit:typeName>
+              <spirit:viewNameRef>xilinx_verilogsynthesis</spirit:viewNameRef>
+              <spirit:viewNameRef>xilinx_verilogbehavioralsimulation</spirit:viewNameRef>
+            </spirit:wireTypeDef>
+          </spirit:wireTypeDefs>
+        </spirit:wire>
+      </spirit:port>
+      <spirit:port>
+        <spirit:name>i_chromakey_sw</spirit:name>
+        <spirit:wire>
+          <spirit:direction>in</spirit:direction>
           <spirit:wireTypeDefs>
             <spirit:wireTypeDef>
               <spirit:typeName>wire</spirit:typeName>
@@ -1247,15 +1260,15 @@
     <spirit:fileSet>
       <spirit:name>xilinx_verilogsynthesis_view_fileset</spirit:name>
       <spirit:file>
-        <spirit:name>../../ipshared/06a8/hdl/VGA_OV7670_v1_0_S00_AXI.v</spirit:name>
+        <spirit:name>../../ipshared/03bb/hdl/VGA_OV7670_v1_0_S00_AXI.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/06a8/hdl/VGA_OV7670_top.sv</spirit:name>
+        <spirit:name>../../ipshared/03bb/hdl/VGA_OV7670_top.sv</spirit:name>
         <spirit:fileType>systemVerilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/06a8/hdl/VGA_OV7670_v1_0.v</spirit:name>
+        <spirit:name>../../ipshared/03bb/hdl/VGA_OV7670_v1_0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
     </spirit:fileSet>
@@ -1270,15 +1283,15 @@
     <spirit:fileSet>
       <spirit:name>xilinx_verilogbehavioralsimulation_view_fileset</spirit:name>
       <spirit:file>
-        <spirit:name>../../ipshared/06a8/hdl/VGA_OV7670_v1_0_S00_AXI.v</spirit:name>
+        <spirit:name>../../ipshared/03bb/hdl/VGA_OV7670_v1_0_S00_AXI.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/06a8/hdl/VGA_OV7670_top.sv</spirit:name>
+        <spirit:name>../../ipshared/03bb/hdl/VGA_OV7670_top.sv</spirit:name>
         <spirit:fileType>systemVerilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/06a8/hdl/VGA_OV7670_v1_0.v</spirit:name>
+        <spirit:name>../../ipshared/03bb/hdl/VGA_OV7670_v1_0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
     </spirit:fileSet>
@@ -1351,7 +1364,7 @@
   <spirit:vendorExtensions>
     <xilinx:coreExtensions>
       <xilinx:displayName>VGA_OV7670_v1.0</xilinx:displayName>
-      <xilinx:coreRevision>9</xilinx:coreRevision>
+      <xilinx:coreRevision>13</xilinx:coreRevision>
       <xilinx:tags>
         <xilinx:tag xilinx:name="ui.data.coregen.dd@1160e4c2_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
         <xilinx:tag xilinx:name="ui.data.coregen.dd@52f60dc2_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
@@ -1442,6 +1455,32 @@
         <xilinx:tag xilinx:name="ui.data.coregen.dd@4f35c7aa_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
         <xilinx:tag xilinx:name="ui.data.coregen.dd@41194c93_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
         <xilinx:tag xilinx:name="ui.data.coregen.dd@1de77b50_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@52abb30b_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@233c72ea_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@32c6f74a_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@6125a647_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@719ec392_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@226a1aac_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@645c41ac_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@32ad00d0_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@598eac34_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@2002410d_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@61e59db7_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@378249c5_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@44d8d4e4_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@756bb7e4_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@7f611c6f_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@61116223_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@17cd0bcf_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@a417de9_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@5c3d8dd5_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@1fa587da_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@284b0189_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@24fe5198_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@4eac7ede_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@645b4643_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@682d0caa_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
+        <xilinx:tag xilinx:name="ui.data.coregen.dd@26050a76_ARCHIVE_LOCATION">d:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo/VGA_OV7670_1.0</xilinx:tag>
       </xilinx:tags>
       <xilinx:configElementInfos>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.I_CAM_CLK.ASSOCIATED_BUSIF" xilinx:valuePermission="bd"/>
@@ -1495,8 +1534,8 @@
       <xilinx:xilinxVersion>2020.2</xilinx:xilinxVersion>
       <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="b5904efd"/>
       <xilinx:checksum xilinx:scope="memoryMaps" xilinx:value="ed1368d5"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="fda1af7c"/>
-      <xilinx:checksum xilinx:scope="ports" xilinx:value="41befd6e"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="1117bd98"/>
+      <xilinx:checksum xilinx:scope="ports" xilinx:value="e6c22662"/>
       <xilinx:checksum xilinx:scope="hdlParameters" xilinx:value="6992ea72"/>
       <xilinx:checksum xilinx:scope="parameters" xilinx:value="ba3ad295"/>
     </xilinx:packagingInfo>
