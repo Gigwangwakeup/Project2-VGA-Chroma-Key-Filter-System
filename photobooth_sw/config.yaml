@@ -1,0 +1,38 @@
+# ===== FPGA 4컷 포토부스 설정 =====
+
+capture:
+  device: 1            # 캡처보드 장치 번호 (python calibrate.py --list 로 확인)
+  width: 1920          # 캡처보드에 요청할 해상도 (보드가 지원하는 값으로)
+  height: 1080
+  fourcc: MJPG         # 대부분 캡처보드는 MJPG 에서 고해상도/60fps 지원
+
+  # 캡처 화면에서 실제 영상이 있는 영역 (x, y, w, h). null 이면 전체 사용.
+  # python calibrate.py 로 드래그해서 자동 저장 가능
+  crop: null
+
+source:
+  width: 160           # FPGA 원본 해상도 (QQVGA)
+  height: 120
+
+booth:
+  shots: 4             # 촬영 장수
+  countdown_sec: 3     # 장당 카운트다운
+  shot_delay_ms: 150   # 카운트다운 0 이후 실제 캡처까지 지연 (캡처 경로 지연 보정)
+  flash_ms: 250        # 촬영 플래시 효과 시간
+  result_sec: 5        # 저장 후 결과 화면 유지 시간
+
+window:
+  width: 1280
+  height: 720
+  fullscreen: false    # F11 로 토글 가능
+
+strip:
+  scale: 4             # 160x120 -> 640x480 (정수배 Nearest 확대)
+  margin: 28           # 바깥 여백(px)
+  gap: 20              # 사진 사이 간격(px)
+  footer: 190          # 하단 로고 영역 높이(px)
+  title: "FPGA 4CUT"
+  subtitle: "Basys3 x OV7670"
+  default_theme: 0     # 0 블랙, 1 화이트, 2 핑크, 3 레트로 블루, 4 민트
+
+output_dir: output

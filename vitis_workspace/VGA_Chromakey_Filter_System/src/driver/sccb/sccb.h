@@ -1,0 +1,30 @@
+#ifndef SRC_DRIVER_SCCB_SCCB_H_
+#define SRC_DRIVER_SCCB_SCCB_H_
+
+#include <stdint.h>
+#include "xparameters.h"
+
+/* sccbip_0 (S00_AXI) - 메모리맵 기준 0x44A1_0000 */
+#define SCCB_BASEADDR XPAR_SCCBIP_0_S00_AXI_BASEADDR   // 0x44A10000
+
+typedef struct {
+	volatile uint32_t CTRL;   // 0x00 [0] start (0->1 에지에서 시작)
+	volatile uint32_t TX;     // 0x04 [16] rw(1:read) [15:8] reg_addr [7:0] wr_data
+	volatile uint32_t STATUS; // 0x08 [7:0] rd_data [8] busy [9] done [10] ack_err
+	volatile uint32_t RSV;    // 0x0C 사용 안 함
+} SCCB_Typedef;
+
+#define SCCB ((SCCB_Typedef *) SCCB_BASEADDR)
+
+#define SCCB_ST_BUSY    (1u << 8)
+#define SCCB_ST_DONE    (1u << 9)
+#define SCCB_ST_ACKERR  (1u << 10)
+
+#define SCCB_OK          0
+#define SCCB_ERR_ACK    -1
+#define SCCB_ERR_TIMEOUT -2
+
+int SCCB_Write(uint8_t reg, uint8_t val);
+int SCCB_Read(uint8_t reg, uint8_t *val);
+
+#endif /* SRC_DRIVER_SCCB_SCCB_H_ */
