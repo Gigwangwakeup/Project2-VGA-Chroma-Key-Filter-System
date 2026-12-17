@@ -1,0 +1,53 @@
+# ============================================================
+# Vitis (Classic) workspace .gitignore
+#   - 남기는 것: 앱 소스(src/), .project/.cproject/.prj/.sprj,
+#               platform.spr/platform.tcl, hw/*.xsa, bsp/system.mss,
+#               _ide/launch, _ide/scripts (디버그 설정)
+#   - 무시하는 것: IDE 메타데이터, 빌드 산출물, 재생성 가능한 BSP/플랫폼 export
+# ============================================================
+
+# ---- Eclipse/Vitis IDE 워크스페이스 메타데이터 ----
+.metadata/
+.analytics
+RemoteSystemsTempFiles/
+IDE.log
+*.lock
+.Xil/
+
+# ---- 빌드 산출물 (Debug/Release 폴더 전체) ----
+**/Debug/
+**/Release/
+*.elf
+*.elf.size
+*.o
+*.d
+*.a
+*.map
+*.su
+
+# ---- 로그 ----
+*.log
+**/.log/
+**/logs/
+
+# ---- 앱 프로젝트: 비트스트림 복사본 / 체크섬 ----
+**/_ide/bitstream/
+**/_ide/hwspec.checksum
+
+# ---- 플랫폼 프로젝트: 재생성되는 결과물 ----
+# export 는 플랫폼 빌드 시 다시 생성됨
+VGA_Chroma_Key_wrapper/export/
+VGA_Chroma_Key_wrapper/resources/
+# BSP 빌드 결과(라이브러리/헤더 복사본) — system.mss, Makefile 은 유지
+VGA_Chroma_Key_wrapper/microblaze_0/standalone_microblaze_0/bsp/microblaze_0/
+VGA_Chroma_Key_wrapper/microblaze_0/standalone_microblaze_0/bsp/dep.mk
+# xsa 에서 추출되는 파일 (xsa 만 있으면 복원 가능)
+VGA_Chroma_Key_wrapper/hw/*.bit
+VGA_Chroma_Key_wrapper/hw/*.mmi
+VGA_Chroma_Key_wrapper/hw/drivers/
+
+# ---- 기타 ----
+*.bak
+*~
+Thumbs.db
+.DS_Store

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ASCII"?>
+<sdkproject:SdkProject xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sdkproject="http://www.xilinx.com/sdkproject" name="VGA_Chromakey_Filter_System" location="D:/Project2-VGA-Chroma-Key-Filter-System/vitis_workspace/VGA_Chromakey_Filter_System" platform="D:/Project2-VGA-Chroma-Key-Filter-System/vitis_workspace/VGA_Chroma_Key_wrapper/export/VGA_Chroma_Key_wrapper/VGA_Chroma_Key_wrapper.xpfm" platformUID="xilinx:basys3::0.0(custom)" systemProject="VGA_Chromakey_Filter_System_system" sysConfig="VGA_Chroma_Key_wrapper" runtime="cpp" cpu="standalone_microblaze_0" cpuInstance="microblaze_0" os="standalone" mssSignature="827cf641f2b1ce36effcceac0acaa0be">
+  <configuration name="Debug" id="xilinx.gnu.mb.exe.debug.1838595118" dirty="true">
+    <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
+    <lastBuildOptions xsi:type="sdkproject:SdkOptions"/>
+  </configuration>
+  <configuration name="Release" id="xilinx.gnu.mb.exe.release.315190362" dirty="true">
+    <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
+  </configuration>
+  <template appTemplateName="empty_application"/>
+</sdkproject:SdkProject>
