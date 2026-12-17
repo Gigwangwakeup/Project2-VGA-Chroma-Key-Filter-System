@@ -48,7 +48,7 @@
 
 
 // IP VLNV: xilinx.com:user:VGA_OV7670:1.0
-// IP Revision: 15
+// IP Revision: 24
 
 `timescale 1ns/1ps
 

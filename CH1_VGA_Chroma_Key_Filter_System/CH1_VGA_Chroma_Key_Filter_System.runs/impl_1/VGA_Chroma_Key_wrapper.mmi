@@ -19,19 +19,19 @@
             <BitLayout pattern=""/>
             <Parity ON="false" NumBits="0"/>
           </BitLane>
-          <BitLane MemType="RAMB36" Placement="X2Y16" Read_Width="0">
+          <BitLane MemType="RAMB36" Placement="X1Y16" Read_Width="0">
             <DataWidth MSB="15" LSB="8"/>
             <AddressRange Begin="0" End="4095"/>
             <BitLayout pattern=""/>
             <Parity ON="false" NumBits="0"/>
           </BitLane>
-          <BitLane MemType="RAMB36" Placement="X1Y16" Read_Width="0">
+          <BitLane MemType="RAMB36" Placement="X2Y17" Read_Width="0">
             <DataWidth MSB="23" LSB="16"/>
             <AddressRange Begin="0" End="4095"/>
             <BitLayout pattern=""/>
             <Parity ON="false" NumBits="0"/>
           </BitLane>
-          <BitLane MemType="RAMB36" Placement="X1Y15" Read_Width="0">
+          <BitLane MemType="RAMB36" Placement="X2Y16" Read_Width="0">
             <DataWidth MSB="31" LSB="24"/>
             <AddressRange Begin="0" End="4095"/>
             <BitLayout pattern=""/>
