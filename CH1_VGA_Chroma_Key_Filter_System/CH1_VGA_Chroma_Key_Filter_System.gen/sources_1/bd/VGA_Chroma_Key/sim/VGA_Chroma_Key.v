@@ -1,7 +1,7 @@
 //Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-//Date        : Thu Dec 17 14:27:29 2026
+//Date        : Thu Dec 17 17:46:21 2026
 //Host        : DESKTOP-7CFQ9ND running 64-bit major release  (build 9200)
 //Command     : generate_target VGA_Chroma_Key.bd
 //Design      : VGA_Chroma_Key
@@ -15,8 +15,6 @@ module VGA_Chroma_Key
     i_cam_data,
     i_cam_href,
     i_cam_vsync,
-    i_chromakey_sw,
-    i_mode_sw,
     i_rx,
     io_siod,
     o_Hsync,
@@ -35,8 +33,6 @@ module VGA_Chroma_Key
   input [7:0]i_cam_data;
   input i_cam_href;
   input i_cam_vsync;
-  input i_chromakey_sw;
-  input [3:0]i_mode_sw;
   (* X_INTERFACE_INFO = "xilinx.com:signal:data:1.0 DATA.I_RX DATA" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME DATA.I_RX, LAYERED_METADATA undef" *) input i_rx;
   inout io_siod;
   output o_Hsync;
@@ -69,8 +65,6 @@ module VGA_Chroma_Key
   wire [7:0]i_cam_data_0_1;
   wire i_cam_href_0_1;
   wire i_cam_vsync_0_1;
-  wire i_chromakey_sw_0_1;
-  wire [3:0]i_mode_sw_0_1;
   wire i_rx_1;
   wire mdm_1_debug_sys_rst;
   wire microblaze_0_Clk;
@@ -226,8 +220,6 @@ module VGA_Chroma_Key
   assign i_cam_data_0_1 = i_cam_data[7:0];
   assign i_cam_href_0_1 = i_cam_href;
   assign i_cam_vsync_0_1 = i_cam_vsync;
-  assign i_chromakey_sw_0_1 = i_chromakey_sw;
-  assign i_mode_sw_0_1 = i_mode_sw[3:0];
   assign i_rx_1 = i_rx;
   assign o_Hsync = VGA_OV7670_0_o_Hsync;
   assign o_Vsync = VGA_OV7670_0_o_Vsync;
@@ -245,8 +237,6 @@ module VGA_Chroma_Key
         .i_cam_data(i_cam_data_0_1),
         .i_cam_href(i_cam_href_0_1),
         .i_cam_vsync(i_cam_vsync_0_1),
-        .i_chromakey_sw(i_chromakey_sw_0_1),
-        .i_mode_sw(i_mode_sw_0_1),
         .o_Hsync(VGA_OV7670_0_o_Hsync),
         .o_Vsync(VGA_OV7670_0_o_Vsync),
         .o_port_blue(VGA_OV7670_0_o_port_blue),

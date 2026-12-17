@@ -13,8 +13,8 @@ module VGA_OV7670_v1_0 #(
     parameter integer C_S00_AXI_ADDR_WIDTH = 4
 ) (
     // Users to add ports here
-    input  wire [3:0] i_mode_sw,
-    input  wire       i_chromakey_sw,
+    // input  wire [3:0] i_mode_sw,
+    // input  wire       i_chromakey_sw,
     // external port(OV7670)       	
     // output logic       o_clk_25,
     input  wire       i_cam_clk,
@@ -56,7 +56,8 @@ module VGA_OV7670_v1_0 #(
     input  wire                                  s00_axi_rready
 );
     // my code begin
-    // wire [3:0] w_filter_sel;
+    wire [1:0] w_chromakey_sel;
+    wire [3:0] w_filter_sel;
     // my code end
 
     // Instantiation of Axi Bus Interface S00_AXI
@@ -65,29 +66,30 @@ module VGA_OV7670_v1_0 #(
         .C_S_AXI_ADDR_WIDTH(C_S00_AXI_ADDR_WIDTH)
     ) VGA_OV7670_v1_0_S00_AXI_inst (
         // my code begin
-        .o_filter_sel (),
+        .o_chromakey_sel(w_chromakey_sel),
+        .o_filter_sel   (w_filter_sel),
         // my code end
-        .S_AXI_ACLK   (s00_axi_aclk),
-        .S_AXI_ARESETN(s00_axi_aresetn),
-        .S_AXI_AWADDR (s00_axi_awaddr),
-        .S_AXI_AWPROT (s00_axi_awprot),
-        .S_AXI_AWVALID(s00_axi_awvalid),
-        .S_AXI_AWREADY(s00_axi_awready),
-        .S_AXI_WDATA  (s00_axi_wdata),
-        .S_AXI_WSTRB  (s00_axi_wstrb),
-        .S_AXI_WVALID (s00_axi_wvalid),
-        .S_AXI_WREADY (s00_axi_wready),
-        .S_AXI_BRESP  (s00_axi_bresp),
-        .S_AXI_BVALID (s00_axi_bvalid),
-        .S_AXI_BREADY (s00_axi_bready),
-        .S_AXI_ARADDR (s00_axi_araddr),
-        .S_AXI_ARPROT (s00_axi_arprot),
-        .S_AXI_ARVALID(s00_axi_arvalid),
-        .S_AXI_ARREADY(s00_axi_arready),
-        .S_AXI_RDATA  (s00_axi_rdata),
-        .S_AXI_RRESP  (s00_axi_rresp),
-        .S_AXI_RVALID (s00_axi_rvalid),
-        .S_AXI_RREADY (s00_axi_rready)
+        .S_AXI_ACLK     (s00_axi_aclk),
+        .S_AXI_ARESETN  (s00_axi_aresetn),
+        .S_AXI_AWADDR   (s00_axi_awaddr),
+        .S_AXI_AWPROT   (s00_axi_awprot),
+        .S_AXI_AWVALID  (s00_axi_awvalid),
+        .S_AXI_AWREADY  (s00_axi_awready),
+        .S_AXI_WDATA    (s00_axi_wdata),
+        .S_AXI_WSTRB    (s00_axi_wstrb),
+        .S_AXI_WVALID   (s00_axi_wvalid),
+        .S_AXI_WREADY   (s00_axi_wready),
+        .S_AXI_BRESP    (s00_axi_bresp),
+        .S_AXI_BVALID   (s00_axi_bvalid),
+        .S_AXI_BREADY   (s00_axi_bready),
+        .S_AXI_ARADDR   (s00_axi_araddr),
+        .S_AXI_ARPROT   (s00_axi_arprot),
+        .S_AXI_ARVALID  (s00_axi_arvalid),
+        .S_AXI_ARREADY  (s00_axi_arready),
+        .S_AXI_RDATA    (s00_axi_rdata),
+        .S_AXI_RRESP    (s00_axi_rresp),
+        .S_AXI_RVALID   (s00_axi_rvalid),
+        .S_AXI_RREADY   (s00_axi_rready)
     );
 
     // Add user logic here
@@ -96,8 +98,8 @@ module VGA_OV7670_v1_0 #(
         .i_clk         (s00_axi_aclk),
         .i_rst         (s00_axi_aresetn),
         // sw
-        .i_chromakey_sw(i_chromakey_sw),
-        .i_mode_sw     (i_mode_sw),
+        .i_chromakey_sw(w_chromakey_sel),
+        .i_mode_sw     (w_filter_sel),
         // external port(OV7670)
         // output logic       o_clk_25,
         .i_cam_clk     (i_cam_clk),

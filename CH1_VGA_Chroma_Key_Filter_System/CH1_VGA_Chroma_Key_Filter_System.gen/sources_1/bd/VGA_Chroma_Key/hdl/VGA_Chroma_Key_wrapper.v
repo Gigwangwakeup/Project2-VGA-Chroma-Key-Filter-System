@@ -1,7 +1,7 @@
 //Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-//Date        : Thu Dec 17 14:27:29 2026
+//Date        : Thu Dec 17 17:46:21 2026
 //Host        : DESKTOP-7CFQ9ND running 64-bit major release  (build 9200)
 //Command     : generate_target VGA_Chroma_Key_wrapper.bd
 //Design      : VGA_Chroma_Key_wrapper
@@ -14,8 +14,6 @@ module VGA_Chroma_Key_wrapper
     i_cam_data,
     i_cam_href,
     i_cam_vsync,
-    i_chromakey_sw,
-    i_mode_sw,
     i_rx,
     io_siod,
     o_Hsync,
@@ -34,8 +32,6 @@ module VGA_Chroma_Key_wrapper
   input [7:0]i_cam_data;
   input i_cam_href;
   input i_cam_vsync;
-  input i_chromakey_sw;
-  input [3:0]i_mode_sw;
   input i_rx;
   inout io_siod;
   output o_Hsync;
@@ -55,8 +51,6 @@ module VGA_Chroma_Key_wrapper
   wire [7:0]i_cam_data;
   wire i_cam_href;
   wire i_cam_vsync;
-  wire i_chromakey_sw;
-  wire [3:0]i_mode_sw;
   wire i_rx;
   wire io_siod;
   wire o_Hsync;
@@ -77,8 +71,6 @@ module VGA_Chroma_Key_wrapper
         .i_cam_data(i_cam_data),
         .i_cam_href(i_cam_href),
         .i_cam_vsync(i_cam_vsync),
-        .i_chromakey_sw(i_chromakey_sw),
-        .i_mode_sw(i_mode_sw),
         .i_rx(i_rx),
         .io_siod(io_siod),
         .o_Hsync(o_Hsync),

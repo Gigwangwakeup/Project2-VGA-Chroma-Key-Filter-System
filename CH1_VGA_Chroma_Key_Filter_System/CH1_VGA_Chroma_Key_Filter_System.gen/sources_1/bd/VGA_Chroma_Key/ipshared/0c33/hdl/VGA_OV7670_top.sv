@@ -2081,8 +2081,8 @@ module framebuffer (
     output logic [15:0] o_rdata
 );
     // logic
-    logic [15:0] mem[0:160*120 - 1];
-    // logic [15:0] mem[0:320*240 - 1];
+    // logic [15:0] mem[0:160*120 - 1];
+    logic [15:0] mem[0:320*240 - 1];
 
     // CL
 
@@ -2119,23 +2119,36 @@ module framebuffer_reader #(
     // external port
     output logic [11:0] o_rgb
 );
-    // logic
-    logic r_de;
-    // logic w_dispArea;
+logic [1:0] w_bayer;                 // 2x2 Bayer: [[0,2],[3,1]]
+logic [5:0] w_r, w_b;
+logic [6:0] w_g;
 
-    // CL(assign)
-    // assign w_dispArea = i_de && (i_Xpixel < 320) && (i_Ypixel < 240);
+assign w_bayer = {i_Xpixel[0] ^ i_Ypixel[0], i_Ypixel[0]};
+assign w_r = i_data[15:11] + w_bayer[1];   // 1비트 버림 → 0/1 체커보드
+assign w_g = i_data[10:5]  + w_bayer;      // 2비트 버림 → 0~3
+assign w_b = i_data[4:0]   + w_bayer[1];
 
-    assign o_addr = (i_de) ? i_Xpixel[9:2] + (160 * (i_Ypixel[9:2])) : 0;
-    // : (!i_mode && w_dispArea) ?(i_Xpixel) + (320 * (i_Ypixel))  : 0;
-    assign o_rgb  = (i_de) ? {i_data[15:12], i_data[10:7], i_data[4:1]} : 0;
-    // : (!i_mode && w_dispArea) ? {i_data[15:12], i_data[10:7], i_data[4:1]} : 0;
+assign o_rgb = (i_de) ? { (w_r[5] ? 4'hF : w_r[4:1]),
+                          (w_g[6] ? 4'hF : w_g[5:2]),
+                          (w_b[5] ? 4'hF : w_b[4:1]) } : 0;
 
-    // SL
-    always_ff @(posedge i_clk or posedge i_rst) begin
-        if (i_rst) r_de <= 1'b0;
-        else r_de <= i_de;
-    end
+    // // logic
+    // logic r_de;
+    // // logic w_dispArea;
+
+    // // CL(assign)
+    // // assign w_dispArea = i_de && (i_Xpixel < 320) && (i_Ypixel < 240);
+
+    // assign o_addr = (i_de) ? i_Xpixel[9:1] + (320 * (i_Ypixel[9:1])) : 0;
+    // // : (!i_mode && w_dispArea) ?(i_Xpixel) + (320 * (i_Ypixel))  : 0;
+    // assign o_rgb  = (i_de) ? {i_data[15:12], i_data[10:7], i_data[4:1]} : 0;
+    // // : (!i_mode && w_dispArea) ? {i_data[15:12], i_data[10:7], i_data[4:1]} : 0;
+
+    // // SL
+    // always_ff @(posedge i_clk or posedge i_rst) begin
+    //     if (i_rst) r_de <= 1'b0;
+    //     else r_de <= i_de;
+    // end
 
 endmodule
 

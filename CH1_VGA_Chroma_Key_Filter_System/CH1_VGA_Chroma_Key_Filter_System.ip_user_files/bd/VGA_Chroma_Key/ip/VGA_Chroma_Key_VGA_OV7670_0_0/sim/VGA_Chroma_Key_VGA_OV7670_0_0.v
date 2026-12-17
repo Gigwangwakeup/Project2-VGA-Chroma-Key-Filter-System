@@ -48,14 +48,12 @@
 
 
 // IP VLNV: xilinx.com:user:VGA_OV7670:1.0
-// IP Revision: 13
+// IP Revision: 15
 
 `timescale 1ns/1ps
 
 (* DowngradeIPIdentifiedWarnings = "yes" *)
 module VGA_Chroma_Key_VGA_OV7670_0_0 (
-  i_mode_sw,
-  i_chromakey_sw,
   i_cam_clk,
   i_cam_href,
   i_cam_vsync,
@@ -88,8 +86,6 @@ module VGA_Chroma_Key_VGA_OV7670_0_0 (
   s00_axi_rready
 );
 
-input wire [3 : 0] i_mode_sw;
-input wire i_chromakey_sw;
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME i_cam_clk, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.000, CLK_DOMAIN VGA_Chroma_Key_i_cam_clk, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 i_cam_clk CLK" *)
 input wire i_cam_clk;
@@ -152,8 +148,6 @@ input wire s00_axi_rready;
     .C_S00_AXI_DATA_WIDTH(32),  // Width of S_AXI data bus
     .C_S00_AXI_ADDR_WIDTH(4)  // Width of S_AXI address bus
   ) inst (
-    .i_mode_sw(i_mode_sw),
-    .i_chromakey_sw(i_chromakey_sw),
     .i_cam_clk(i_cam_clk),
     .i_cam_href(i_cam_href),
     .i_cam_vsync(i_cam_vsync),

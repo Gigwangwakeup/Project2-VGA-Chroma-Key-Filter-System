@@ -90,6 +90,7 @@ int main(void)
   MX_GPIO_Init();
   MX_I2C1_Init();
   /* USER CODE BEGIN 2 */
+  // default settings
   OV7670_Init(&hi2c1);
   OV7670_ResetSW();
   OV7670_SetResolution(QVGA);
@@ -98,6 +99,18 @@ int main(void)
   OV7670_SetBrightness(120);
   OV7670_AutoGainMode(1);
   OV7670_ShowColorBar(0);
+  // for chromakey settings
+//  OV7670_Init(&hi2c1);
+//  OV7670_ResetSW();                 // QVGA + RGB565까지 설정
+//  OV7670_SetResolution(QVGA);
+//  OV7670_SetColorFormat(RGB565);
+//  OV7670_AutoExposureMode(ON);
+//  OV7670_AutoGainMode(ON);
+//  OV7670_SetBrightness(127);       // 밝기 보정값 0
+//  OV7670_ShowColorBar(OFF);
+//  OV7670_SetSaturation(90);
+//  OV7670_WriteSCCB(0x40, 0xD0);   // COM15: RGB565, 출력 범위 0x00~0xFF
+//  OV7670_AutoDeNoise(ON);
   /* USER CODE END 2 */
 
   /* Infinite loop */

@@ -15,6 +15,7 @@
 	)
 	(
 		// Users to add ports here
+		output	[1:0] o_chromakey_sel,
 		output [3:0] o_filter_sel,
 		// User ports ends
 		// Do not modify the ports beyond this line

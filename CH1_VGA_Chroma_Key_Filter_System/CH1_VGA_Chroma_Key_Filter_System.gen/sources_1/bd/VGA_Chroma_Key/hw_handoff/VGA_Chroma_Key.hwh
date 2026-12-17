@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Thu Dec 17 14:27:42 2026" VIVADOVERSION="2020.2">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Thu Dec 17 17:46:24 2026" VIVADOVERSION="2020.2">
 
   <SYSTEMINFO ARCH="artix7" BOARD="digilentinc.com:basys3:part0:1.2" DEVICE="7a35t" NAME="VGA_Chroma_Key" PACKAGE="cpg236" SPEEDGRADE="-1"/>
 
@@ -85,11 +85,6 @@
         <CONNECTION INSTANCE="axi_uartlite_PC" PORT="tx"/>
       </CONNECTIONS>
     </PORT>
-    <PORT DIR="I" LEFT="3" NAME="i_mode_sw" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_i_mode_sw">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="VGA_OV7670_0" PORT="i_mode_sw"/>
-      </CONNECTIONS>
-    </PORT>
     <PORT DIR="O" NAME="o_sioc" SIGIS="undef" SIGNAME="sccbip_0_sioc">
       <CONNECTIONS>
         <CONNECTION INSTANCE="sccbip_0" PORT="sioc"/>
@@ -98,11 +93,6 @@
     <PORT DIR="IO" NAME="io_siod" SIGIS="undef" SIGNAME="External_Ports_io_siod">
       <CONNECTIONS>
         <CONNECTION INSTANCE="sccbip_0" PORT="siod"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="I" NAME="i_chromakey_sw" SIGIS="undef" SIGNAME="External_Ports_i_chromakey_sw">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="VGA_OV7670_0" PORT="i_chromakey_sw"/>
       </CONNECTIONS>
     </PORT>
   </EXTERNALPORTS>
@@ -117,7 +107,7 @@
   </EXTERNALINTERFACES>
 
   <MODULES>
-    <MODULE COREREVISION="13" FULLNAME="/VGA_OV7670_0" HWVERSION="1.0" INSTANCE="VGA_OV7670_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="VGA_OV7670" VLNV="xilinx.com:user:VGA_OV7670:1.0">
+    <MODULE COREREVISION="15" FULLNAME="/VGA_OV7670_0" HWVERSION="1.0" INSTANCE="VGA_OV7670_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="VGA_OV7670" VLNV="xilinx.com:user:VGA_OV7670:1.0">
       <DOCUMENTS/>
       <ADDRESSBLOCKS>
         <ADDRESSBLOCK ACCESS="" INTERFACE="S00_AXI" NAME="S00_AXI_reg" RANGE="4096" USAGE="register"/>
@@ -131,16 +121,6 @@
         <PARAMETER NAME="C_S00_AXI_HIGHADDR" VALUE="0x44A0FFFF"/>
       </PARAMETERS>
       <PORTS>
-        <PORT DIR="I" LEFT="3" NAME="i_mode_sw" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_i_mode_sw">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="External_Ports" PORT="i_mode_sw"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="i_chromakey_sw" SIGIS="undef" SIGNAME="External_Ports_i_chromakey_sw">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="External_Ports" PORT="i_chromakey_sw"/>
-          </CONNECTIONS>
-        </PORT>
         <PORT CLKFREQUENCY="100000000" DIR="I" NAME="i_cam_clk" SIGIS="clk" SIGNAME="External_Ports_i_cam_clk">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="i_cam_clk"/>

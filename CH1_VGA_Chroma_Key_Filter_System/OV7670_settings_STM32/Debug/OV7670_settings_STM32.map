@@ -3443,18 +3443,18 @@ LOAD C:/ST/STM32CubeIDE_2.2.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.exte
  .debug_macro   0x0001545b      0x217 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o
  .debug_macro   0x00015672      0x1ed ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o
 
-.debug_line     0x00000000     0x99e3
+.debug_line     0x00000000     0x99e5
  .debug_line    0x00000000      0xedb ./Core/Src/OV7670.o
- .debug_line    0x00000edb      0x829 ./Core/Src/main.o
- .debug_line    0x00001704      0x780 ./Core/Src/stm32f4xx_hal_msp.o
- .debug_line    0x00001e84      0x7e1 ./Core/Src/stm32f4xx_it.o
- .debug_line    0x00002665      0x7a8 ./Core/Src/system_stm32f4xx.o
- .debug_line    0x00002e0d       0x7a ./Core/Startup/startup_stm32f411retx.o
- .debug_line    0x00002e87      0xa27 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o
- .debug_line    0x000038ae      0xcf4 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o
- .debug_line    0x000045a2      0xb3d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o
- .debug_line    0x000050df     0x3ad1 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o
- .debug_line    0x00008bb0      0xe33 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o
+ .debug_line    0x00000edb      0x82b ./Core/Src/main.o
+ .debug_line    0x00001706      0x780 ./Core/Src/stm32f4xx_hal_msp.o
+ .debug_line    0x00001e86      0x7e1 ./Core/Src/stm32f4xx_it.o
+ .debug_line    0x00002667      0x7a8 ./Core/Src/system_stm32f4xx.o
+ .debug_line    0x00002e0f       0x7a ./Core/Startup/startup_stm32f411retx.o
+ .debug_line    0x00002e89      0xa27 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o
+ .debug_line    0x000038b0      0xcf4 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o
+ .debug_line    0x000045a4      0xb3d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o
+ .debug_line    0x000050e1     0x3ad1 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o
+ .debug_line    0x00008bb2      0xe33 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o
 
 .debug_str      0x00000000    0x86309
  .debug_str     0x00000000    0x86309 ./Core/Src/OV7670.o

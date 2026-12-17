@@ -15,7 +15,7 @@ module vga_ov7670_top #(
     // input  logic [3:0] i_bin_threshold_sw,
     // input  logic       i_sobel_sw,
     // input  logic [3:0] i_sobel_threshold_sw,
-    input  logic       i_chromakey_sw,
+    input  logic  [1:0]     i_chromakey_sw,
     input  logic [3:0] i_mode_sw,
     // external port(OV7670)
     // output logic       o_clk_25,
@@ -89,7 +89,7 @@ module vga_ov7670_top #(
     chromakey U_CHROMAKEY (
         .i_clk   (i_clk),
         .i_rst   (w_rst_n),
-        .i_en    (i_chromakey_sw),
+        .i_en    (i_chromakey_sw[0]),
         .i_Hsync (e_Hsync),
         .i_Vsync (e_Vsync),
         .i_de    (),
@@ -2120,22 +2120,82 @@ module framebuffer_reader #(
     output logic [11:0] o_rgb
 );
     // logic
-    logic r_de;
-    // logic w_dispArea;
+    logic       r_de;
+    logic [1:0] w_bayer;  // 2x2 Bayer: [[0,2],[3,1]]
+    logic [5:0] w_r, w_b; // 5bit + 디더 (자리올림 포함 6bit)
+    logic [6:0] w_g;      // 6bit + 디더 (자리올림 포함 7bit)
 
     // CL(assign)
-    // assign w_dispArea = i_de && (i_Xpixel < 320) && (i_Ypixel < 240);
+    // 카메라 320x240 → 화면 640x480 (픽셀 2배 확대)
+    assign o_addr  = (i_de) ? i_Xpixel[9:1] + (320 * (i_Ypixel[9:1])) : 0;
 
-    assign o_addr = (i_de) ? i_Xpixel[9:1] + (320 * (i_Ypixel[9:1])) : 0;
-    // : (!i_mode && w_dispArea) ?(i_Xpixel) + (320 * (i_Ypixel))  : 0;
-    assign o_rgb  = (i_de) ? {i_data[15:12], i_data[10:7], i_data[4:1]} : 0;
-    // : (!i_mode && w_dispArea) ? {i_data[15:12], i_data[10:7], i_data[4:1]} : 0;
+    // 2x2 디더링: 확대된 2x2 화면 픽셀마다 반올림 기준을 다르게 줌
+    assign w_bayer = {i_Xpixel[0] ^ i_Ypixel[0], i_Ypixel[0]};
+    assign w_r     = i_data[15:11] + w_bayer[1];  // 1비트 버림 → 0/1 체커보드
+    assign w_g     = i_data[10:5]  + w_bayer;     // 2비트 버림 → 0~3
+    assign w_b     = i_data[4:0]   + w_bayer[1];
+
+    // RGB565 → RGB444, 최대값을 넘으면 15로 포화
+    assign o_rgb = (i_de) ? { (w_r[5] ? 4'hF : w_r[4:1]),
+                              (w_g[6] ? 4'hF : w_g[5:2]),
+                              (w_b[5] ? 4'hF : w_b[4:1]) } : 12'h000;
 
     // SL
     always_ff @(posedge i_clk or posedge i_rst) begin
         if (i_rst) r_de <= 1'b0;
-        else r_de <= i_de;
+        else       r_de <= i_de;
     end
+
+endmodule
+
+
+// // framebuffer_reader
+// module framebuffer_reader #(
+//     parameter COL = 800,
+//     parameter ROW = 525
+// ) (
+//     input  logic        i_clk,
+//     input  logic        i_rst,
+//     // control signal
+//     input  logic        i_de,
+//     input  logic [ 9:0] i_Xpixel,
+//     input  logic [ 9:0] i_Ypixel,
+//     // ROM port
+//     output logic [16:0] o_addr,
+//     input  logic [15:0] i_data,
+//     // external port
+//     output logic [11:0] o_rgb
+// );
+// logic [1:0] w_bayer;                 // 2x2 Bayer: [[0,2],[3,1]]
+// logic [5:0] w_r, w_b;
+// logic [6:0] w_g;
+
+// assign w_bayer = {i_Xpixel[0] ^ i_Ypixel[0], i_Ypixel[0]};
+// assign w_r = i_data[15:11] + w_bayer[1];   // 1비트 버림 → 0/1 체커보드
+// assign w_g = i_data[10:5]  + w_bayer;      // 2비트 버림 → 0~3
+// assign w_b = i_data[4:0]   + w_bayer[1];
+
+// assign o_rgb = (i_de) ? { (w_r[5] ? 4'hF : w_r[4:1]),
+//                           (w_g[6] ? 4'hF : w_g[5:2]),
+//                           (w_b[5] ? 4'hF : w_b[4:1]) } : 0;
+
+    // // logic
+    // logic r_de;
+    // // logic w_dispArea;
+
+    // // CL(assign)
+    // // assign w_dispArea = i_de && (i_Xpixel < 320) && (i_Ypixel < 240);
+
+    // assign o_addr = (i_de) ? i_Xpixel[9:1] + (320 * (i_Ypixel[9:1])) : 0;
+    // // : (!i_mode && w_dispArea) ?(i_Xpixel) + (320 * (i_Ypixel))  : 0;
+    // assign o_rgb  = (i_de) ? {i_data[15:12], i_data[10:7], i_data[4:1]} : 0;
+    // // : (!i_mode && w_dispArea) ? {i_data[15:12], i_data[10:7], i_data[4:1]} : 0;
+
+    // // SL
+    // always_ff @(posedge i_clk or posedge i_rst) begin
+    //     if (i_rst) r_de <= 1'b0;
+    //     else r_de <= i_de;
+    // end
 
 endmodule
 

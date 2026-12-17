@@ -1,7 +1,7 @@
 Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-| Date         : Thu Dec 17 14:30:25 2026
+| Date         : Thu Dec 17 17:38:52 2026
 | Host         : DESKTOP-7CFQ9ND running 64-bit major release  (build 9200)
 | Command      : report_utilization -file VGA_Chroma_Key_wrapper_utilization_synth.rpt -pb VGA_Chroma_Key_wrapper_utilization_synth.pb
 | Design       : VGA_Chroma_Key_wrapper
@@ -30,13 +30,13 @@ Table of Contents
 +----------------------------+------+-------+-----------+-------+
 |          Site Type         | Used | Fixed | Available | Util% |
 +----------------------------+------+-------+-----------+-------+
-| Slice LUTs*                | 3151 |     0 |     20800 | 15.15 |
-|   LUT as Logic             | 2758 |     0 |     20800 | 13.26 |
+| Slice LUTs*                | 3094 |     0 |     20800 | 14.88 |
+|   LUT as Logic             | 2701 |     0 |     20800 | 12.99 |
 |   LUT as Memory            |  393 |     0 |      9600 |  4.09 |
 |     LUT as Distributed RAM |  248 |     0 |           |       |
 |     LUT as Shift Register  |  145 |     0 |           |       |
-| Slice Registers            | 2550 |     0 |     41600 |  6.13 |
-|   Register as Flip Flop    | 2549 |     0 |     41600 |  6.13 |
+| Slice Registers            | 2553 |     0 |     41600 |  6.14 |
+|   Register as Flip Flop    | 2552 |     0 |     41600 |  6.13 |
 |   Register as Latch        |    0 |     0 |     41600 |  0.00 |
 |   Register as AND/OR       |    1 |     0 |     41600 | <0.01 |
 | F7 Muxes                   |  170 |     0 |     16300 |  1.04 |
@@ -58,9 +58,9 @@ Table of Contents
 | 0     |            _ |       Reset |            - |
 | 0     |          Yes |           - |            - |
 | 19    |          Yes |           - |          Set |
-| 558   |          Yes |           - |        Reset |
+| 563   |          Yes |           - |        Reset |
 | 81    |          Yes |         Set |            - |
-| 1891  |          Yes |       Reset |            - |
+| 1889  |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -70,9 +70,9 @@ Table of Contents
 +-------------------+------+-------+-----------+-------+
 |     Site Type     | Used | Fixed | Available | Util% |
 +-------------------+------+-------+-----------+-------+
-| Block RAM Tile    | 40.5 |     0 |        50 | 81.00 |
-|   RAMB36/FIFO*    |   40 |     0 |        50 | 80.00 |
-|     RAMB36E1 only |   40 |       |           |       |
+| Block RAM Tile    | 36.5 |     0 |        50 | 73.00 |
+|   RAMB36/FIFO*    |   36 |     0 |        50 | 72.00 |
+|     RAMB36E1 only |   36 |       |           |       |
 |   RAMB18          |    1 |     0 |       100 |  1.00 |
 |     RAMB18E1 only |    1 |       |           |       |
 +-------------------+------+-------+-----------+-------+
@@ -95,7 +95,7 @@ Table of Contents
 +-----------------------------+------+-------+-----------+-------+
 |          Site Type          | Used | Fixed | Available | Util% |
 +-----------------------------+------+-------+-----------+-------+
-| Bonded IOB                  |   38 |     0 |       106 | 35.85 |
+| Bonded IOB                  |   34 |     0 |       106 | 32.08 |
 | Bonded IPADs                |    0 |     0 |        10 |  0.00 |
 | Bonded OPADs                |    0 |     0 |         4 |  0.00 |
 | PHY_CONTROL                 |    0 |     0 |         5 |  0.00 |
@@ -154,26 +154,26 @@ Table of Contents
 +------------+------+---------------------+
 |  Ref Name  | Used | Functional Category |
 +------------+------+---------------------+
-| FDRE       | 1891 |        Flop & Latch |
-| LUT6       | 1162 |                 LUT |
-| LUT5       |  765 |                 LUT |
-| FDCE       |  558 |        Flop & Latch |
-| LUT3       |  553 |                 LUT |
-| LUT4       |  457 |                 LUT |
-| LUT2       |  296 |                 LUT |
+| FDRE       | 1889 |        Flop & Latch |
+| LUT6       | 1119 |                 LUT |
+| LUT5       |  771 |                 LUT |
+| FDCE       |  563 |        Flop & Latch |
+| LUT3       |  550 |                 LUT |
+| LUT4       |  458 |                 LUT |
+| LUT2       |  281 |                 LUT |
 | MUXF7      |  170 |               MuxFx |
 | RAMD32     |  160 |  Distributed Memory |
 | SRL16E     |  137 |  Distributed Memory |
 | RAMS64E    |  120 |  Distributed Memory |
-| CARRY4     |   99 |          CarryLogic |
+| CARRY4     |   93 |          CarryLogic |
 | FDSE       |   81 |        Flop & Latch |
-| LUT1       |   57 |                 LUT |
-| RAMB36E1   |   40 |        Block Memory |
+| LUT1       |   54 |                 LUT |
+| RAMB36E1   |   36 |        Block Memory |
 | RAMS32     |   32 |  Distributed Memory |
 | MUXF8      |   24 |               MuxFx |
-| IBUF       |   20 |                  IO |
 | FDPE       |   19 |        Flop & Latch |
 | OBUF       |   18 |                  IO |
+| IBUF       |   16 |                  IO |
 | SRLC16E    |    8 |  Distributed Memory |
 | BUFG       |    5 |               Clock |
 | RAMB18E1   |    1 |        Block Memory |
