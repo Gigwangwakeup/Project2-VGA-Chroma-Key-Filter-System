@@ -80,7 +80,8 @@ int OV7670_Init(void)
 
 	// Enable automatic exposure, gain, and white balance by keeping the default COM8 value (0xE7).
 	t = rd(REG_COM8);
-	wr(REG_COM8, t | 0x07);
+	// wr(REG_COM8, t | 0x07);
+	wr(REG_COM8, (t | 0x05) & ~0x02);
 
 	OV7670_SetBrightness(120);
 

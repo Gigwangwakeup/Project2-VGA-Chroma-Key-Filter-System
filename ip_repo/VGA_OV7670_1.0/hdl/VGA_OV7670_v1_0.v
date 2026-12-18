@@ -56,8 +56,10 @@ module VGA_OV7670_v1_0 #(
     input  wire                                  s00_axi_rready
 );
     // my code begin
-    wire [1:0] w_chromakey_sel;
-    wire [2:0] w_filter_sel;
+    wire [11:0] w_rgb_max;
+    wire [11:0] w_rgb_min;
+    wire [ 1:0] w_chromakey_sel;
+    wire [ 2:0] w_filter_sel;
     // my code end
 
     // Instantiation of Axi Bus Interface S00_AXI
@@ -68,6 +70,8 @@ module VGA_OV7670_v1_0 #(
         // my code begin
         .o_chromakey_sel(w_chromakey_sel),
         .o_filter_sel   (w_filter_sel),
+        .o_rgb_max      (w_rgb_max),
+        .o_rgb_min      (w_rgb_min),
         // my code end
         .S_AXI_ACLK     (s00_axi_aclk),
         .S_AXI_ARESETN  (s00_axi_aresetn),
@@ -100,6 +104,8 @@ module VGA_OV7670_v1_0 #(
         // sw
         .i_chromakey_sw(w_chromakey_sel),
         .i_mode_sw     (w_filter_sel),
+        .i_rgb_max     (w_rgb_max),
+        .i_rgb_min     (w_rgb_min),
         // external port(OV7670)
         // output logic       o_clk_25,
         .i_cam_clk     (i_cam_clk),

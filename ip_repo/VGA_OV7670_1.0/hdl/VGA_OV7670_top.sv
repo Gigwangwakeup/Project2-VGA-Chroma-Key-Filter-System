@@ -2870,14 +2870,16 @@ module chromakey (
             o_Vsync <= 1'b1;
             o_de    <= 1'b0;
         end else begin
-            // o_rgb   <= (i_en && is_green) ? i_bg_rgb : i_rgb;
-            o_rgb   <= (i_en) ? i_bg_rgb : i_rgb;
+            o_rgb   <= (i_en && is_green) ? i_bg_rgb : i_rgb;
+            // o_rgb   <= (i_en) ? i_bg_rgb : i_rgb;
             o_Hsync <= i_Hsync;
             o_Vsync <= i_Vsync;
             o_de    <= i_de;
         end
     end
 endmodule
+
+
 
 // pipeline
 module vga_ov7670_pipeline (

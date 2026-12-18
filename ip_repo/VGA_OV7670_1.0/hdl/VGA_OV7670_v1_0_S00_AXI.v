@@ -17,6 +17,8 @@
 		// Users to add ports here
 		output	[1:0] o_chromakey_sel,
 		output [2:0] o_filter_sel,
+		output	[11:0] o_rgb_max,
+		output	[11:0] o_rgb_min,
 		// User ports ends
 		// Do not modify the ports beyond this line
 
@@ -132,6 +134,8 @@
 	// my code begin
 	assign o_filter_sel = slv_reg0[2:0];
 	assign o_chromakey_sel = slv_reg0[4:3];
+	assign o_rgb_max = slv_reg0[16:5];
+	assign o_rgb_min = slv_reg0[28:17];
 	// my code end
 
 	always @( posedge S_AXI_ACLK )
