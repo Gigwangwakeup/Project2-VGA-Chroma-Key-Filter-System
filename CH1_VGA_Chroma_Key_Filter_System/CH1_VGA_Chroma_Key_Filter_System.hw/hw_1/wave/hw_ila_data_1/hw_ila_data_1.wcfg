@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="V:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.hw/hw_1/wave/hw_ila_data_1/hw_ila_data_1.wdb" id="1">
+         <top_modules>
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0fs"></ZoomStartTime>
+      <ZoomEndTime time="3fs"></ZoomEndTime>
+      <Cursor1Time time="2fs"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="210"></NameColumnWidth>
+      <ValueColumnWidth column_width="85"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="3" />
+   <wvobject fp_name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/e_rgb" type="array">
+      <obj_property name="DisplayName">FullPathName</obj_property>
+      <obj_property name="ElementShortName">VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/e_rgb[11:0]</obj_property>
+      <obj_property name="ObjectShortName">e_rgb[11:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject fp_name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Xpixel" type="array">
+      <obj_property name="DisplayName">FullPathName</obj_property>
+      <obj_property name="ElementShortName">VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Xpixel[9:0]</obj_property>
+      <obj_property name="ObjectShortName">w_Xpixel[9:0]</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject fp_name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Ypixel" type="array">
+      <obj_property name="DisplayName">FullPathName</obj_property>
+      <obj_property name="ElementShortName">VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Ypixel[9:0]</obj_property>
+      <obj_property name="ObjectShortName">w_Ypixel[9:0]</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+</wave_config>

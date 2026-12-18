@@ -19,6 +19,6 @@ targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
 rst -system
 after 3000
 targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
-dow D:/github/Project2-VGA-Chroma-Key-Filter-System/vitis_workspace/chromakey_filter/Release/chromakey_filter.elf
+dow D:/github/Project2-VGA-Chroma-Key-Filter-System/vitis_workspace/chromakey_filter/Debug/chromakey_filter.elf
 targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
 con

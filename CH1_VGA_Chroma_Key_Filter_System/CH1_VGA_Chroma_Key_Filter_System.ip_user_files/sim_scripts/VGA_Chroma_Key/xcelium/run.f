@@ -5,16 +5,6 @@
 -makelib xcelium_lib/xpm \
   "C:/Xilinx/Vivado/2020.2/data/ip/xpm/xpm_VCOMP.vhd" \
 -endlib
--makelib xcelium_lib/xil_defaultlib \
-  "../../../bd/VGA_Chroma_Key/ipshared/fd14/hdl/VGA_OV7670_v1_0_S00_AXI.v" \
--endlib
--makelib xcelium_lib/xil_defaultlib -sv \
-  "../../../bd/VGA_Chroma_Key/ipshared/fd14/hdl/VGA_OV7670_top.sv" \
--endlib
--makelib xcelium_lib/xil_defaultlib \
-  "../../../bd/VGA_Chroma_Key/ipshared/fd14/hdl/VGA_OV7670_v1_0.v" \
-  "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_VGA_OV7670_0_0/sim/VGA_Chroma_Key_VGA_OV7670_0_0.v" \
--endlib
 -makelib xcelium_lib/microblaze_v11_0_4 \
   "../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9285/hdl/microblaze_v11_0_vh_rfs.vhd" \
 -endlib
@@ -63,30 +53,6 @@
 -makelib xcelium_lib/xil_defaultlib \
   "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_lmb_bram_0/sim/VGA_Chroma_Key_lmb_bram_0.v" \
 -endlib
--makelib xcelium_lib/axi_intc_v4_1_15 \
-  "../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/47b8/hdl/axi_intc_v4_1_vh_rfs.vhd" \
--endlib
--makelib xcelium_lib/xil_defaultlib \
-  "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_microblaze_0_axi_intc_0/sim/VGA_Chroma_Key_microblaze_0_axi_intc_0.vhd" \
--endlib
--makelib xcelium_lib/xlconcat_v2_1_4 \
-  "../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/4b67/hdl/xlconcat_v2_1_vl_rfs.v" \
--endlib
--makelib xcelium_lib/xil_defaultlib \
-  "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_microblaze_0_xlconcat_0/sim/VGA_Chroma_Key_microblaze_0_xlconcat_0.v" \
--endlib
--makelib xcelium_lib/mdm_v3_2_19 \
-  "../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/8715/hdl/mdm_v3_2_vh_rfs.vhd" \
--endlib
--makelib xcelium_lib/xil_defaultlib \
-  "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_mdm_1_0/sim/VGA_Chroma_Key_mdm_1_0.vhd" \
--endlib
--makelib xcelium_lib/proc_sys_reset_v5_0_13 \
-  "../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/8842/hdl/proc_sys_reset_v5_0_vh_rfs.vhd" \
--endlib
--makelib xcelium_lib/xil_defaultlib \
-  "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_rst_clk_wiz_100M_0/sim/VGA_Chroma_Key_rst_clk_wiz_100M_0.vhd" \
--endlib
 -makelib xcelium_lib/generic_baseblocks_v2_1_0 \
   "../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/b752/hdl/generic_baseblocks_v2_1_vl_rfs.v" \
 -endlib
@@ -114,7 +80,29 @@
 -makelib xcelium_lib/xil_defaultlib \
   "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_xbar_0/sim/VGA_Chroma_Key_xbar_0.v" \
 -endlib
+-makelib xcelium_lib/axi_intc_v4_1_15 \
+  "../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/47b8/hdl/axi_intc_v4_1_vh_rfs.vhd" \
+-endlib
 -makelib xcelium_lib/xil_defaultlib \
+  "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_microblaze_0_axi_intc_0/sim/VGA_Chroma_Key_microblaze_0_axi_intc_0.vhd" \
+-endlib
+-makelib xcelium_lib/xlconcat_v2_1_4 \
+  "../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/4b67/hdl/xlconcat_v2_1_vl_rfs.v" \
+-endlib
+-makelib xcelium_lib/xil_defaultlib \
+  "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_microblaze_0_xlconcat_0/sim/VGA_Chroma_Key_microblaze_0_xlconcat_0.v" \
+-endlib
+-makelib xcelium_lib/mdm_v3_2_19 \
+  "../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/8715/hdl/mdm_v3_2_vh_rfs.vhd" \
+-endlib
+-makelib xcelium_lib/xil_defaultlib \
+  "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_mdm_1_0/sim/VGA_Chroma_Key_mdm_1_0.vhd" \
+-endlib
+-makelib xcelium_lib/proc_sys_reset_v5_0_13 \
+  "../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/8842/hdl/proc_sys_reset_v5_0_vh_rfs.vhd" \
+-endlib
+-makelib xcelium_lib/xil_defaultlib \
+  "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_rst_clk_wiz_100M_0/sim/VGA_Chroma_Key_rst_clk_wiz_100M_0.vhd" \
   "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_1_0/sim/VGA_Chroma_Key_axi_uartlite_1_0.vhd" \
 -endlib
 -makelib xcelium_lib/xil_defaultlib \
@@ -126,6 +114,15 @@
 -makelib xcelium_lib/xil_defaultlib \
   "../../../bd/VGA_Chroma_Key/ipshared/cce8/hdl/sccbip_v1_0.v" \
   "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_sccbip_0_0/sim/VGA_Chroma_Key_sccbip_0_0.v" \
+  "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_VGA_OV7670_0_0/src/ila_0/sim/ila_0.v" \
+  "../../../bd/VGA_Chroma_Key/ipshared/d94e/hdl/VGA_OV7670_v1_0_S00_AXI.v" \
+-endlib
+-makelib xcelium_lib/xil_defaultlib -sv \
+  "../../../bd/VGA_Chroma_Key/ipshared/d94e/hdl/VGA_OV7670_top.sv" \
+-endlib
+-makelib xcelium_lib/xil_defaultlib \
+  "../../../bd/VGA_Chroma_Key/ipshared/d94e/hdl/VGA_OV7670_v1_0.v" \
+  "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_VGA_OV7670_0_0/sim/VGA_Chroma_Key_VGA_OV7670_0_0.v" \
   "../../../bd/VGA_Chroma_Key/sim/VGA_Chroma_Key.v" \
 -endlib
 -makelib xcelium_lib/xil_defaultlib \

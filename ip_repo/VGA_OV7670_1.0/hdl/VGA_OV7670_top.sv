@@ -17,7 +17,7 @@ module vga_ov7670_top #(
     // input  logic       i_sobel_sw,
     // input  logic [3:0] i_sobel_threshold_sw,
     input  logic  [1:0]     i_chromakey_sw,
-    input  logic [3:0] i_mode_sw,
+    input  logic [2:0] i_mode_sw,
     // external port(OV7670)
     // output logic       o_clk_25,
     input  logic       i_cam_clk,
@@ -321,6 +321,8 @@ module vga_ov7670_3x3 #(
     localparam logic [2:0] MODE_SHARPEN = 3'b100;
     localparam logic [2:0] MODE_EMBOSS = 3'b101;
     localparam logic [2:0] MODE_MEDIAN = 3'b110;
+    localparam logic [2:0] MODE_CARTOON = 3'b111;
+    logic [11:0] w_cartoon_rgb;
 
     // logic
     logic r_Hsync_d1, r_Vsync_d1, r_de_d1;
@@ -334,9 +336,9 @@ module vga_ov7670_3x3 #(
 
     //-------------------
     // linebuffer 2line (RGB 12bit)
-    //-------------------
-    logic [11:0] r_line1               [0:639];
-    logic [11:0] r_line2               [0:639];
+    //-------------------dk
+    logic [11:0] r_line1              [0:639];
+    logic [11:0] r_line2              [0:639];
 
     // SL
     always_ff @(posedge i_clk) begin
@@ -405,6 +407,23 @@ module vga_ov7670_3x3 #(
         .o_rgb      (w_nonlinear_rgb)
     );
 
+    vga_ov7670_cartoon U_VGA_FILTER_CARTOON (
+        .i_clk(i_clk),
+        .i_rst(i_rst),
+        .i_win_valid(r_win_valid),
+        .i_edge_th  (10'd64),        // 스위치로 조절하려면 예: {sw[15:12], 6'd0}
+        .i_p00(r_p00),
+        .i_p01(r_p01),
+        .i_p02(r_p02),
+        .i_p10(r_p10),
+        .i_p11(r_p11),
+        .i_p12(r_p12),
+        .i_p20(r_p20),
+        .i_p21(r_p21),
+        .i_p22(r_p22),
+        .o_rgb(w_cartoon_rgb)
+    );
+
     //-------------------
     // conv. (gaussian / sharpen / color emboss - 2 cycle delay)
     //-------------------
@@ -470,6 +489,7 @@ module vga_ov7670_3x3 #(
             case (i_filter_sel)
                 MODE_GAUSSIAN, MODE_SHARPEN, MODE_EMBOSS: o_rgb = w_conv_rgb;
                 MODE_MEDIAN: o_rgb = w_nonlinear_rgb;
+                MODE_CARTOON: o_rgb = w_cartoon_rgb;
                 default: o_rgb = r_rgb_d3;
             endcase
         end
@@ -526,6 +546,7 @@ module vga_ov7670_conv (
     localparam logic signed [3:0] E_K00 = -4'sd2, E_K01 = -4'sd1, E_K02 = 4'sd0;
     localparam logic signed [3:0] E_K10 = -4'sd1, E_K11 = 4'sd1, E_K12 = 4'sd1;
     localparam logic signed [3:0] E_K20 = 4'sd0, E_K21 = 4'sd1, E_K22 = 4'sd2;
+
 
     // logic
     logic signed [3:0] w_k00, w_k01, w_k02;
@@ -1023,6 +1044,916 @@ module median_sort2 (
     assign o_min = (i_a < i_b) ? i_a : i_b;  // smaller one
     assign o_max = (i_a < i_b) ? i_b : i_a;  // larger one
 endmodule
+
+// 3x3 cartoon filter (edge line + color quantization)
+//  - vga_ov7670_conv / vga_ov7670_median 과 동일한 인터페이스, 동일한 2 cycle delay
+//  - stage 1 : 9픽셀 밝기(Y) 계산 -> Sobel 양/음 부분합, 채널별 가우시안 합   (register)
+//  - stage 2 : |Gx|+|Gy| 임계값 비교, 블러값 4단계 양자화, 엣지면 검정     (o_rgb register)
+module vga_ov7670_cartoon (
+    // clock, reset
+    input logic i_clk,
+    input logic i_rst,
+    // control signal
+    input logic i_win_valid,
+    input  logic [ 9:0] i_edge_th,    // 엣지 임계값 (|Gx|+|Gy| 범위 0~960), 시작값 64 추천
+    // 3x3 window (RGB444)
+    input logic [11:0] i_p00,
+    input logic [11:0] i_p01,
+    input logic [11:0] i_p02,
+    input logic [11:0] i_p10,
+    input logic [11:0] i_p11,
+    input logic [11:0] i_p12,
+    input logic [11:0] i_p20,
+    input logic [11:0] i_p21,
+    input logic [11:0] i_p22,
+    // output (2 cycle delay)
+    output logic [11:0] o_rgb
+);
+    //-------------------
+    // function
+    //-------------------
+    // Y ~= (2R + 5G + B) / 8  -> 여기서는 나누지 않고 0~120 범위 그대로 사용
+    function automatic logic [6:0] f_luma(input logic [11:0] rgb);
+        return ({3'b0, rgb[11:8]} << 1)
+             + ({3'b0, rgb[ 7:4]} << 2) + {3'b0, rgb[7:4]}
+             +  {3'b0, rgb[ 3:0]};
+    endfunction
+
+    // Gaussian 3x3 합 (1 2 1 / 2 4 2 / 1 2 1), 최대 15*16 = 240
+    function automatic logic [7:0] f_gauss(input logic [3:0] a00, a01, a02,
+                                           input logic [3:0] a10, a11, a12,
+                                           input logic [3:0] a20, a21, a22);
+        return  {4'b0, a00}       + ({4'b0, a01} << 1) +  {4'b0, a02}
+             + ({4'b0, a10} << 1) + ({4'b0, a11} << 2) + ({4'b0, a12} << 1)
+             +  {4'b0, a20}       + ({4'b0, a21} << 1) +  {4'b0, a22};
+    endfunction
+
+    // 가우시안 합 -> 블러값(반올림) -> 4단계 양자화 (0, 5, 10, 15)
+    function automatic logic [3:0] f_quant(input logic [7:0] sum);
+        logic [7:0] w_rnd;
+        logic [1:0] w_q;
+        w_rnd = sum + 8'd8;  // 최대 248, (sum+8)>>4 = 반올림한 블러값
+        w_q   = w_rnd[7:6];  // 블러값[3:2]
+        return {w_q, 2'b00} + {2'b00, w_q};  // w_q * 5 : 전체 밝기 범위 사용
+    endfunction
+
+    //-------------------
+    // stage 1 (CL)
+    //-------------------
+    // luma
+    logic [6:0] w_y00, w_y01, w_y02;
+    logic [6:0] w_y10, w_y11, w_y12;
+    logic [6:0] w_y20, w_y21, w_y22;
+
+    assign w_y00 = f_luma(i_p00);
+    assign w_y01 = f_luma(i_p01);
+    assign w_y02 = f_luma(i_p02);
+    assign w_y10 = f_luma(i_p10);
+    assign w_y11 = f_luma(i_p11);
+    assign w_y12 = f_luma(i_p12);
+    assign w_y20 = f_luma(i_p20);
+    assign w_y21 = f_luma(i_p21);
+    assign w_y22 = f_luma(i_p22);
+
+    // Sobel 부분합 (최대 120*4 = 480 -> 9bit)
+    //  p0x : 위쪽 줄(line2), p2x : 아래쪽 줄(현재 입력)
+    //  px0 : 왼쪽(가장 오래된 픽셀), px2 : 오른쪽
+    logic [8:0] w_gx_r, w_gx_l;  // Gx = 오른쪽 열 - 왼쪽 열
+    logic [8:0] w_gy_b, w_gy_t;  // Gy = 아래쪽 행 - 위쪽 행
+
+    assign w_gx_r = w_y02 + (w_y12 << 1) + w_y22;
+    assign w_gx_l = w_y00 + (w_y10 << 1) + w_y20;
+    assign w_gy_b = w_y20 + (w_y21 << 1) + w_y22;
+    assign w_gy_t = w_y00 + (w_y01 << 1) + w_y02;
+
+    // 채널별 가우시안 합
+    logic [7:0] w_sum_r, w_sum_g, w_sum_b;
+
+    assign w_sum_r = f_gauss(
+        i_p00[11:8],
+        i_p01[11:8],
+        i_p02[11:8],
+        i_p10[11:8],
+        i_p11[11:8],
+        i_p12[11:8],
+        i_p20[11:8],
+        i_p21[11:8],
+        i_p22[11:8]
+    );
+    assign w_sum_g = f_gauss(
+        i_p00[7:4],
+        i_p01[7:4],
+        i_p02[7:4],
+        i_p10[7:4],
+        i_p11[7:4],
+        i_p12[7:4],
+        i_p20[7:4],
+        i_p21[7:4],
+        i_p22[7:4]
+    );
+    assign w_sum_b = f_gauss(
+        i_p00[3:0],
+        i_p01[3:0],
+        i_p02[3:0],
+        i_p10[3:0],
+        i_p11[3:0],
+        i_p12[3:0],
+        i_p20[3:0],
+        i_p21[3:0],
+        i_p22[3:0]
+    );
+
+    //-------------------
+    // stage 1 (SL : pipeline register - for sta)
+    //-------------------
+    logic [8:0] r_gx_r, r_gx_l, r_gy_b, r_gy_t;
+    logic [7:0] r_sum_r, r_sum_g, r_sum_b;
+    logic        r_win_valid_d1;
+    logic [11:0] r_p22_d1;
+
+    always_ff @(posedge i_clk or posedge i_rst) begin
+        if (i_rst) begin
+            r_gx_r         <= 9'd0;
+            r_gx_l         <= 9'd0;
+            r_gy_b         <= 9'd0;
+            r_gy_t         <= 9'd0;
+            r_sum_r        <= 8'd0;
+            r_sum_g        <= 8'd0;
+            r_sum_b        <= 8'd0;
+            r_win_valid_d1 <= 1'b0;
+            r_p22_d1       <= 12'h000;
+        end else begin
+            r_gx_r         <= w_gx_r;
+            r_gx_l         <= w_gx_l;
+            r_gy_b         <= w_gy_b;
+            r_gy_t         <= w_gy_t;
+            r_sum_r        <= w_sum_r;
+            r_sum_g        <= w_sum_g;
+            r_sum_b        <= w_sum_b;
+            r_win_valid_d1 <= i_win_valid;
+            r_p22_d1       <= i_p22;
+        end
+    end
+
+    //-------------------
+    // stage 2 (CL)
+    //-------------------
+    logic [8:0] w_gx_abs, w_gy_abs;
+    logic [9:0] w_mag;
+    logic       w_edge;
+    logic [3:0] w_r_q, w_g_q, w_b_q;
+
+    assign w_gx_abs = (r_gx_r >= r_gx_l) ? (r_gx_r - r_gx_l) : (r_gx_l - r_gx_r);
+    assign w_gy_abs = (r_gy_b >= r_gy_t) ? (r_gy_b - r_gy_t) : (r_gy_t - r_gy_b);
+    assign w_mag = {1'b0, w_gx_abs} + {1'b0, w_gy_abs};
+    assign w_edge = (w_mag > i_edge_th);
+
+    assign w_r_q = f_quant(r_sum_r);
+    assign w_g_q = f_quant(r_sum_g);
+    assign w_b_q = f_quant(r_sum_b);
+
+    //-------------------
+    // stage 2 (SL : output register)
+    //-------------------
+    always_ff @(posedge i_clk or posedge i_rst) begin
+        if (i_rst) begin
+            o_rgb <= 12'h000;
+        end else begin
+            if (!r_win_valid_d1) o_rgb <= r_p22_d1;  // 테두리: 원본 통과
+            else if (w_edge) o_rgb <= 12'h000;  // 윤곽선: 검정
+            else o_rgb <= {w_r_q, w_g_q, w_b_q};  // 면: 양자화된 색
+        end
+    end
+endmodule
+
+// // 3x3_filter
+// module vga_ov7670_3x3 #(
+//     parameter COL = 800,
+//     parameter ROW = 525
+// ) (
+//     // clock, reset
+//     input  logic                     i_clk,
+//     input  logic                     i_rst,
+//     // port
+//     input  logic                     i_Hsync,
+//     input  logic                     i_Vsync,
+//     input  logic                     i_pclk,
+//     input  logic                     i_de,
+//     input  logic [$clog2(COL) - 1:0] i_Xpixel,
+//     input  logic [$clog2(ROW) - 1:0] i_Ypixel,
+//     input  logic [              2:0] i_filter_sel,
+//     input  logic [             11:0] i_rgb,
+//     output logic                     o_Hsync,
+//     output logic                     o_Vsync,
+//     output logic [             11:0] o_rgb
+// );
+//     // localparam (3x3 filter mode)
+//     localparam logic [2:0] MODE_GAUSSIAN = 3'b011;
+//     localparam logic [2:0] MODE_SHARPEN = 3'b100;
+//     localparam logic [2:0] MODE_EMBOSS = 3'b101;
+//     localparam logic [2:0] MODE_MEDIAN = 3'b110;
+
+//     // logic
+//     logic r_Hsync_d1, r_Vsync_d1, r_de_d1;
+//     logic r_Hsync_d2, r_Vsync_d2;  // for sta
+//     logic r_de_d2;
+//     logic r_de_d3;  // for sta
+//     logic [11:0] r_rgb_d1, r_rgb_d2;
+//     logic [11:0] r_rgb_d3;  // for sta
+//     logic [11:0] w_nonlinear_rgb;
+//     logic [11:0] w_conv_rgb;
+
+//     //-------------------
+//     // linebuffer 2line (RGB 12bit)
+//     //-------------------
+//     logic [11:0] r_line1               [0:639];
+//     logic [11:0] r_line2               [0:639];
+
+//     // SL
+//     always_ff @(posedge i_clk) begin
+//         if (i_pclk && i_de) begin
+//             r_line1[i_Xpixel] <= i_rgb;
+//             r_line2[i_Xpixel] <= r_line1[i_Xpixel];
+//         end
+//     end
+
+
+//     //-------------------
+//     // 3x3 window
+//     // pixel value (RGB 12bit)
+//     //-------------------
+//     logic [11:0] r_p00, r_p01, r_p02;
+//     logic [11:0] r_p10, r_p11, r_p12;
+//     logic [11:0] r_p20, r_p21, r_p22;
+//     logic r_win_valid;
+
+//     // SL
+//     always_ff @(posedge i_clk or posedge i_rst) begin
+//         if (i_rst) begin
+//             r_p00 <= 12'h000;
+//             r_p01 <= 12'h000;
+//             r_p02 <= 12'h000;
+//             r_p10 <= 12'h000;
+//             r_p11 <= 12'h000;
+//             r_p12 <= 12'h000;
+//             r_p20 <= 12'h000;
+//             r_p21 <= 12'h000;
+//             r_p22 <= 12'h000;
+//             r_win_valid <= 1'b0;
+//         end else begin
+//             if (i_pclk && i_de) begin
+//                 r_p00 <= r_p01;
+//                 r_p01 <= r_p02;
+//                 r_p02 <= r_line2[i_Xpixel];
+//                 r_p10 <= r_p11;
+//                 r_p11 <= r_p12;
+//                 r_p12 <= r_line1[i_Xpixel];
+//                 r_p20 <= r_p21;
+//                 r_p21 <= r_p22;
+//                 r_p22 <= i_rgb;
+//                 r_win_valid <= (i_Xpixel >= 2) && (i_Ypixel >= 2);
+//             end
+//         end
+//     end
+
+
+//     //-------------------
+//     // non-linear (median - 2 cycle delay)
+//     //-------------------
+//     vga_ov7670_median U_VGA_FILTER_MEDIAN (
+//         .i_clk      (i_clk),
+//         .i_rst      (i_rst),
+//         .i_win_valid(r_win_valid),
+//         .i_p00      (r_p00),
+//         .i_p01      (r_p01),
+//         .i_p02      (r_p02),
+//         .i_p10      (r_p10),
+//         .i_p11      (r_p11),
+//         .i_p12      (r_p12),
+//         .i_p20      (r_p20),
+//         .i_p21      (r_p21),
+//         .i_p22      (r_p22),
+//         .o_rgb      (w_nonlinear_rgb)
+//     );
+
+//     //-------------------
+//     // conv. (gaussian / sharpen / color emboss - 2 cycle delay)
+//     //-------------------
+//     vga_ov7670_conv U_VGA_FILTER_CONV (
+//         .i_clk       (i_clk),
+//         .i_rst       (i_rst),
+//         .i_filter_sel(i_filter_sel),
+//         .i_win_valid (r_win_valid),
+//         .i_p00       (r_p00),
+//         .i_p01       (r_p01),
+//         .i_p02       (r_p02),
+//         .i_p10       (r_p10),
+//         .i_p11       (r_p11),
+//         .i_p12       (r_p12),
+//         .i_p20       (r_p20),
+//         .i_p21       (r_p21),
+//         .i_p22       (r_p22),
+//         .o_rgb       (w_conv_rgb)
+//     );
+
+//     //-------------------
+//     // output (3 cycle sync delay: 1 cycle window + 2 cycle filter)
+//     //-------------------
+//     // SL
+//     always_ff @(posedge i_clk or posedge i_rst) begin
+//         if (i_rst) begin
+//             r_Hsync_d1 <= 1'b1;
+//             r_Vsync_d1 <= 1'b1;
+//             r_Hsync_d2 <= 1'b1;   // for sta
+//             r_Vsync_d2 <= 1'b1;   // for sta
+//             o_Hsync    <= 1'b1;
+//             o_Vsync    <= 1'b1;
+//             r_de_d1    <= 1'b0;
+//             r_de_d2    <= 1'b0;
+//             r_de_d3    <= 1'b0;   // for sta
+//             r_rgb_d1   <= 12'h000;
+//             r_rgb_d2   <= 12'h000;
+//             r_rgb_d3   <= 12'h000; // for sta
+//         end else begin
+//             // 1 cycle delay (aligned with 3x3 window)
+//             r_Hsync_d1 <= i_Hsync;
+//             r_Vsync_d1 <= i_Vsync;
+//             r_de_d1    <= i_de;
+//             r_rgb_d1   <= i_rgb;
+//             // 2 cycle delay (for sta: aligned with filter pipeline stage 1)
+//             r_Hsync_d2 <= r_Hsync_d1; // for sta
+//             r_Vsync_d2 <= r_Vsync_d1; // for sta
+//             r_de_d2    <= r_de_d1;
+//             r_rgb_d2   <= r_rgb_d1;
+//             // 3 cycle delay (for sta: aligned with conv / non-linear output)
+//             o_Hsync    <= r_Hsync_d2; // for sta
+//             o_Vsync    <= r_Vsync_d2; // for sta
+//             r_de_d3    <= r_de_d2;    // for sta
+//             r_rgb_d3   <= r_rgb_d2;   // for sta
+//         end
+//     end
+
+//     // CL (3x3 output mux)
+//     always_comb begin
+//         if (!r_de_d3) begin
+//             o_rgb = 12'h000;
+//         end else begin
+//             case (i_filter_sel)
+//                 MODE_GAUSSIAN, MODE_SHARPEN, MODE_EMBOSS: o_rgb = w_conv_rgb;
+//                 MODE_MEDIAN: o_rgb = w_nonlinear_rgb;
+//                 default: o_rgb = r_rgb_d3;
+//             endcase
+//         end
+//     end
+// endmodule
+
+// // 3x3_conv_filter (gaussian / sharpen / color emboss)
+// module vga_ov7670_conv (
+//     // clock, reset
+//     input  logic        i_clk,
+//     input  logic        i_rst,
+//     // control signal
+//     input  logic [ 2:0] i_filter_sel,
+//     input  logic        i_win_valid,
+//     // 3x3 window (RGB444)
+//     input  logic [11:0] i_p00,
+//     input  logic [11:0] i_p01,
+//     input  logic [11:0] i_p02,
+//     input  logic [11:0] i_p10,
+//     input  logic [11:0] i_p11,
+//     input  logic [11:0] i_p12,
+//     input  logic [11:0] i_p20,
+//     input  logic [11:0] i_p21,
+//     input  logic [11:0] i_p22,
+//     // output (2 cycle delay)
+//     output logic [11:0] o_rgb
+// );
+//     // localparam (filter mode)
+//     localparam logic [2:0] MODE_GAUSSIAN = 3'b011;
+//     localparam logic [2:0] MODE_SHARPEN = 3'b100;
+//     localparam logic [2:0] MODE_EMBOSS = 3'b101;
+
+//     // localparam (fixed 3x3 kernel coefficients)
+//     // Gaussian Blur (1/16)
+//     //   1  2  1
+//     //   2  4  2
+//     //   1  2  1
+//     localparam logic signed [3:0] G_K00 = 4'sd1, G_K01 = 4'sd2, G_K02 = 4'sd1;
+//     localparam logic signed [3:0] G_K10 = 4'sd2, G_K11 = 4'sd4, G_K12 = 4'sd2;
+//     localparam logic signed [3:0] G_K20 = 4'sd1, G_K21 = 4'sd2, G_K22 = 4'sd1;
+
+//     // Sharpen
+//     //   0 -1  0
+//     //  -1  5 -1
+//     //   0 -1  0
+//     localparam logic signed [3:0] S_K00 = 4'sd0, S_K01 = -4'sd1, S_K02 = 4'sd0;
+//     localparam logic signed [3:0] S_K10 = -4'sd1, S_K11 = 4'sd5, S_K12 = -4'sd1;
+//     localparam logic signed [3:0] S_K20 = 4'sd0, S_K21 = -4'sd1, S_K22 = 4'sd0;
+
+//     // Color Embossing
+//     //  -2 -1  0
+//     //  -1  1  1
+//     //   0  1  2
+//     localparam logic signed [3:0] E_K00 = -4'sd2, E_K01 = -4'sd1, E_K02 = 4'sd0;
+//     localparam logic signed [3:0] E_K10 = -4'sd1, E_K11 = 4'sd1, E_K12 = 4'sd1;
+//     localparam logic signed [3:0] E_K20 = 4'sd0, E_K21 = 4'sd1, E_K22 = 4'sd2;
+
+//     // logic
+//     logic signed [3:0] w_k00, w_k01, w_k02;
+//     logic signed [3:0] w_k10, w_k11, w_k12;
+//     logic signed [3:0] w_k20, w_k21, w_k22;
+//     logic w_div16;
+
+//     logic [3:0] w_r_out, w_g_out, w_b_out;
+
+//     // CL (kernel select)
+//     always_comb begin
+//         w_k00   = 4'sd0;
+//         w_k01   = 4'sd0;
+//         w_k02   = 4'sd0;
+//         w_k10   = 4'sd0;
+//         w_k11   = 4'sd1;
+//         w_k12   = 4'sd0;
+//         w_k20   = 4'sd0;
+//         w_k21   = 4'sd0;
+//         w_k22   = 4'sd0;
+//         w_div16 = 1'b0;
+
+//         case (i_filter_sel)
+//             MODE_GAUSSIAN: begin
+//                 w_k00   = G_K00;
+//                 w_k01   = G_K01;
+//                 w_k02   = G_K02;
+//                 w_k10   = G_K10;
+//                 w_k11   = G_K11;
+//                 w_k12   = G_K12;
+//                 w_k20   = G_K20;
+//                 w_k21   = G_K21;
+//                 w_k22   = G_K22;
+//                 w_div16 = 1'b1;
+//             end
+//             MODE_SHARPEN: begin
+//                 w_k00   = S_K00;
+//                 w_k01   = S_K01;
+//                 w_k02   = S_K02;
+//                 w_k10   = S_K10;
+//                 w_k11   = S_K11;
+//                 w_k12   = S_K12;
+//                 w_k20   = S_K20;
+//                 w_k21   = S_K21;
+//                 w_k22   = S_K22;
+//                 w_div16 = 1'b0;
+//             end
+//             MODE_EMBOSS: begin
+//                 w_k00   = E_K00;
+//                 w_k01   = E_K01;
+//                 w_k02   = E_K02;
+//                 w_k10   = E_K10;
+//                 w_k11   = E_K11;
+//                 w_k12   = E_K12;
+//                 w_k20   = E_K20;
+//                 w_k21   = E_K21;
+//                 w_k22   = E_K22;
+//                 w_div16 = 1'b0;
+//             end
+//             default: begin
+//                 w_k11   = 4'sd1;
+//                 w_div16 = 1'b0;
+//             end
+//         endcase
+//     end
+
+//     // R channel conv
+//     conv_3x3_ch U_CONV_R (
+//         .i_clk  (i_clk),
+//         .i_rst  (i_rst),
+//         .i_p00  (i_p00[11:8]),
+//         .i_p01  (i_p01[11:8]),
+//         .i_p02  (i_p02[11:8]),
+//         .i_p10  (i_p10[11:8]),
+//         .i_p11  (i_p11[11:8]),
+//         .i_p12  (i_p12[11:8]),
+//         .i_p20  (i_p20[11:8]),
+//         .i_p21  (i_p21[11:8]),
+//         .i_p22  (i_p22[11:8]),
+//         .i_k00  (w_k00),
+//         .i_k01  (w_k01),
+//         .i_k02  (w_k02),
+//         .i_k10  (w_k10),
+//         .i_k11  (w_k11),
+//         .i_k12  (w_k12),
+//         .i_k20  (w_k20),
+//         .i_k21  (w_k21),
+//         .i_k22  (w_k22),
+//         .i_div16(w_div16),
+//         .o_pixel(w_r_out)
+//     );
+
+//     // G channel conv
+//     conv_3x3_ch U_CONV_G (
+//         .i_clk  (i_clk),
+//         .i_rst  (i_rst),
+//         .i_p00  (i_p00[7:4]),
+//         .i_p01  (i_p01[7:4]),
+//         .i_p02  (i_p02[7:4]),
+//         .i_p10  (i_p10[7:4]),
+//         .i_p11  (i_p11[7:4]),
+//         .i_p12  (i_p12[7:4]),
+//         .i_p20  (i_p20[7:4]),
+//         .i_p21  (i_p21[7:4]),
+//         .i_p22  (i_p22[7:4]),
+//         .i_k00  (w_k00),
+//         .i_k01  (w_k01),
+//         .i_k02  (w_k02),
+//         .i_k10  (w_k10),
+//         .i_k11  (w_k11),
+//         .i_k12  (w_k12),
+//         .i_k20  (w_k20),
+//         .i_k21  (w_k21),
+//         .i_k22  (w_k22),
+//         .i_div16(w_div16),
+//         .o_pixel(w_g_out)
+//     );
+
+//     // B channel conv
+//     conv_3x3_ch U_CONV_B (
+//         .i_clk  (i_clk),
+//         .i_rst  (i_rst),
+//         .i_p00  (i_p00[3:0]),
+//         .i_p01  (i_p01[3:0]),
+//         .i_p02  (i_p02[3:0]),
+//         .i_p10  (i_p10[3:0]),
+//         .i_p11  (i_p11[3:0]),
+//         .i_p12  (i_p12[3:0]),
+//         .i_p20  (i_p20[3:0]),
+//         .i_p21  (i_p21[3:0]),
+//         .i_p22  (i_p22[3:0]),
+//         .i_k00  (w_k00),
+//         .i_k01  (w_k01),
+//         .i_k02  (w_k02),
+//         .i_k10  (w_k10),
+//         .i_k11  (w_k11),
+//         .i_k12  (w_k12),
+//         .i_k20  (w_k20),
+//         .i_k21  (w_k21),
+//         .i_k22  (w_k22),
+//         .i_div16(w_div16),
+//         .o_pixel(w_b_out)
+//     );
+
+//     logic        r_win_valid_d1;  // for sta
+//     logic [11:0] r_p22_d1;  // for sta
+
+//     // SL (pipeline align - for sta)
+//     always_ff @(posedge i_clk or posedge i_rst) begin
+//         if (i_rst) begin
+//             r_win_valid_d1 <= 1'b0;  // for sta
+//             r_p22_d1       <= 12'h000;  // for sta
+//         end else begin
+//             r_win_valid_d1 <= i_win_valid;  // for sta
+//             r_p22_d1       <= i_p22;  // for sta
+//         end
+//     end
+
+//     // SL (2 cycle delay)
+//     always_ff @(posedge i_clk or posedge i_rst) begin
+//         if (i_rst) begin
+//             o_rgb <= 12'h000;
+//         end else begin
+//             if (r_win_valid_d1) o_rgb <= {w_r_out, w_g_out, w_b_out};
+//             else o_rgb <= r_p22_d1;
+//         end
+//     end
+// endmodule
+
+// // single channel (4-bit) 3x3 convolution
+// module conv_3x3_ch (
+//     input  logic              i_clk,
+//     input  logic              i_rst,
+//     input  logic        [3:0] i_p00,
+//     input  logic        [3:0] i_p01,
+//     input  logic        [3:0] i_p02,
+//     input  logic        [3:0] i_p10,
+//     input  logic        [3:0] i_p11,
+//     input  logic        [3:0] i_p12,
+//     input  logic        [3:0] i_p20,
+//     input  logic        [3:0] i_p21,
+//     input  logic        [3:0] i_p22,
+//     input  logic signed [3:0] i_k00,
+//     input  logic signed [3:0] i_k01,
+//     input  logic signed [3:0] i_k02,
+//     input  logic signed [3:0] i_k10,
+//     input  logic signed [3:0] i_k11,
+//     input  logic signed [3:0] i_k12,
+//     input  logic signed [3:0] i_k20,
+//     input  logic signed [3:0] i_k21,
+//     input  logic signed [3:0] i_k22,
+//     input  logic              i_div16,
+//     output logic        [3:0] o_pixel
+// );
+//     // logic
+//     logic signed [4:0] w_p00, w_p01, w_p02;
+//     logic signed [4:0] w_p10, w_p11, w_p12;
+//     logic signed [4:0] w_p20, w_p21, w_p22;
+//     logic signed [9:0] w_row0, w_row1, w_row2;
+//     logic signed [9:0] r_row0, r_row1, r_row2;  // for sta
+//     logic              r_div16;  // for sta
+//     logic signed [9:0] w_sum;
+//     logic signed [9:0] w_scaled;
+
+//     // CL (stage 1: row MAC)
+//     assign w_p00  = {1'b0, i_p00};
+//     assign w_p01  = {1'b0, i_p01};
+//     assign w_p02  = {1'b0, i_p02};
+//     assign w_p10  = {1'b0, i_p10};
+//     assign w_p11  = {1'b0, i_p11};
+//     assign w_p12  = {1'b0, i_p12};
+//     assign w_p20  = {1'b0, i_p20};
+//     assign w_p21  = {1'b0, i_p21};
+//     assign w_p22  = {1'b0, i_p22};
+
+//     assign w_row0 = (w_p00 * i_k00) + (w_p01 * i_k01) + (w_p02 * i_k02);
+//     assign w_row1 = (w_p10 * i_k10) + (w_p11 * i_k11) + (w_p12 * i_k12);
+//     assign w_row2 = (w_p20 * i_k20) + (w_p21 * i_k21) + (w_p22 * i_k22);
+
+//     // SL (pipeline register - for sta)
+//     always_ff @(posedge i_clk or posedge i_rst) begin
+//         if (i_rst) begin
+//             r_row0  <= 10'sd0;  // for sta
+//             r_row1  <= 10'sd0;  // for sta
+//             r_row2  <= 10'sd0;  // for sta
+//             r_div16 <= 1'b0;  // for sta
+//         end else begin
+//             r_row0  <= w_row0;  // for sta
+//             r_row1  <= w_row1;  // for sta
+//             r_row2  <= w_row2;  // for sta
+//             r_div16 <= i_div16;  // for sta
+//         end
+//     end
+
+//     // CL (stage 2: sum + scale + saturation)
+//     assign w_sum    = r_row0 + r_row1 + r_row2;
+//     assign w_scaled = r_div16 ? (w_sum >>> 4) : w_sum;
+
+//     always_comb begin
+//         if (w_scaled < 10'sd0) o_pixel = 4'd0;
+//         else if (w_scaled > 10'sd15) o_pixel = 4'd15;
+//         else o_pixel = w_scaled[3:0];
+//     end
+// endmodule
+
+// // 3x3 median filter (non-linear)
+// module vga_ov7670_median (
+//     input logic i_clk,
+//     input logic i_rst,
+//     input logic i_win_valid,
+//     input logic [11:0] i_p00,
+//     i_p01,
+//     i_p02,
+//     input logic [11:0] i_p10,
+//     i_p11,
+//     i_p12,
+//     input logic [11:0] i_p20,
+//     i_p21,
+//     i_p22,
+//     output logic [11:0] o_rgb
+// );
+//     logic [3:0] w_r_out, w_g_out, w_b_out;
+
+//     median9_ch U_MED_R (
+//         .i_clk  (i_clk),
+//         .i_rst  (i_rst),
+//         .i_p00  (i_p00[11:8]),
+//         .i_p01  (i_p01[11:8]),
+//         .i_p02  (i_p02[11:8]),
+//         .i_p10  (i_p10[11:8]),
+//         .i_p11  (i_p11[11:8]),
+//         .i_p12  (i_p12[11:8]),
+//         .i_p20  (i_p20[11:8]),
+//         .i_p21  (i_p21[11:8]),
+//         .i_p22  (i_p22[11:8]),
+//         .o_pixel(w_r_out)
+//     );
+//     median9_ch U_MED_G (
+//         .i_clk  (i_clk),
+//         .i_rst  (i_rst),
+//         .i_p00  (i_p00[7:4]),
+//         .i_p01  (i_p01[7:4]),
+//         .i_p02  (i_p02[7:4]),
+//         .i_p10  (i_p10[7:4]),
+//         .i_p11  (i_p11[7:4]),
+//         .i_p12  (i_p12[7:4]),
+//         .i_p20  (i_p20[7:4]),
+//         .i_p21  (i_p21[7:4]),
+//         .i_p22  (i_p22[7:4]),
+//         .o_pixel(w_g_out)
+//     );
+//     median9_ch U_MED_B (
+//         .i_clk  (i_clk),
+//         .i_rst  (i_rst),
+//         .i_p00  (i_p00[3:0]),
+//         .i_p01  (i_p01[3:0]),
+//         .i_p02  (i_p02[3:0]),
+//         .i_p10  (i_p10[3:0]),
+//         .i_p11  (i_p11[3:0]),
+//         .i_p12  (i_p12[3:0]),
+//         .i_p20  (i_p20[3:0]),
+//         .i_p21  (i_p21[3:0]),
+//         .i_p22  (i_p22[3:0]),
+//         .o_pixel(w_b_out)
+//     );
+
+//     logic        r_win_valid_d1;  // for sta
+//     logic [11:0] r_p22_d1;  // for sta
+
+//     // SL (pipeline align - for sta)
+//     always_ff @(posedge i_clk or posedge i_rst) begin
+//         if (i_rst) begin
+//             r_win_valid_d1 <= 1'b0;  // for sta
+//             r_p22_d1       <= 12'h000;  // for sta
+//         end else begin
+//             r_win_valid_d1 <= i_win_valid;  // for sta
+//             r_p22_d1       <= i_p22;  // for sta
+//         end
+//     end
+
+//     always_ff @(posedge i_clk or posedge i_rst) begin
+//         if (i_rst) o_rgb <= 12'h000;
+//         else begin
+//             if (r_win_valid_d1) o_rgb <= {w_r_out, w_g_out, w_b_out};
+//             else o_rgb <= r_p22_d1;
+//         end
+//     end
+// endmodule
+
+
+// module median9_ch (
+//     input logic i_clk,
+//     input logic i_rst,
+//     input logic [3:0] i_p00,
+//     i_p01,
+//     i_p02,
+//     input logic [3:0] i_p10,
+//     i_p11,
+//     i_p12,
+//     input logic [3:0] i_p20,
+//     i_p21,
+//     i_p22,
+//     output logic [3:0] o_pixel
+// );
+//     // step 1 : row sort
+//     logic [3:0] w_min0, w_mid0, w_max0;
+//     logic [3:0] w_min1, w_mid1, w_max1;
+//     logic [3:0] w_min2, w_mid2, w_max2;
+
+//     median_sort3 U_ROW0 (
+//         .i_a  (i_p00),
+//         .i_b  (i_p01),
+//         .i_c  (i_p02),
+//         .o_min(w_min0),
+//         .o_mid(w_mid0),
+//         .o_max(w_max0)
+//     );
+//     median_sort3 U_ROW1 (
+//         .i_a  (i_p10),
+//         .i_b  (i_p11),
+//         .i_c  (i_p12),
+//         .o_min(w_min1),
+//         .o_mid(w_mid1),
+//         .o_max(w_max1)
+//     );
+//     median_sort3 U_ROW2 (
+//         .i_a  (i_p20),
+//         .i_b  (i_p21),
+//         .i_c  (i_p22),
+//         .o_min(w_min2),
+//         .o_mid(w_mid2),
+//         .o_max(w_max2)
+//     );
+
+//     logic [3:0] r_min0, r_mid0, r_max0;  // for sta
+//     logic [3:0] r_min1, r_mid1, r_max1;  // for sta
+//     logic [3:0] r_min2, r_mid2, r_max2;  // for sta
+
+//     // SL (pipeline register - for sta)
+//     always_ff @(posedge i_clk or posedge i_rst) begin
+//         if (i_rst) begin
+//             r_min0 <= 4'h0;
+//             r_mid0 <= 4'h0;
+//             r_max0 <= 4'h0;  // for sta
+//             r_min1 <= 4'h0;
+//             r_mid1 <= 4'h0;
+//             r_max1 <= 4'h0;  // for sta
+//             r_min2 <= 4'h0;
+//             r_mid2 <= 4'h0;
+//             r_max2 <= 4'h0;  // for sta
+//         end else begin
+//             r_min0 <= w_min0;
+//             r_mid0 <= w_mid0;
+//             r_max0 <= w_max0;  // for sta
+//             r_min1 <= w_min1;
+//             r_mid1 <= w_mid1;
+//             r_max1 <= w_max1;  // for sta
+//             r_min2 <= w_min2;
+//             r_mid2 <= w_mid2;
+//             r_max2 <= w_max2;  // for sta
+//         end
+//     end
+
+//     // step 2 : column sort
+
+//     logic [3:0] w_max_of_min, w_med_of_mid, w_min_of_max;
+
+//     median_sort3 U_COL_MIN (
+//         .i_a  (r_min0),
+//         .i_b  (r_min1),
+//         .i_c  (r_min2),
+//         .o_min(),
+//         .o_mid(),
+//         .o_max(w_max_of_min)
+//     );
+//     median_sort3 U_COL_MID (
+//         .i_a  (r_mid0),
+//         .i_b  (r_mid1),
+//         .i_c  (r_mid2),
+//         .o_min(),
+//         .o_mid(w_med_of_mid),
+//         .o_max()
+//     );
+//     median_sort3 U_COL_MAX (
+//         .i_a  (r_max0),
+//         .i_b  (r_max1),
+//         .i_c  (r_max2),
+//         .o_min(w_min_of_max),
+//         .o_mid(),
+//         .o_max()
+//     );
+
+//     // step 3 : median of 3 candidates
+//     median_sort3 U_FINAL (
+//         .i_a  (w_max_of_min),
+//         .i_b  (w_med_of_mid),
+//         .i_c  (w_min_of_max),
+//         .o_min(),
+//         .o_mid(o_pixel),
+//         .o_max()
+//     );
+
+// endmodule
+
+
+
+// module median_sort3 (
+//     input  logic [3:0] i_a,
+//     input  logic [3:0] i_b,
+//     input  logic [3:0] i_c,
+//     output logic [3:0] o_min,
+//     output logic [3:0] o_mid,
+//     output logic [3:0] o_max
+// );
+
+//     logic [3:0] w_s1_min, w_s1_max;
+//     logic [3:0] w_s2_min, w_s2_max;
+
+//     // step 1 : compare a, b
+//     median_sort2 U_S1 (
+//         .i_a  (i_a),
+//         .i_b  (i_b),
+//         .o_min(w_s1_min),
+//         .o_max(w_s1_max)
+//     );
+
+//     // step 2 : compare (larger of a, b), c
+//     median_sort2 U_S2 (
+//         .i_a  (w_s1_max),
+//         .i_b  (i_c),
+//         .o_min(w_s2_min),
+//         .o_max(w_s2_max)
+//     );
+
+//     // step 3 : compare (smaller of a, b), (smaller of step 2)
+//     median_sort2 U_S3 (
+//         .i_a  (w_s1_min),
+//         .i_b  (w_s2_min),
+//         .o_min(o_min),
+//         .o_max(o_mid)
+//     );
+
+
+//     // CL
+//     assign o_max = w_s2_max;  // bottom line is fixed after step 2
+// endmodule
+
+// module median_sort2 (
+//     input  logic [3:0] i_a,
+//     input  logic [3:0] i_b,
+//     output logic [3:0] o_min,
+//     output logic [3:0] o_max
+// );
+//     //CL
+//     assign o_min = (i_a < i_b) ? i_a : i_b;  // smaller one
+//     assign o_max = (i_a < i_b) ? i_b : i_a;  // larger one
+// endmodule
 
 // // 3x3_filter
 // module vga_ov7670_3x3 #(
@@ -1939,7 +2870,8 @@ module chromakey (
             o_Vsync <= 1'b1;
             o_de    <= 1'b0;
         end else begin
-            o_rgb   <= (i_en && is_green) ? i_bg_rgb : i_rgb;
+            // o_rgb   <= (i_en && is_green) ? i_bg_rgb : i_rgb;
+            o_rgb   <= (i_en) ? i_bg_rgb : i_rgb;
             o_Hsync <= i_Hsync;
             o_Vsync <= i_Vsync;
             o_de    <= i_de;
@@ -2276,10 +3208,10 @@ module framebuffer_reader #(
             if (r_ctl0[1]) r_v <= i_data[7:0];
             else           r_u <= i_data[7:0];
             s1_y  <= i_data[15:8];
-            // s1_du <= $signed({1'b0, w_u}) - 9'sd128;
-            // s1_dv <= $signed({1'b0, w_v}) - 9'sd128;
-            s1_du <= $signed({w_u[7], w_u});
-            s1_dv <= $signed({w_v[7], w_v});
+            s1_du <= $signed({1'b0, w_u}) - 9'sd128;
+            s1_dv <= $signed({1'b0, w_v}) - 9'sd128;
+            // s1_du <= $signed({w_u[7], w_u});
+            // s1_dv <= $signed({w_v[7], w_v});
             // s1_du <= 9'sd0;
             // s1_dv <= 9'sd0;
 

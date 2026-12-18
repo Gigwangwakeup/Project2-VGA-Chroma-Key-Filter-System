@@ -24,7 +24,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='D:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.runs/impl_1'
+HD_PWD='V:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.runs/impl_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log

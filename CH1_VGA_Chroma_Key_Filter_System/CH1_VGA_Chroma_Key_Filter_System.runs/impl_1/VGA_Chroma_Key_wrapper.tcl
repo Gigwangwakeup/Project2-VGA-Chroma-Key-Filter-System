@@ -17,7 +17,7 @@ proc create_report { reportName command } {
   }
 }
 namespace eval ::optrace {
-  variable script "D:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.runs/impl_1/VGA_Chroma_Key_wrapper.tcl"
+  variable script "V:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.runs/impl_1/VGA_Chroma_Key_wrapper.tcl"
   variable category "vivado_impl"
 }
 
@@ -115,7 +115,6 @@ proc step_failed { step } {
 OPTRACE "impl_1" END { }
 }
 
-set_msg_config -id {Common 17-41} -limit 10000000
 set_msg_config -id {HDL-1065} -limit 10000
 
 OPTRACE "impl_1" START { ROLLUP_1 }
@@ -124,6 +123,7 @@ start_step init_design
 set ACTIVE_STEP init_design
 set rc [catch {
   create_msg_db init_design.pb
+  set_param tcl.collectionResultDisplayLimit 0
   set_param chipscope.maxJobs 4
   set_param xicom.use_bs_reader 1
 OPTRACE "create in-memory project" START { }
@@ -133,22 +133,22 @@ OPTRACE "create in-memory project" START { }
   set_param project.singleFileAddWarning.threshold 0
 OPTRACE "create in-memory project" END { }
 OPTRACE "set parameters" START { }
-  set_property webtalk.parent_dir D:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.cache/wt [current_project]
-  set_property parent.project_path D:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.xpr [current_project]
-  set_property ip_repo_paths D:/github/Project2-VGA-Chroma-Key-Filter-System/ip_repo [current_project]
+  set_property webtalk.parent_dir V:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.cache/wt [current_project]
+  set_property parent.project_path V:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.xpr [current_project]
+  set_property ip_repo_paths V:/ip_repo [current_project]
   update_ip_catalog
-  set_property ip_output_repo D:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.cache/ip [current_project]
+  set_property ip_output_repo V:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.cache/ip [current_project]
   set_property ip_cache_permissions {read write} [current_project]
   set_property XPM_LIBRARIES {XPM_CDC XPM_MEMORY} [current_project]
 OPTRACE "set parameters" END { }
 OPTRACE "add files" START { }
-  add_files -quiet D:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.runs/synth_1/VGA_Chroma_Key_wrapper.dcp
+  add_files -quiet V:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.runs/synth_1/VGA_Chroma_Key_wrapper.dcp
   set_msg_config -source 4 -id {BD 41-1661} -limit 0
   set_param project.isImplRun true
-  add_files D:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.srcs/sources_1/bd/VGA_Chroma_Key/VGA_Chroma_Key.bd
+  add_files V:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.srcs/sources_1/bd/VGA_Chroma_Key/VGA_Chroma_Key.bd
   set_param project.isImplRun false
 OPTRACE "read constraints: implementation" START { }
-  read_xdc D:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/Chroma_Key_Filter.xdc
+  read_xdc V:/CH1_VGA_Chroma_Key_Filter_System/Chroma_Key_Filter.xdc
 OPTRACE "read constraints: implementation" END { }
 OPTRACE "add files" END { }
 OPTRACE "link_design" START { }

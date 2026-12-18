@@ -4,14 +4,117 @@
 <!-- Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.        -->
 
 <hwsession version="1" minor="2">
-  <device name="xc7a35t_0" gui_info=""/>
+  <device name="xc7a35t_0" gui_info="dashboard1=hw_ila_1[xc7a35t_0/hw_ila_1/Settings=ILA_SETTINGS_1;xc7a35t_0/hw_ila_1/Status=ILA_STATUS_1;xc7a35t_0/hw_ila_1/Trigger Setup=ILA_TRIGGER_1;xc7a35t_0/hw_ila_1/Waveform=ILA_WAVE_1;xc7a35t_0/hw_ila_1/Capture Setup=ILA_CAPTURE_1;]"/>
   <ObjectList object_type="hw_device" gui_info="">
     <Object name="xc7a35t_0" gui_info="">
-      <Properties Property="FULL_PROBES.FILE" value=""/>
-      <Properties Property="PROBES.FILE" value=""/>
+      <Properties Property="FULL_PROBES.FILE" value="$_project_name_.runs/impl_1/VGA_Chroma_Key_wrapper.ltx"/>
+      <Properties Property="PROBES.FILE" value="$_project_name_.runs/impl_1/VGA_Chroma_Key_wrapper.ltx"/>
       <Properties Property="PROGRAM.HW_BITSTREAM" value="$_project_name_.runs/impl_1/VGA_Chroma_Key_wrapper.bit"/>
       <Properties Property="SLR.COUNT" value="1"/>
     </Object>
   </ObjectList>
-  <probeset name="hw project" active="false"/>
+  <ObjectList object_type="hw_ila" gui_info="">
+    <Object name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/U_ILA_0" gui_info="">
+      <Properties Property="CONTROL.TRIGGER_CONDITION" value="AND"/>
+      <Properties Property="CORE_REFRESH_RATE_MS" value="500"/>
+    </Object>
+  </ObjectList>
+  <ObjectList object_type="hw_probe" gui_info="">
+    <Object name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Xpixel[9:0]" gui_info="Trigger Setup=1"/>
+    <Object name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Ypixel[9:0]" gui_info="Trigger Setup=0"/>
+  </ObjectList>
+  <probeset name="hw project" active="false">
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq12&apos;hXXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq12&apos;hXXX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe0[11:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq12&apos;hXXX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/e_rgb[11]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/e_rgb[10]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/e_rgb[9]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/e_rgb[8]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/e_rgb[7]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/e_rgb[6]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/e_rgb[5]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/e_rgb[4]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/e_rgb[3]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/e_rgb[2]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/e_rgb[1]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/e_rgb[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq10&apos;hXXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq10&apos;u239"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="UNSIGNED"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe1[9:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq10&apos;u239"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Xpixel[9]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Xpixel[8]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Xpixel[7]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Xpixel[6]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Xpixel[5]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Xpixel[4]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Xpixel[3]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Xpixel[2]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Xpixel[1]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Xpixel[0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq10&apos;hXXX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq10&apos;u319"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="SIGNED"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value="probe2[9:0]"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq10&apos;u319"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Ypixel[9]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Ypixel[8]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Ypixel[7]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Ypixel[6]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Ypixel[5]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Ypixel[4]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Ypixel[3]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Ypixel[2]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Ypixel[1]"/>
+        <net name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/w_Ypixel[0]"/>
+      </nets>
+    </probe>
+  </probeset>
 </hwsession>

@@ -1,9 +1,9 @@
 {
    "ActiveEmotionalView":"Default View",
    "Default View_ScaleFactor":"0.765437",
-   "Default View_TopLeft":"1363,-233",
+   "Default View_TopLeft":"290,10",
    "ExpandedHierarchyInLayout":"",
-   "guistr":"# # String gsaved with Nlview 7.0r6  2020-01-29 bk=1.5227 VDI=41 GEI=36 GUI=JA:10.0 non-TLS-threadsafe
+   "guistr":"# # String gsaved with Nlview 7.0r6  2020-01-29 bk=1.5227 VDI=41 GEI=36 GUI=JA:10.0 non-TLS
 #  -string -flagsOSRD
 preplace port usb_uart_0 -pg 1 -lvl 7 -x 2090 -y 460 -defaultsOSRD
 preplace port i_cam_href -pg 1 -lvl 0 -x -30 -y 140 -defaultsOSRD
@@ -40,7 +40,7 @@ preplace netloc rst_clk_wiz_100M_mb_reset 1 2 2 590 830 860J
 preplace netloc rst_clk_wiz_100M_bus_struct_reset 1 2 3 600J 870 NJ 870 1360
 preplace netloc rst_clk_wiz_100M_peripheral_aresetn 1 2 4 580 510 NJ 510 1350 160 1720
 preplace netloc mdm_1_debug_sys_rst 1 1 3 220 1010 NJ 1010 850
-preplace netloc microblaze_0_Clk 1 1 5 200 660 590 600 840 600 1370 170 1710
+preplace netloc microblaze_0_Clk 1 1 5 200 660 590 610 840 610 1370 170 1710
 preplace netloc i_cam_data_0_1 1 0 6 0J 140 NJ 140 NJ 140 NJ 140 NJ 140 1740J
 preplace netloc i_cam_href_0_1 1 0 6 -10J 130 NJ 130 NJ 130 NJ 130 NJ 130 1750J
 preplace netloc i_cam_vsync_0_1 1 0 6 10J 150 NJ 150 NJ 150 NJ 150 NJ 150 1750J
@@ -53,22 +53,22 @@ preplace netloc i_cam_clk_0_1 1 0 6 -10J 110 NJ 110 NJ 110 NJ 110 NJ 110 1720J
 preplace netloc sys_clock_1 1 0 1 NJ 980
 preplace netloc reset_1 1 0 2 0 890 N
 preplace netloc clk_wiz_clk_out2 1 1 6 200J 1020 NJ 1020 NJ 1020 NJ 1020 NJ 1020 NJ
-preplace netloc axi_uartlite_0_interrupt 1 1 6 210 580 NJ 580 NJ 580 NJ 580 1690J 600 2060
-preplace netloc axi_uartlite_1_interrupt 1 1 6 220 590 NJ 590 NJ 590 NJ 590 NJ 590 2060
+preplace netloc axi_uartlite_0_interrupt 1 1 6 220 600 NJ 600 NJ 600 NJ 600 NJ 600 2060
+preplace netloc axi_uartlite_1_interrupt 1 1 6 210 20 NJ 20 NJ 20 NJ 20 NJ 20 2050
 preplace netloc axi_uartlite_PC_tx 1 6 1 NJ 700
 preplace netloc i_rx_1 1 0 7 NJ 800 NJ 800 570J 840 NJ 840 NJ 840 NJ 840 2050
 preplace netloc sccbip_0_sioc 1 6 1 NJ 330
 preplace netloc Net 1 6 1 NJ 350
-preplace netloc axi_uartlite_1_UART 1 6 1 NJ 460
-preplace netloc microblaze_0_axi_periph_M03_AXI 1 5 1 1740 390n
+preplace netloc microblaze_0_axi_periph_M03_AXI 1 5 1 1690 390n
 preplace netloc microblaze_0_ilmb_1 1 4 1 N 750
-preplace netloc microblaze_0_axi_dp 1 4 1 1360 230n
-preplace netloc microblaze_0_dlmb_1 1 4 1 N 730
-preplace netloc microblaze_0_intc_axi 1 2 4 600 610 NJ 610 NJ 610 1680
-preplace netloc microblaze_0_interrupt 1 3 1 N 720
 preplace netloc microblaze_0_debug 1 3 1 850 740n
-preplace netloc microblaze_0_axi_periph_M02_AXI 1 5 1 1700 370n
+preplace netloc microblaze_0_axi_dp 1 4 1 1360 230n
+preplace netloc microblaze_0_intc_axi 1 2 4 600 570 NJ 570 NJ 570 1680
+preplace netloc microblaze_0_interrupt 1 3 1 N 720
 preplace netloc microblaze_0_axi_periph_M01_AXI 1 5 1 1730 80n
+preplace netloc microblaze_0_axi_periph_M02_AXI 1 5 1 1700 370n
+preplace netloc microblaze_0_dlmb_1 1 4 1 N 730
+preplace netloc axi_uartlite_1_UART 1 6 1 2060J 460n
 preplace netloc microblaze_0_axi_periph_M04_AXI 1 5 1 1750 320n
 levelinfo -pg 1 -30 110 400 720 1110 1530 1910 2090
 pagesize -pg 1 -db -bbox -sgen -190 -40 2260 1050

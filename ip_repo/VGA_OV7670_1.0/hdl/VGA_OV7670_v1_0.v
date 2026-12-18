@@ -57,7 +57,7 @@ module VGA_OV7670_v1_0 #(
 );
     // my code begin
     wire [1:0] w_chromakey_sel;
-    wire [3:0] w_filter_sel;
+    wire [2:0] w_filter_sel;
     // my code end
 
     // Instantiation of Axi Bus Interface S00_AXI

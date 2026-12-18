@@ -142,6 +142,8 @@ int main(void)
 		case 'S': set_filter(4); break;
 		case 'E': set_filter(5); break;
 		case 'M': set_filter(6); break;
+		case 'A': set_filter(7); break;
+
 
 		/* VGA IP: chroma key mode in bits [4:3]. */
 		case 'W': set_chroma(1); break;

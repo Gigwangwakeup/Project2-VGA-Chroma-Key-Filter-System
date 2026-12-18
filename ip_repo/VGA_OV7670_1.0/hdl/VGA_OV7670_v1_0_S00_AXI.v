@@ -16,7 +16,7 @@
 	(
 		// Users to add ports here
 		output	[1:0] o_chromakey_sel,
-		output [3:0] o_filter_sel,
+		output [2:0] o_filter_sel,
 		// User ports ends
 		// Do not modify the ports beyond this line
 
@@ -130,7 +130,8 @@
 	// S_AXI_AWVALID and S_AXI_WVALID are asserted. axi_awready is
 	// de-asserted when reset is low.
 	// my code begin
-	assign o_filter_sel = slv_reg0[3:0];
+	assign o_filter_sel = slv_reg0[2:0];
+	assign o_chromakey_sel = slv_reg0[4:3];
 	// my code end
 
 	always @( posedge S_AXI_ACLK )

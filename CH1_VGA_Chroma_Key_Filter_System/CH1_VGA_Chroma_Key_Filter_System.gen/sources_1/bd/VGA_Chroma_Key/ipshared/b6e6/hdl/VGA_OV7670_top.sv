@@ -1,4 +1,5 @@
 `timescale 1ns / 1ps
+`define ILA_0
 
 // vga_lenna_top
 module vga_ov7670_top #(
@@ -16,7 +17,7 @@ module vga_ov7670_top #(
     // input  logic       i_sobel_sw,
     // input  logic [3:0] i_sobel_threshold_sw,
     input  logic  [1:0]     i_chromakey_sw,
-    input  logic [3:0] i_mode_sw,
+    input  logic [2:0] i_mode_sw,
     // external port(OV7670)
     // output logic       o_clk_25,
     input  logic       i_cam_clk,
@@ -217,6 +218,15 @@ module vga_ov7670_top #(
         .o_Ypixel(w_Ypixel),
         .o_de    (w_de)
     );
+`ifdef ILA_0
+    // ILA
+    ila_0 U_ILA_0 (
+	.clk(i_clk), // input wire clk
+	.probe0(e_rgb), // input wire [11:0] probe0
+	.probe1(w_Xpixel), // input wire [9:0] probe1
+	.probe2(w_Ypixel) // input wire [9:0] probe2
+);
+`endif
 endmodule
 
 // vga_filter_top
@@ -1929,7 +1939,8 @@ module chromakey (
             o_Vsync <= 1'b1;
             o_de    <= 1'b0;
         end else begin
-            o_rgb   <= (i_en && is_green) ? i_bg_rgb : i_rgb;
+            // o_rgb   <= (i_en && is_green) ? i_bg_rgb : i_rgb;
+            o_rgb   <= (i_en) ? i_bg_rgb : i_rgb;
             o_Hsync <= i_Hsync;
             o_Vsync <= i_Vsync;
             o_de    <= i_de;
@@ -2245,6 +2256,8 @@ module framebuffer_reader #(
     // 짝수 픽셀은 V 를, 홀수 픽셀은 U 를 바로 앞 칸에서 빌려 씀 (r_ctl0[1] = 카메라 x 홀짝)
     assign w_u = r_ctl0[1] ? r_u : i_data[7:0];
     assign w_v = r_ctl0[1] ? i_data[7:0] : r_v;
+    // assign w_v = r_ctl0[1] ? r_u : i_data[7:0];
+    // assign w_u = r_ctl0[1] ? i_data[7:0] : r_v;
 
     always_ff @(posedge i_clk or posedge i_rst) begin
         if (i_rst) begin
