@@ -46,3 +46,7 @@ platform clean
 platform generate
 platform clean
 platform generate
+platform active {VGA_Chroma_Key_wrapper}
+platform config -updatehw {D:/github/Project2-VGA-Chroma-Key-Filter-System/CH1_VGA_Chroma_Key_Filter_System/xsa/VGA_Chroma_Key_wrapper.xsa}
+platform clean
+platform generate

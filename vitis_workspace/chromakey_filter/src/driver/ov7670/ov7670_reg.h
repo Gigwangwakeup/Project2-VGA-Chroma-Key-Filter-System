@@ -190,7 +190,7 @@ static const uint8_t color_rgb565[][2]={
    {REG_MTX3, 0x00},   {REG_MTX4, 0x22},
    {REG_MTX5, 0x5e},   {REG_MTX6, 0x80},
    {REG_MTX_SIGN, 0x9e},
-   {REG_COM13, 0xc0},
+   {REG_COM13, 0xc1},
 
 
    {REG_EDGE, 0x00},

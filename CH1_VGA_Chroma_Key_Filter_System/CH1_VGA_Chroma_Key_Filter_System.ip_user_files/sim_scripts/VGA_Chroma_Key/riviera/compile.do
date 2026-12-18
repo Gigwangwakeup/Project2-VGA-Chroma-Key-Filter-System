@@ -53,13 +53,13 @@ vcom -work xpm -93 \
 "C:/Xilinx/Vivado/2020.2/data/ip/xpm/xpm_VCOMP.vhd" \
 
 vlog -work xil_defaultlib  -v2k5 "+incdir+../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/d0f7" "+incdir+../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/ec67/hdl" \
-"../../../bd/VGA_Chroma_Key/ipshared/3138/hdl/VGA_OV7670_v1_0_S00_AXI.v" \
+"../../../bd/VGA_Chroma_Key/ipshared/fd14/hdl/VGA_OV7670_v1_0_S00_AXI.v" \
 
 vlog -work xil_defaultlib  -sv2k12 "+incdir+../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/d0f7" "+incdir+../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/ec67/hdl" \
-"../../../bd/VGA_Chroma_Key/ipshared/3138/hdl/VGA_OV7670_top.sv" \
+"../../../bd/VGA_Chroma_Key/ipshared/fd14/hdl/VGA_OV7670_top.sv" \
 
 vlog -work xil_defaultlib  -v2k5 "+incdir+../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/d0f7" "+incdir+../../../../CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/ec67/hdl" \
-"../../../bd/VGA_Chroma_Key/ipshared/3138/hdl/VGA_OV7670_v1_0.v" \
+"../../../bd/VGA_Chroma_Key/ipshared/fd14/hdl/VGA_OV7670_v1_0.v" \
 "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_VGA_OV7670_0_0/sim/VGA_Chroma_Key_VGA_OV7670_0_0.v" \
 
 vcom -work microblaze_v11_0_4 -93 \

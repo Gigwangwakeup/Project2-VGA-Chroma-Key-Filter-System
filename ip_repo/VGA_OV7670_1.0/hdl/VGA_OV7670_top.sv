@@ -1,4 +1,5 @@
 `timescale 1ns / 1ps
+`define ILA_0
 
 // vga_lenna_top
 module vga_ov7670_top #(
@@ -217,6 +218,15 @@ module vga_ov7670_top #(
         .o_Ypixel(w_Ypixel),
         .o_de    (w_de)
     );
+`ifdef ILA_0
+    // ILA
+    ila_0 U_ILA_0 (
+	.clk(i_clk), // input wire clk
+	.probe0(e_rgb), // input wire [11:0] probe0
+	.probe1(w_Xpixel), // input wire [9:0] probe1
+	.probe2(w_Ypixel) // input wire [9:0] probe2
+);
+`endif
 endmodule
 
 // vga_filter_top
@@ -2245,6 +2255,8 @@ module framebuffer_reader #(
     // 짝수 픽셀은 V 를, 홀수 픽셀은 U 를 바로 앞 칸에서 빌려 씀 (r_ctl0[1] = 카메라 x 홀짝)
     assign w_u = r_ctl0[1] ? r_u : i_data[7:0];
     assign w_v = r_ctl0[1] ? i_data[7:0] : r_v;
+    // assign w_v = r_ctl0[1] ? r_u : i_data[7:0];
+    // assign w_u = r_ctl0[1] ? i_data[7:0] : r_v;
 
     always_ff @(posedge i_clk or posedge i_rst) begin
         if (i_rst) begin
@@ -2264,10 +2276,10 @@ module framebuffer_reader #(
             if (r_ctl0[1]) r_v <= i_data[7:0];
             else           r_u <= i_data[7:0];
             s1_y  <= i_data[15:8];
-            s1_du <= $signed({1'b0, w_u}) - 9'sd128;
-            s1_dv <= $signed({1'b0, w_v}) - 9'sd128;
-            // s1_du <= $signed({w_u[7], w_u});
-            // s1_dv <= $signed({w_v[7], w_v});
+            // s1_du <= $signed({1'b0, w_u}) - 9'sd128;
+            // s1_dv <= $signed({1'b0, w_v}) - 9'sd128;
+            s1_du <= $signed({w_u[7], w_u});
+            s1_dv <= $signed({w_v[7], w_v});
             // s1_du <= 9'sd0;
             // s1_dv <= 9'sd0;
 

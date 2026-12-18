@@ -6,13 +6,13 @@
   "C:/Xilinx/Vivado/2020.2/data/ip/xpm/xpm_VCOMP.vhd" \
 -endlib
 -makelib xcelium_lib/xil_defaultlib \
-  "../../../bd/VGA_Chroma_Key/ipshared/3138/hdl/VGA_OV7670_v1_0_S00_AXI.v" \
+  "../../../bd/VGA_Chroma_Key/ipshared/fd14/hdl/VGA_OV7670_v1_0_S00_AXI.v" \
 -endlib
 -makelib xcelium_lib/xil_defaultlib -sv \
-  "../../../bd/VGA_Chroma_Key/ipshared/3138/hdl/VGA_OV7670_top.sv" \
+  "../../../bd/VGA_Chroma_Key/ipshared/fd14/hdl/VGA_OV7670_top.sv" \
 -endlib
 -makelib xcelium_lib/xil_defaultlib \
-  "../../../bd/VGA_Chroma_Key/ipshared/3138/hdl/VGA_OV7670_v1_0.v" \
+  "../../../bd/VGA_Chroma_Key/ipshared/fd14/hdl/VGA_OV7670_v1_0.v" \
   "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_VGA_OV7670_0_0/sim/VGA_Chroma_Key_VGA_OV7670_0_0.v" \
 -endlib
 -makelib xcelium_lib/microblaze_v11_0_4 \
