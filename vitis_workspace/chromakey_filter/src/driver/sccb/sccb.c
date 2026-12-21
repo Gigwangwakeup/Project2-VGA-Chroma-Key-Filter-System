@@ -1,7 +1,19 @@
+/* include */
 #include "sccb.h"
 
+/* define */
 #define SCCB_TIMEOUT 1000000u
 
+/* typedef */
+
+/* variable declarations */
+
+/* variable definitions */
+
+/* function declarations */
+static int sccb_xfer(uint8_t rw, uint8_t reg, uint8_t wdata, uint8_t *rdata);
+
+/* function definitions */
 static int sccb_xfer(uint8_t rw, uint8_t reg, uint8_t wdata, uint8_t *rdata)
 {
 	uint32_t to;

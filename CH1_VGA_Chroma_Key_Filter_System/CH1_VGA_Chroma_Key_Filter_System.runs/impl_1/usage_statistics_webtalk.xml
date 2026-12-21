@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<webTalkData  fileName='usage_statistics_webtalk.xml'  majorVersion='1' minorVersion='0' timeStamp='Fri Dec 18 15:49:57 2026'>
+<webTalkData  fileName='usage_statistics_webtalk.xml'  majorVersion='1' minorVersion='0' timeStamp='Mon Dec 21 13:39:30 2026'>
 <section name="__ROOT__" level="0" order="1" description="">
  <section name="software_version_and_target_device" level="1" order="1" description="">
   <keyValuePair key="beta" value="FALSE" description="" />
   <keyValuePair key="build_version" value="3064766" description="" />
-  <keyValuePair key="date_generated" value="Fri Dec 18 15:49:56 2026" description="" />
+  <keyValuePair key="date_generated" value="Mon Dec 21 13:39:30 2026" description="" />
   <keyValuePair key="os_platform" value="WIN64" description="" />
   <keyValuePair key="product_version" value="Vivado v2020.2 (64-bit)" description="" />
   <keyValuePair key="project_id" value="1d80b00514964f3fb94d570f398e1a2d" description="" />
-  <keyValuePair key="project_iteration" value="24" description="" />
+  <keyValuePair key="project_iteration" value="28" description="" />
   <keyValuePair key="random_id" value="1e16de8893975e22b121e08c6c726baf" description="" />
   <keyValuePair key="registration_id" value="1e16de8893975e22b121e08c6c726baf" description="" />
   <keyValuePair key="route_design" value="TRUE" description="" />
@@ -139,7 +139,7 @@
    <keyValuePair key="c_family" value="artix7" description="" />
    <keyValuePair key="c_fault_tolerant" value="0" description="" />
    <keyValuePair key="c_fpu_exception" value="0" description="" />
-   <keyValuePair key="c_freq" value="100000000" description="" />
+   <keyValuePair key="c_freq" value="50000000" description="" />
    <keyValuePair key="c_fsl_exception" value="0" description="" />
    <keyValuePair key="c_fsl_links" value="0" description="" />
    <keyValuePair key="c_i_axi" value="0" description="" />
@@ -281,7 +281,7 @@
    <keyValuePair key="c_s00_axi_data_width" value="32" description="" />
    <keyValuePair key="core_container" value="NA" description="" />
    <keyValuePair key="iptotal" value="1" description="" />
-   <keyValuePair key="x_ipcorerevision" value="31" description="" />
+   <keyValuePair key="x_ipcorerevision" value="38" description="" />
    <keyValuePair key="x_iplanguage" value="VERILOG" description="" />
    <keyValuePair key="x_iplibrary" value="user" description="" />
    <keyValuePair key="x_ipname" value="VGA_OV7670" description="" />
@@ -374,7 +374,7 @@
    <keyValuePair key="c_data_bits" value="8" description="" />
    <keyValuePair key="c_family" value="artix7" description="" />
    <keyValuePair key="c_odd_parity" value="0" description="" />
-   <keyValuePair key="c_s_axi_aclk_freq_hz" value="100000000" description="" />
+   <keyValuePair key="c_s_axi_aclk_freq_hz" value="50000000" description="" />
    <keyValuePair key="c_s_axi_addr_width" value="4" description="" />
    <keyValuePair key="c_s_axi_data_width" value="32" description="" />
    <keyValuePair key="c_use_parity" value="0" description="" />
@@ -394,7 +394,7 @@
    <keyValuePair key="c_data_bits" value="8" description="" />
    <keyValuePair key="c_family" value="artix7" description="" />
    <keyValuePair key="c_odd_parity" value="0" description="" />
-   <keyValuePair key="c_s_axi_aclk_freq_hz" value="100000000" description="" />
+   <keyValuePair key="c_s_axi_aclk_freq_hz" value="50000000" description="" />
    <keyValuePair key="c_s_axi_addr_width" value="4" description="" />
    <keyValuePair key="c_s_axi_data_width" value="32" description="" />
    <keyValuePair key="c_use_parity" value="0" description="" />
@@ -3972,15 +3972,15 @@
   </section>
   <section name="usage" level="2" order="2" description="">
    <keyValuePair key="bram_ports_augmented" value="44" description="" />
-   <keyValuePair key="bram_ports_newly_gated" value="0" description="" />
+   <keyValuePair key="bram_ports_newly_gated" value="8" description="" />
    <keyValuePair key="bram_ports_total" value="98" description="" />
    <keyValuePair key="flow_state" value="default" description="" />
    <keyValuePair key="slice_registers_augmented" value="0" description="" />
    <keyValuePair key="slice_registers_newly_gated" value="0" description="" />
-   <keyValuePair key="slice_registers_total" value="4765" description="" />
+   <keyValuePair key="slice_registers_total" value="5263" description="" />
    <keyValuePair key="srls_augmented" value="0" description="" />
    <keyValuePair key="srls_newly_gated" value="0" description="" />
-   <keyValuePair key="srls_total" value="306" description="" />
+   <keyValuePair key="srls_total" value="346" description="" />
   </section>
  </section>
  <section name="report_drc" level="1" order="6" description="">
@@ -4002,9 +4002,9 @@
    <keyValuePair key="-waived" value="default::[not_specified]" description="" />
   </section>
   <section name="results" level="2" order="2" description="">
-   <keyValuePair key="check-3" value="2" description="" />
+   <keyValuePair key="check-3" value="1" description="" />
    <keyValuePair key="reqp-1839" value="20" description="" />
-   <keyValuePair key="reqp-1840" value="20" description="" />
+   <keyValuePair key="reqp-1840" value="6" description="" />
    <keyValuePair key="rtstat-10" value="1" description="" />
   </section>
  </section>
@@ -4024,8 +4024,7 @@
   <section name="results" level="2" order="2" description="">
    <keyValuePair key="lutar-1" value="5" description="" />
    <keyValuePair key="pdrc-190" value="10" description="" />
-   <keyValuePair key="timing-17" value="109" description="" />
-   <keyValuePair key="timing-18" value="21" description="" />
+   <keyValuePair key="timing-17" value="127" description="" />
    <keyValuePair key="timing-38" value="4" description="" />
    <keyValuePair key="timing-54" value="2" description="" />
    <keyValuePair key="timing-56" value="3" description="" />
@@ -4057,8 +4056,8 @@
    <keyValuePair key="bidir_output_enable" value="1.000000" description="" />
    <keyValuePair key="board_layers" value="12to15 (12 to 15 Layers)" description="" />
    <keyValuePair key="board_selection" value="medium (10&quot;x10&quot;)" description="" />
-   <keyValuePair key="bram" value="0.076650" description="" />
-   <keyValuePair key="clocks" value="0.044723" description="" />
+   <keyValuePair key="bram" value="0.031562" description="" />
+   <keyValuePair key="clocks" value="0.029438" description="" />
    <keyValuePair key="confidence_level_clock_activity" value="High" description="" />
    <keyValuePair key="confidence_level_design_state" value="High" description="" />
    <keyValuePair key="confidence_level_device_models" value="High" description="" />
@@ -4067,20 +4066,20 @@
    <keyValuePair key="confidence_level_overall" value="Low" description="" />
    <keyValuePair key="customer" value="TBD" description="" />
    <keyValuePair key="customer_class" value="TBD" description="" />
-   <keyValuePair key="devstatic" value="0.074509" description="" />
+   <keyValuePair key="devstatic" value="0.074375" description="" />
    <keyValuePair key="die" value="xc7a35tcpg236-1" description="" />
    <keyValuePair key="dsp_output_toggle" value="12.500000" description="" />
-   <keyValuePair key="dynamic" value="0.235739" description="" />
+   <keyValuePair key="dynamic" value="0.181485" description="" />
    <keyValuePair key="effective_thetaja" value="5.00" description="" />
    <keyValuePair key="enable_probability" value="0.990000" description="" />
    <keyValuePair key="family" value="artix7" description="" />
    <keyValuePair key="ff_toggle" value="12.500000" description="" />
    <keyValuePair key="flow_state" value="routed" description="" />
    <keyValuePair key="heatsink" value="medium (Medium Profile)" description="" />
-   <keyValuePair key="i/o" value="0.007749" description="" />
+   <keyValuePair key="i/o" value="0.005415" description="" />
    <keyValuePair key="input_toggle" value="12.500000" description="" />
-   <keyValuePair key="junction_temp" value="26.6 (C)" description="" />
-   <keyValuePair key="logic" value="0.010145" description="" />
+   <keyValuePair key="junction_temp" value="26.3 (C)" description="" />
+   <keyValuePair key="logic" value="0.011544" description="" />
    <keyValuePair key="mgtavcc_dynamic_current" value="0.000000" description="" />
    <keyValuePair key="mgtavcc_static_current" value="0.000000" description="" />
    <keyValuePair key="mgtavcc_total_current" value="0.000000" description="" />
@@ -4089,15 +4088,15 @@
    <keyValuePair key="mgtavtt_static_current" value="0.000000" description="" />
    <keyValuePair key="mgtavtt_total_current" value="0.000000" description="" />
    <keyValuePair key="mgtavtt_voltage" value="1.200000" description="" />
-   <keyValuePair key="mmcm" value="0.105948" description="" />
+   <keyValuePair key="mmcm" value="0.105775" description="" />
    <keyValuePair key="netlist_net_matched" value="NA" description="" />
    <keyValuePair key="off-chip_power" value="0.000000" description="" />
-   <keyValuePair key="on-chip_power" value="0.310248" description="" />
+   <keyValuePair key="on-chip_power" value="0.255860" description="" />
    <keyValuePair key="output_enable" value="1.000000" description="" />
    <keyValuePair key="output_load" value="5.000000" description="" />
    <keyValuePair key="output_toggle" value="12.500000" description="" />
    <keyValuePair key="package" value="cpg236" description="" />
-   <keyValuePair key="pct_clock_constrained" value="6.000000" description="" />
+   <keyValuePair key="pct_clock_constrained" value="11.000000" description="" />
    <keyValuePair key="pct_inputs_defined" value="6" description="" />
    <keyValuePair key="platform" value="nt64" description="" />
    <keyValuePair key="process" value="typical" description="" />
@@ -4106,7 +4105,7 @@
    <keyValuePair key="read_saif" value="False" description="" />
    <keyValuePair key="set/reset_probability" value="0.000000" description="" />
    <keyValuePair key="signal_rate" value="False" description="" />
-   <keyValuePair key="signals" value="0.011958" description="" />
+   <keyValuePair key="signals" value="0.011435" description="" />
    <keyValuePair key="simulation_file" value="None" description="" />
    <keyValuePair key="speedgrade" value="-1" description="" />
    <keyValuePair key="static_prob" value="False" description="" />
@@ -4116,28 +4115,28 @@
    <keyValuePair key="toggle_rate" value="False" description="" />
    <keyValuePair key="user_board_temp" value="25.0 (C)" description="" />
    <keyValuePair key="user_effective_thetaja" value="5.00" description="" />
-   <keyValuePair key="user_junc_temp" value="26.6 (C)" description="" />
+   <keyValuePair key="user_junc_temp" value="26.3 (C)" description="" />
    <keyValuePair key="user_thetajb" value="7.5 (C/W)" description="" />
    <keyValuePair key="user_thetasa" value="4.6 (C/W)" description="" />
    <keyValuePair key="vccadc_dynamic_current" value="0.000000" description="" />
    <keyValuePair key="vccadc_static_current" value="0.020000" description="" />
    <keyValuePair key="vccadc_total_current" value="0.020000" description="" />
    <keyValuePair key="vccadc_voltage" value="1.800000" description="" />
-   <keyValuePair key="vccaux_dynamic_current" value="0.058878" description="" />
+   <keyValuePair key="vccaux_dynamic_current" value="0.058754" description="" />
    <keyValuePair key="vccaux_io_dynamic_current" value="0.000000" description="" />
    <keyValuePair key="vccaux_io_static_current" value="0.000000" description="" />
    <keyValuePair key="vccaux_io_total_current" value="0.000000" description="" />
    <keyValuePair key="vccaux_io_voltage" value="1.800000" description="" />
-   <keyValuePair key="vccaux_static_current" value="0.012647" description="" />
-   <keyValuePair key="vccaux_total_current" value="0.071525" description="" />
+   <keyValuePair key="vccaux_static_current" value="0.012639" description="" />
+   <keyValuePair key="vccaux_total_current" value="0.071394" description="" />
    <keyValuePair key="vccaux_voltage" value="1.800000" description="" />
-   <keyValuePair key="vccbram_dynamic_current" value="0.006735" description="" />
-   <keyValuePair key="vccbram_static_current" value="0.001335" description="" />
-   <keyValuePair key="vccbram_total_current" value="0.008070" description="" />
+   <keyValuePair key="vccbram_dynamic_current" value="0.002782" description="" />
+   <keyValuePair key="vccbram_static_current" value="0.001325" description="" />
+   <keyValuePair key="vccbram_total_current" value="0.004107" description="" />
    <keyValuePair key="vccbram_voltage" value="1.000000" description="" />
-   <keyValuePair key="vccint_dynamic_current" value="0.115893" description="" />
-   <keyValuePair key="vccint_static_current" value="0.011110" description="" />
-   <keyValuePair key="vccint_total_current" value="0.127003" description="" />
+   <keyValuePair key="vccint_dynamic_current" value="0.067991" description="" />
+   <keyValuePair key="vccint_static_current" value="0.010999" description="" />
+   <keyValuePair key="vccint_total_current" value="0.078991" description="" />
    <keyValuePair key="vccint_voltage" value="1.000000" description="" />
    <keyValuePair key="vcco12_dynamic_current" value="0.000000" description="" />
    <keyValuePair key="vcco12_static_current" value="0.000000" description="" />
@@ -4159,9 +4158,9 @@
    <keyValuePair key="vcco25_static_current" value="0.000000" description="" />
    <keyValuePair key="vcco25_total_current" value="0.000000" description="" />
    <keyValuePair key="vcco25_voltage" value="2.500000" description="" />
-   <keyValuePair key="vcco33_dynamic_current" value="0.002160" description="" />
+   <keyValuePair key="vcco33_dynamic_current" value="0.001501" description="" />
    <keyValuePair key="vcco33_static_current" value="0.001000" description="" />
-   <keyValuePair key="vcco33_total_current" value="0.003160" description="" />
+   <keyValuePair key="vcco33_total_current" value="0.002501" description="" />
    <keyValuePair key="vcco33_voltage" value="3.300000" description="" />
    <keyValuePair key="version" value="2020.2" description="" />
   </section>
@@ -4266,35 +4265,35 @@
    <keyValuePair key="bufg_functional_category" value="Clock" description="" />
    <keyValuePair key="bufg_used" value="7" description="" />
    <keyValuePair key="carry4_functional_category" value="CarryLogic" description="" />
-   <keyValuePair key="carry4_used" value="249" description="" />
+   <keyValuePair key="carry4_used" value="255" description="" />
    <keyValuePair key="fdce_functional_category" value="Flop &amp; Latch" description="" />
-   <keyValuePair key="fdce_used" value="954" description="" />
+   <keyValuePair key="fdce_used" value="1000" description="" />
    <keyValuePair key="fdpe_functional_category" value="Flop &amp; Latch" description="" />
-   <keyValuePair key="fdpe_used" value="66" description="" />
+   <keyValuePair key="fdpe_used" value="70" description="" />
    <keyValuePair key="fdre_functional_category" value="Flop &amp; Latch" description="" />
-   <keyValuePair key="fdre_used" value="3644" description="" />
+   <keyValuePair key="fdre_used" value="4092" description="" />
    <keyValuePair key="fdse_functional_category" value="Flop &amp; Latch" description="" />
    <keyValuePair key="fdse_used" value="101" description="" />
    <keyValuePair key="ibuf_functional_category" value="IO" description="" />
    <keyValuePair key="ibuf_used" value="16" description="" />
    <keyValuePair key="lut1_functional_category" value="LUT" description="" />
-   <keyValuePair key="lut1_used" value="98" description="" />
+   <keyValuePair key="lut1_used" value="99" description="" />
    <keyValuePair key="lut2_functional_category" value="LUT" description="" />
-   <keyValuePair key="lut2_used" value="615" description="" />
+   <keyValuePair key="lut2_used" value="580" description="" />
    <keyValuePair key="lut3_functional_category" value="LUT" description="" />
-   <keyValuePair key="lut3_used" value="928" description="" />
+   <keyValuePair key="lut3_used" value="933" description="" />
    <keyValuePair key="lut4_functional_category" value="LUT" description="" />
-   <keyValuePair key="lut4_used" value="749" description="" />
+   <keyValuePair key="lut4_used" value="793" description="" />
    <keyValuePair key="lut5_functional_category" value="LUT" description="" />
-   <keyValuePair key="lut5_used" value="1020" description="" />
+   <keyValuePair key="lut5_used" value="1362" description="" />
    <keyValuePair key="lut6_functional_category" value="LUT" description="" />
-   <keyValuePair key="lut6_used" value="1646" description="" />
+   <keyValuePair key="lut6_used" value="7692" description="" />
    <keyValuePair key="mmcme2_adv_functional_category" value="Clock" description="" />
    <keyValuePair key="mmcme2_adv_used" value="1" description="" />
    <keyValuePair key="muxf7_functional_category" value="MuxFx" description="" />
-   <keyValuePair key="muxf7_used" value="178" description="" />
+   <keyValuePair key="muxf7_used" value="2758" description="" />
    <keyValuePair key="muxf8_functional_category" value="MuxFx" description="" />
-   <keyValuePair key="muxf8_used" value="24" description="" />
+   <keyValuePair key="muxf8_used" value="1209" description="" />
    <keyValuePair key="obuf_functional_category" value="IO" description="" />
    <keyValuePair key="obuf_used" value="18" description="" />
    <keyValuePair key="obuft_functional_category" value="IO" description="" />
@@ -4310,7 +4309,7 @@
    <keyValuePair key="rams64e_functional_category" value="Distributed Memory" description="" />
    <keyValuePair key="rams64e_used" value="120" description="" />
    <keyValuePair key="srl16e_functional_category" value="Distributed Memory" description="" />
-   <keyValuePair key="srl16e_used" value="221" description="" />
+   <keyValuePair key="srl16e_used" value="261" description="" />
    <keyValuePair key="srlc16e_functional_category" value="Distributed Memory" description="" />
    <keyValuePair key="srlc16e_used" value="9" description="" />
    <keyValuePair key="srlc32e_functional_category" value="Distributed Memory" description="" />
@@ -4319,12 +4318,12 @@
   <section name="slice_logic" level="2" order="6" description="">
    <keyValuePair key="f7_muxes_available" value="16300" description="" />
    <keyValuePair key="f7_muxes_fixed" value="0" description="" />
-   <keyValuePair key="f7_muxes_used" value="178" description="" />
-   <keyValuePair key="f7_muxes_util_percentage" value="1.09" description="" />
+   <keyValuePair key="f7_muxes_used" value="2758" description="" />
+   <keyValuePair key="f7_muxes_util_percentage" value="16.92" description="" />
    <keyValuePair key="f8_muxes_available" value="8150" description="" />
    <keyValuePair key="f8_muxes_fixed" value="0" description="" />
-   <keyValuePair key="f8_muxes_used" value="24" description="" />
-   <keyValuePair key="f8_muxes_util_percentage" value="0.29" description="" />
+   <keyValuePair key="f8_muxes_used" value="1209" description="" />
+   <keyValuePair key="f8_muxes_util_percentage" value="14.83" description="" />
    <keyValuePair key="lut_as_distributed_ram_fixed" value="0" description="" />
    <keyValuePair key="lut_as_distributed_ram_fixed" value="0" description="" />
    <keyValuePair key="lut_as_distributed_ram_used" value="240" description="" />
@@ -4333,72 +4332,72 @@
    <keyValuePair key="lut_as_logic_available" value="20800" description="" />
    <keyValuePair key="lut_as_logic_fixed" value="0" description="" />
    <keyValuePair key="lut_as_logic_fixed" value="0" description="" />
-   <keyValuePair key="lut_as_logic_used" value="4152" description="" />
-   <keyValuePair key="lut_as_logic_used" value="4152" description="" />
-   <keyValuePair key="lut_as_logic_util_percentage" value="19.96" description="" />
-   <keyValuePair key="lut_as_logic_util_percentage" value="19.96" description="" />
+   <keyValuePair key="lut_as_logic_used" value="10520" description="" />
+   <keyValuePair key="lut_as_logic_used" value="10520" description="" />
+   <keyValuePair key="lut_as_logic_util_percentage" value="50.58" description="" />
+   <keyValuePair key="lut_as_logic_util_percentage" value="50.58" description="" />
    <keyValuePair key="lut_as_memory_available" value="9600" description="" />
    <keyValuePair key="lut_as_memory_available" value="9600" description="" />
    <keyValuePair key="lut_as_memory_fixed" value="0" description="" />
    <keyValuePair key="lut_as_memory_fixed" value="0" description="" />
-   <keyValuePair key="lut_as_memory_used" value="425" description="" />
-   <keyValuePair key="lut_as_memory_used" value="425" description="" />
-   <keyValuePair key="lut_as_memory_util_percentage" value="4.43" description="" />
-   <keyValuePair key="lut_as_memory_util_percentage" value="4.43" description="" />
+   <keyValuePair key="lut_as_memory_used" value="450" description="" />
+   <keyValuePair key="lut_as_memory_used" value="450" description="" />
+   <keyValuePair key="lut_as_memory_util_percentage" value="4.69" description="" />
+   <keyValuePair key="lut_as_memory_util_percentage" value="4.69" description="" />
    <keyValuePair key="lut_as_shift_register_fixed" value="0" description="" />
    <keyValuePair key="lut_as_shift_register_fixed" value="0" description="" />
-   <keyValuePair key="lut_as_shift_register_used" value="185" description="" />
-   <keyValuePair key="lut_as_shift_register_used" value="185" description="" />
-   <keyValuePair key="lut_in_front_of_the_register_is_unused_fixed" value="185" description="" />
-   <keyValuePair key="lut_in_front_of_the_register_is_unused_used" value="1675" description="" />
-   <keyValuePair key="lut_in_front_of_the_register_is_used_fixed" value="1675" description="" />
-   <keyValuePair key="lut_in_front_of_the_register_is_used_used" value="731" description="" />
+   <keyValuePair key="lut_as_shift_register_used" value="210" description="" />
+   <keyValuePair key="lut_as_shift_register_used" value="210" description="" />
+   <keyValuePair key="lut_in_front_of_the_register_is_unused_fixed" value="210" description="" />
+   <keyValuePair key="lut_in_front_of_the_register_is_unused_used" value="1588" description="" />
+   <keyValuePair key="lut_in_front_of_the_register_is_used_fixed" value="1588" description="" />
+   <keyValuePair key="lut_in_front_of_the_register_is_used_used" value="1227" description="" />
    <keyValuePair key="register_as_and_or_available" value="41600" description="" />
    <keyValuePair key="register_as_and_or_fixed" value="0" description="" />
    <keyValuePair key="register_as_and_or_used" value="1" description="" />
    <keyValuePair key="register_as_and_or_util_percentage" value="&lt;0.01" description="" />
    <keyValuePair key="register_as_flip_flop_available" value="41600" description="" />
    <keyValuePair key="register_as_flip_flop_fixed" value="0" description="" />
-   <keyValuePair key="register_as_flip_flop_used" value="4765" description="" />
-   <keyValuePair key="register_as_flip_flop_util_percentage" value="11.45" description="" />
+   <keyValuePair key="register_as_flip_flop_used" value="5263" description="" />
+   <keyValuePair key="register_as_flip_flop_util_percentage" value="12.65" description="" />
    <keyValuePair key="register_as_latch_available" value="41600" description="" />
    <keyValuePair key="register_as_latch_fixed" value="0" description="" />
    <keyValuePair key="register_as_latch_used" value="0" description="" />
    <keyValuePair key="register_as_latch_util_percentage" value="0.00" description="" />
-   <keyValuePair key="register_driven_from_outside_the_slice_fixed" value="731" description="" />
-   <keyValuePair key="register_driven_from_outside_the_slice_used" value="2406" description="" />
-   <keyValuePair key="register_driven_from_within_the_slice_fixed" value="2406" description="" />
-   <keyValuePair key="register_driven_from_within_the_slice_used" value="2360" description="" />
+   <keyValuePair key="register_driven_from_outside_the_slice_fixed" value="1227" description="" />
+   <keyValuePair key="register_driven_from_outside_the_slice_used" value="2815" description="" />
+   <keyValuePair key="register_driven_from_within_the_slice_fixed" value="2815" description="" />
+   <keyValuePair key="register_driven_from_within_the_slice_used" value="2449" description="" />
    <keyValuePair key="slice_available" value="8150" description="" />
    <keyValuePair key="slice_fixed" value="0" description="" />
    <keyValuePair key="slice_luts_available" value="20800" description="" />
    <keyValuePair key="slice_luts_fixed" value="0" description="" />
-   <keyValuePair key="slice_luts_used" value="4577" description="" />
-   <keyValuePair key="slice_luts_util_percentage" value="22.00" description="" />
+   <keyValuePair key="slice_luts_used" value="10970" description="" />
+   <keyValuePair key="slice_luts_util_percentage" value="52.74" description="" />
    <keyValuePair key="slice_registers_available" value="41600" description="" />
    <keyValuePair key="slice_registers_available" value="41600" description="" />
    <keyValuePair key="slice_registers_fixed" value="0" description="" />
    <keyValuePair key="slice_registers_fixed" value="0" description="" />
-   <keyValuePair key="slice_registers_used" value="4766" description="" />
-   <keyValuePair key="slice_registers_used" value="4766" description="" />
-   <keyValuePair key="slice_registers_util_percentage" value="11.46" description="" />
-   <keyValuePair key="slice_registers_util_percentage" value="11.46" description="" />
-   <keyValuePair key="slice_used" value="1917" description="" />
-   <keyValuePair key="slice_util_percentage" value="23.52" description="" />
+   <keyValuePair key="slice_registers_used" value="5264" description="" />
+   <keyValuePair key="slice_registers_used" value="5264" description="" />
+   <keyValuePair key="slice_registers_util_percentage" value="12.65" description="" />
+   <keyValuePair key="slice_registers_util_percentage" value="12.65" description="" />
+   <keyValuePair key="slice_used" value="3422" description="" />
+   <keyValuePair key="slice_util_percentage" value="41.99" description="" />
    <keyValuePair key="slicel_fixed" value="0" description="" />
-   <keyValuePair key="slicel_used" value="1321" description="" />
+   <keyValuePair key="slicel_used" value="2343" description="" />
    <keyValuePair key="slicem_fixed" value="0" description="" />
-   <keyValuePair key="slicem_used" value="596" description="" />
+   <keyValuePair key="slicem_used" value="1079" description="" />
    <keyValuePair key="unique_control_sets_available" value="8150" description="" />
    <keyValuePair key="unique_control_sets_fixed" value="8150" description="" />
-   <keyValuePair key="unique_control_sets_used" value="247" description="" />
-   <keyValuePair key="unique_control_sets_util_percentage" value="3.03" description="" />
-   <keyValuePair key="using_o5_and_o6_fixed" value="3.03" description="" />
-   <keyValuePair key="using_o5_and_o6_used" value="121" description="" />
-   <keyValuePair key="using_o5_output_only_fixed" value="121" description="" />
-   <keyValuePair key="using_o5_output_only_used" value="13" description="" />
-   <keyValuePair key="using_o6_output_only_fixed" value="13" description="" />
-   <keyValuePair key="using_o6_output_only_used" value="51" description="" />
+   <keyValuePair key="unique_control_sets_used" value="245" description="" />
+   <keyValuePair key="unique_control_sets_util_percentage" value="3.01" description="" />
+   <keyValuePair key="using_o5_and_o6_fixed" value="3.01" description="" />
+   <keyValuePair key="using_o5_and_o6_used" value="136" description="" />
+   <keyValuePair key="using_o5_output_only_fixed" value="136" description="" />
+   <keyValuePair key="using_o5_output_only_used" value="15" description="" />
+   <keyValuePair key="using_o6_output_only_fixed" value="15" description="" />
+   <keyValuePair key="using_o6_output_only_used" value="59" description="" />
   </section>
   <section name="specific_feature" level="2" order="7" description="">
    <keyValuePair key="bscane2_available" value="4" description="" />
@@ -4480,10 +4479,10 @@
    <keyValuePair key="-verilog_define" value="default::[not_specified]" description="" />
   </section>
   <section name="usage" level="2" order="2" description="">
-   <keyValuePair key="elapsed" value="00:02:32s" description="" />
+   <keyValuePair key="elapsed" value="00:06:14s" description="" />
    <keyValuePair key="hls_ip" value="0" description="" />
-   <keyValuePair key="memory_gain" value="717.375MB" description="" />
-   <keyValuePair key="memory_peak" value="1803.516MB" description="" />
+   <keyValuePair key="memory_gain" value="1115.684MB" description="" />
+   <keyValuePair key="memory_peak" value="2218.570MB" description="" />
   </section>
  </section>
  <section name="unisim_transformation" level="1" order="11" description="">
@@ -4491,22 +4490,22 @@
    <keyValuePair key="and2b1l" value="1" description="" />
    <keyValuePair key="bscane2" value="1" description="" />
    <keyValuePair key="bufg" value="5" description="" />
-   <keyValuePair key="carry4" value="237" description="" />
-   <keyValuePair key="fdce" value="770" description="" />
-   <keyValuePair key="fdpe" value="25" description="" />
-   <keyValuePair key="fdre" value="3191" description="" />
+   <keyValuePair key="carry4" value="243" description="" />
+   <keyValuePair key="fdce" value="816" description="" />
+   <keyValuePair key="fdpe" value="29" description="" />
+   <keyValuePair key="fdre" value="3639" description="" />
    <keyValuePair key="fdse" value="91" description="" />
-   <keyValuePair key="gnd" value="350" description="" />
+   <keyValuePair key="gnd" value="352" description="" />
    <keyValuePair key="ibuf" value="16" description="" />
-   <keyValuePair key="lut1" value="114" description="" />
-   <keyValuePair key="lut2" value="507" description="" />
-   <keyValuePair key="lut3" value="786" description="" />
-   <keyValuePair key="lut4" value="649" description="" />
-   <keyValuePair key="lut5" value="929" description="" />
-   <keyValuePair key="lut6" value="1581" description="" />
+   <keyValuePair key="lut1" value="115" description="" />
+   <keyValuePair key="lut2" value="472" description="" />
+   <keyValuePair key="lut3" value="791" description="" />
+   <keyValuePair key="lut4" value="685" description="" />
+   <keyValuePair key="lut5" value="1271" description="" />
+   <keyValuePair key="lut6" value="7627" description="" />
    <keyValuePair key="mmcme2_adv" value="1" description="" />
-   <keyValuePair key="muxf7" value="178" description="" />
-   <keyValuePair key="muxf8" value="24" description="" />
+   <keyValuePair key="muxf7" value="2758" description="" />
+   <keyValuePair key="muxf8" value="1209" description="" />
    <keyValuePair key="obuf" value="18" description="" />
    <keyValuePair key="obuft" value="1" description="" />
    <keyValuePair key="ramb18e1" value="1" description="" />
@@ -4514,33 +4513,34 @@
    <keyValuePair key="ramd32" value="160" description="" />
    <keyValuePair key="rams32" value="32" description="" />
    <keyValuePair key="rams64e" value="120" description="" />
-   <keyValuePair key="srl16e" value="227" description="" />
+   <keyValuePair key="srl16e" value="267" description="" />
    <keyValuePair key="srlc16e" value="10" description="" />
    <keyValuePair key="srlc32e" value="76" description="" />
-   <keyValuePair key="vcc" value="312" description="" />
+   <keyValuePair key="vcc" value="314" description="" />
   </section>
   <section name="pre_unisim_transformation" level="2" order="2" description="">
    <keyValuePair key="and2b1l" value="1" description="" />
    <keyValuePair key="bscane2" value="1" description="" />
    <keyValuePair key="bufg" value="5" description="" />
-   <keyValuePair key="carry4" value="237" description="" />
+   <keyValuePair key="carry4" value="243" description="" />
    <keyValuePair key="cfglut5" value="52" description="" />
-   <keyValuePair key="fdce" value="770" description="" />
-   <keyValuePair key="fdpe" value="25" description="" />
-   <keyValuePair key="fdre" value="3191" description="" />
+   <keyValuePair key="fdce" value="816" description="" />
+   <keyValuePair key="fdpe" value="29" description="" />
+   <keyValuePair key="fdre" value="3639" description="" />
    <keyValuePair key="fdse" value="91" description="" />
-   <keyValuePair key="gnd" value="350" description="" />
+   <keyValuePair key="gnd" value="352" description="" />
    <keyValuePair key="ibuf" value="15" description="" />
    <keyValuePair key="iobuf" value="1" description="" />
-   <keyValuePair key="lut1" value="114" description="" />
-   <keyValuePair key="lut2" value="507" description="" />
-   <keyValuePair key="lut3" value="786" description="" />
-   <keyValuePair key="lut4" value="649" description="" />
-   <keyValuePair key="lut5" value="849" description="" />
-   <keyValuePair key="lut6" value="1501" description="" />
+   <keyValuePair key="lut1" value="115" description="" />
+   <keyValuePair key="lut2" value="472" description="" />
+   <keyValuePair key="lut3" value="791" description="" />
+   <keyValuePair key="lut4" value="685" description="" />
+   <keyValuePair key="lut5" value="1191" description="" />
+   <keyValuePair key="lut6" value="7547" description="" />
    <keyValuePair key="lut6_2" value="80" description="" />
    <keyValuePair key="mmcme2_adv" value="1" description="" />
-   <keyValuePair key="muxf7" value="118" description="" />
+   <keyValuePair key="muxf7" value="2698" description="" />
+   <keyValuePair key="muxf8" value="1185" description="" />
    <keyValuePair key="obuf" value="18" description="" />
    <keyValuePair key="ram128x1s" value="12" description="" />
    <keyValuePair key="ram256x1s" value="24" description="" />
@@ -4548,10 +4548,10 @@
    <keyValuePair key="ram32x1d" value="32" description="" />
    <keyValuePair key="ramb18e1" value="1" description="" />
    <keyValuePair key="ramb36e1" value="48" description="" />
-   <keyValuePair key="srl16e" value="175" description="" />
+   <keyValuePair key="srl16e" value="215" description="" />
    <keyValuePair key="srlc16e" value="10" description="" />
    <keyValuePair key="srlc32e" value="24" description="" />
-   <keyValuePair key="vcc" value="312" description="" />
+   <keyValuePair key="vcc" value="314" description="" />
   </section>
  </section>
  <section name="vivado_usage" level="1" order="12" description="">
@@ -4566,8 +4566,8 @@
    <keyValuePair key="basedialog_cancel" value="11" description="" />
    <keyValuePair key="basedialog_no" value="1" description="" />
    <keyValuePair key="basedialog_ok" value="31" description="" />
-   <keyValuePair key="basedialog_yes" value="31" description="" />
-   <keyValuePair key="basereporttab_rerun" value="36" description="" />
+   <keyValuePair key="basedialog_yes" value="39" description="" />
+   <keyValuePair key="basereporttab_rerun" value="41" description="" />
    <keyValuePair key="cmdmsgdialog_messages" value="2" description="" />
    <keyValuePair key="cmdmsgdialog_ok" value="6" description="" />
    <keyValuePair key="constraintschooserpanel_add_files" value="1" description="" />
@@ -4579,12 +4579,12 @@
    <keyValuePair key="customizecoredialog_ip_location" value="3" description="" />
    <keyValuePair key="designtimingsumsectionpanel_worst_negative_slack" value="1" description="" />
    <keyValuePair key="filesetpanel_file_set_panel_tree" value="106" description="" />
-   <keyValuePair key="flownavigatortreepanel_flow_navigator_tree" value="134" description="" />
+   <keyValuePair key="flownavigatortreepanel_flow_navigator_tree" value="146" description="" />
    <keyValuePair key="hacgctextfield_value_of_specified_parameter" value="1" description="" />
    <keyValuePair key="hacgctextfield_value_of_specified_parameter_manual" value="1" description="" />
-   <keyValuePair key="hfiltertoolbar_hide_all" value="1" description="" />
+   <keyValuePair key="hfiltertoolbar_hide_all" value="2" description="" />
    <keyValuePair key="hjfilechooserhelpers_refresh_folder_view_to_reflect_external" value="1" description="" />
-   <keyValuePair key="ipstatussectionpanel_upgrade_selected" value="29" description="" />
+   <keyValuePair key="ipstatussectionpanel_upgrade_selected" value="34" description="" />
    <keyValuePair key="ipstatustablepanel_ip_status_table" value="14" description="" />
    <keyValuePair key="ipstatustablepanel_more_info" value="7" description="" />
    <keyValuePair key="mainmenumgr_edit" value="2" description="" />
@@ -4592,7 +4592,7 @@
    <keyValuePair key="mainmenumgr_reports" value="4" description="" />
    <keyValuePair key="mainmenumgr_tools" value="4" description="" />
    <keyValuePair key="mainmenumgr_window" value="2" description="" />
-   <keyValuePair key="msgtreepanel_message_view_tree" value="7" description="" />
+   <keyValuePair key="msgtreepanel_message_view_tree" value="9" description="" />
    <keyValuePair key="msgview_error_messages" value="3" description="" />
    <keyValuePair key="pacommandnames_add_sources" value="1" description="" />
    <keyValuePair key="pacommandnames_auto_connect_ports" value="5" description="" />
@@ -4607,15 +4607,15 @@
    <keyValuePair key="pacommandnames_validate_rsb_design" value="3" description="" />
    <keyValuePair key="pacommandnames_zoom_fit" value="1" description="" />
    <keyValuePair key="paviews_device" value="1" description="" />
-   <keyValuePair key="paviews_project_summary" value="30" description="" />
+   <keyValuePair key="paviews_project_summary" value="34" description="" />
    <keyValuePair key="paviews_system" value="1" description="" />
    <keyValuePair key="paviews_tcl_object_view" value="6" description="" />
-   <keyValuePair key="planaheadtab_refresh_ip_catalog" value="7" description="" />
+   <keyValuePair key="planaheadtab_refresh_ip_catalog" value="11" description="" />
    <keyValuePair key="programdebugtab_available_targets_on_server" value="2" description="" />
    <keyValuePair key="programdebugtab_open_target" value="2" description="" />
    <keyValuePair key="programdebugtab_program_device" value="4" description="" />
    <keyValuePair key="programfpgadialog_program" value="3" description="" />
-   <keyValuePair key="progressdialog_background" value="17" description="" />
+   <keyValuePair key="progressdialog_background" value="21" description="" />
    <keyValuePair key="progressdialog_cancel" value="1" description="" />
    <keyValuePair key="projectdashboardview_tabbed_pane" value="2" description="" />
    <keyValuePair key="projectsummaryutilizationpanel_project_summary_utilization_panel_tabbed" value="2" description="" />
@@ -4632,7 +4632,7 @@
    <keyValuePair key="rsbblockproppanels_name" value="2" description="" />
    <keyValuePair key="rsbexternalportproppanels_name" value="11" description="" />
    <keyValuePair key="rungadget_show_error" value="1" description="" />
-   <keyValuePair key="rungadget_show_error_and_critical_warning_messages" value="4" description="" />
+   <keyValuePair key="rungadget_show_error_and_critical_warning_messages" value="6" description="" />
    <keyValuePair key="rungadget_show_warning_and_error_messages_in_messages" value="3" description="" />
    <keyValuePair key="saveprojectutils_save" value="1" description="" />
    <keyValuePair key="selectmenu_highlight" value="33" description="" />
@@ -4640,13 +4640,13 @@
    <keyValuePair key="settingsprojectiprepositorypage_add_repository" value="2" description="" />
    <keyValuePair key="settingsprojectiprepositorypage_refresh_all" value="1" description="" />
    <keyValuePair key="settingsprojectiprepositorypage_repository_chooser" value="3" description="" />
-   <keyValuePair key="simpleoutputproductdialog_generate_output_products_immediately" value="40" description="" />
+   <keyValuePair key="simpleoutputproductdialog_generate_output_products_immediately" value="46" description="" />
    <keyValuePair key="simpleoutputproductdialog_synthesize_design_globally" value="1" description="" />
    <keyValuePair key="srcmenu_ip_hierarchy" value="1" description="" />
    <keyValuePair key="stalerundialog_open_design" value="1" description="" />
-   <keyValuePair key="statemonitor_reset_run" value="1" description="" />
-   <keyValuePair key="statemonitor_reset_step" value="1" description="" />
-   <keyValuePair key="syntheticastatemonitor_cancel" value="3" description="" />
+   <keyValuePair key="statemonitor_reset_run" value="4" description="" />
+   <keyValuePair key="statemonitor_reset_step" value="2" description="" />
+   <keyValuePair key="syntheticastatemonitor_cancel" value="8" description="" />
    <keyValuePair key="systembuildermenu_create_interface_port" value="1" description="" />
    <keyValuePair key="systembuildermenu_create_port" value="2" description="" />
    <keyValuePair key="systembuildermenu_ip_documentation" value="13" description="" />
@@ -4655,8 +4655,8 @@
    <keyValuePair key="systembuilderview_orientation" value="19" description="" />
    <keyValuePair key="systembuilderview_pinning" value="48" description="" />
    <keyValuePair key="systemtab_report_ip_status" value="1" description="" />
-   <keyValuePair key="systemtab_show_ip_status" value="5" description="" />
-   <keyValuePair key="systemtab_upgrade_later" value="2" description="" />
+   <keyValuePair key="systemtab_show_ip_status" value="6" description="" />
+   <keyValuePair key="systemtab_upgrade_later" value="3" description="" />
    <keyValuePair key="tclconsoleview_tcl_console_code_editor" value="6" description="" />
    <keyValuePair key="tclobjecttable_table" value="2" description="" />
    <keyValuePair key="tclobjecttreetable_treetable" value="24" description="" />
@@ -4692,16 +4692,16 @@
    <keyValuePair key="regeneratersblayout" value="10" description="" />
    <keyValuePair key="reportipstatus" value="1" description="" />
    <keyValuePair key="reportutilization" value="2" description="" />
-   <keyValuePair key="runbitgen" value="33" description="" />
+   <keyValuePair key="runbitgen" value="41" description="" />
    <keyValuePair key="runschematic" value="1" description="" />
-   <keyValuePair key="showview" value="8" description="" />
+   <keyValuePair key="showview" value="10" description="" />
    <keyValuePair key="toolssettings" value="2" description="" />
-   <keyValuePair key="upgradeip" value="28" description="" />
+   <keyValuePair key="upgradeip" value="33" description="" />
    <keyValuePair key="validatersbdesign" value="3" description="" />
    <keyValuePair key="viewtaskimplementation" value="2" description="" />
-   <keyValuePair key="viewtaskipintegrator" value="8" description="" />
-   <keyValuePair key="viewtaskprogramanddebug" value="5" description="" />
-   <keyValuePair key="viewtaskprojectmanager" value="19" description="" />
+   <keyValuePair key="viewtaskipintegrator" value="9" description="" />
+   <keyValuePair key="viewtaskprogramanddebug" value="6" description="" />
+   <keyValuePair key="viewtaskprojectmanager" value="21" description="" />
    <keyValuePair key="viewtasksynthesis" value="2" description="" />
    <keyValuePair key="zoomfit" value="1" description="" />
   </section>
@@ -4715,13 +4715,13 @@
    <keyValuePair key="currentsynthesisrun" value="synth_1" description="" />
    <keyValuePair key="default_library" value="xil_defaultlib" description="" />
    <keyValuePair key="designmode" value="RTL" description="" />
-   <keyValuePair key="export_simulation_activehdl" value="35" description="" />
-   <keyValuePair key="export_simulation_ies" value="35" description="" />
-   <keyValuePair key="export_simulation_modelsim" value="35" description="" />
-   <keyValuePair key="export_simulation_questa" value="35" description="" />
-   <keyValuePair key="export_simulation_riviera" value="35" description="" />
-   <keyValuePair key="export_simulation_vcs" value="35" description="" />
-   <keyValuePair key="export_simulation_xsim" value="35" description="" />
+   <keyValuePair key="export_simulation_activehdl" value="40" description="" />
+   <keyValuePair key="export_simulation_ies" value="40" description="" />
+   <keyValuePair key="export_simulation_modelsim" value="40" description="" />
+   <keyValuePair key="export_simulation_questa" value="40" description="" />
+   <keyValuePair key="export_simulation_riviera" value="40" description="" />
+   <keyValuePair key="export_simulation_vcs" value="40" description="" />
+   <keyValuePair key="export_simulation_xsim" value="40" description="" />
    <keyValuePair key="implstrategy" value="Vivado Implementation Defaults" description="" />
    <keyValuePair key="launch_simulation_activehdl" value="0" description="" />
    <keyValuePair key="launch_simulation_ies" value="0" description="" />

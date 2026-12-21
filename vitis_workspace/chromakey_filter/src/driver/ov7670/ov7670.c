@@ -1,12 +1,27 @@
+/* include */
 #include "ov7670.h"
 #include "ov7670_reg.h"
 #include "../sccb/sccb.h"
 #include "sleep.h"
 
+/* define */
 #define delay_ms(ms) usleep((ms) * 1000)
+
+/* typedef */
+
+/* variable declarations */
+
+/* variable definitions */
 
 static int sccb_err;   // SCCB errors during the most recent initialization.
 
+/* function declarations */
+static void wr(uint8_t reg, uint8_t val);
+static uint8_t rd(uint8_t reg);
+static void config(const uint8_t params[][2]);
+static void set_frame_control(uint16_t hstart, uint16_t hstop, uint16_t vstart, uint16_t vstop);
+
+/* function definitions */
 static void wr(uint8_t reg, uint8_t val)
 {
 	if (SCCB_Write(reg, val) != SCCB_OK)
@@ -80,8 +95,12 @@ int OV7670_Init(void)
 
 	// Enable automatic exposure, gain, and white balance by keeping the default COM8 value (0xE7).
 	t = rd(REG_COM8);
-	// wr(REG_COM8, t | 0x07);
-	wr(REG_COM8, (t | 0x05) & ~0x02);
+	wr(REG_COM8, t | 0x07);
+	// wr(REG_COM8, (t | 0x05) & ~0x02);
+
+// Add manual white balance here
+// wr(REG_RED,  0xAF);
+// wr(REG_BLUE, 0xAF);
 
 	OV7670_SetBrightness(120);
 

@@ -7,8 +7,10 @@
 #ifndef OV7670_REG_H
 #define OV7670_REG_H
 
+/* include */
 #include <stdint.h>
 
+/* define */
 /*--------------------OV7670 REGISTER ADDRESSES---------------------------*/
 
 #define REG_GAIN        		0x00    // Gain lower 8 bits (rest in vref)
@@ -111,6 +113,9 @@
 
 /*--------------------END OF OV7670 REGISTER ADDRESSES--------------------*/
 
+/* typedef */
+
+/* variable declarations */
 //According to OV7670/7171 implementation guide v1.0 - Table 2-2
 static const uint8_t RES_QVGA[][2]={
 
@@ -132,8 +137,8 @@ static const uint8_t defaults[][2]={
 		{REG_TSLB,  0x04},	/* OV  very  important */
 		{REG_COM7, 0},	/* VGA */
 
-	// {REG_COM8, 0xE7},		// Fast AGC/AEC, AGC=1, AWB=1, AEC=1
-	{REG_COM8, 0xE5},		// Fast AGC/AEC, AGC=1, AWB=1, AEC=1
+	{REG_COM8, 0xE7},		// Fast AGC/AEC, AGC=1, AWB=1, AEC=1
+	// {REG_COM8, 0xE5},		// Fast AGC/AEC, AGC=1, AWB=1, AEC=1
 	{REG_AWBCTR0, 0x9F},	// White balance
 	{0xB0, 0x84}, 			// important for color
 //	{REG_AEW, 0x45},		// Average Based AEC - upper limit (default=0x75 - to high) (Table 3-7)
@@ -201,5 +206,7 @@ static const uint8_t color_rgb565[][2]={
 
    {0xFF, 0xFF},
 };
+
+/* function declarations */
 
 #endif /* OV7670_REG_H */

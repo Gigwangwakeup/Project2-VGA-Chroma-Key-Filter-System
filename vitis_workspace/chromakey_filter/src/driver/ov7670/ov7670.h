@@ -1,8 +1,16 @@
 #ifndef SRC_OV7670_OV7670_H_
 #define SRC_OV7670_OV7670_H_
 
+/* include */
 #include <stdint.h>
 
+/* define */
+
+/* typedef */
+
+/* variable declarations */
+
+/* function declarations */
 /* Port the required functions from STM32 OV7670.c, using sccbip for HAL I2C and usleep for HAL_Delay. */
 
 int  OV7670_CheckID(uint8_t *pid, uint8_t *ver);   // Return 0 if register 0x0A contains 0x76.

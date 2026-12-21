@@ -1,7 +1,7 @@
 Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-| Date         : Fri Dec 18 15:47:09 2026
+| Date         : Mon Dec 21 13:36:19 2026
 | Host         : DESKTOP-7CFQ9ND running 64-bit major release  (build 9200)
 | Command      : report_utilization -file VGA_Chroma_Key_wrapper_utilization_synth.rpt -pb VGA_Chroma_Key_wrapper_utilization_synth.pb
 | Design       : VGA_Chroma_Key_wrapper
@@ -27,21 +27,21 @@ Table of Contents
 1. Slice Logic
 --------------
 
-+----------------------------+------+-------+-----------+-------+
-|          Site Type         | Used | Fixed | Available | Util% |
-+----------------------------+------+-------+-----------+-------+
-| Slice LUTs*                | 4363 |     0 |     20800 | 20.98 |
-|   LUT as Logic             | 3854 |     0 |     20800 | 18.53 |
-|   LUT as Memory            |  509 |     0 |      9600 |  5.30 |
-|     LUT as Distributed RAM |  248 |     0 |           |       |
-|     LUT as Shift Register  |  261 |     0 |           |       |
-| Slice Registers            | 4078 |     0 |     41600 |  9.80 |
-|   Register as Flip Flop    | 4077 |     0 |     41600 |  9.80 |
-|   Register as Latch        |    0 |     0 |     41600 |  0.00 |
-|   Register as AND/OR       |    1 |     0 |     41600 | <0.01 |
-| F7 Muxes                   |  178 |     0 |     16300 |  1.09 |
-| F8 Muxes                   |   24 |     0 |      8150 |  0.29 |
-+----------------------------+------+-------+-----------+-------+
++----------------------------+-------+-------+-----------+-------+
+|          Site Type         |  Used | Fixed | Available | Util% |
++----------------------------+-------+-------+-----------+-------+
+| Slice LUTs*                | 10796 |     0 |     20800 | 51.90 |
+|   LUT as Logic             | 10247 |     0 |     20800 | 49.26 |
+|   LUT as Memory            |   549 |     0 |      9600 |  5.72 |
+|     LUT as Distributed RAM |   248 |     0 |           |       |
+|     LUT as Shift Register  |   301 |     0 |           |       |
+| Slice Registers            |  4576 |     0 |     41600 | 11.00 |
+|   Register as Flip Flop    |  4575 |     0 |     41600 | 11.00 |
+|   Register as Latch        |     0 |     0 |     41600 |  0.00 |
+|   Register as AND/OR       |     1 |     0 |     41600 | <0.01 |
+| F7 Muxes                   |  2758 |     0 |     16300 | 16.92 |
+| F8 Muxes                   |  1209 |     0 |      8150 | 14.83 |
++----------------------------+-------+-------+-----------+-------+
 * Warning! The Final LUT count, after physical optimizations and full implementation, is typically lower. Run opt_design after synthesis, if not already completed, for a more realistic count.
 
 
@@ -57,10 +57,10 @@ Table of Contents
 | 0     |            _ |         Set |            - |
 | 0     |            _ |       Reset |            - |
 | 0     |          Yes |           - |            - |
-| 25    |          Yes |           - |          Set |
-| 770   |          Yes |           - |        Reset |
+| 29    |          Yes |           - |          Set |
+| 816   |          Yes |           - |        Reset |
 | 91    |          Yes |         Set |            - |
-| 3191  |          Yes |       Reset |            - |
+| 3639  |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -154,25 +154,25 @@ Table of Contents
 +------------+------+---------------------+
 |  Ref Name  | Used | Functional Category |
 +------------+------+---------------------+
-| FDRE       | 3191 |        Flop & Latch |
-| LUT6       | 1581 |                 LUT |
-| LUT5       |  929 |                 LUT |
-| LUT3       |  786 |                 LUT |
-| FDCE       |  770 |        Flop & Latch |
-| LUT4       |  649 |                 LUT |
-| LUT2       |  507 |                 LUT |
-| CARRY4     |  237 |          CarryLogic |
-| SRL16E     |  227 |  Distributed Memory |
-| MUXF7      |  178 |               MuxFx |
+| LUT6       | 7627 |                 LUT |
+| FDRE       | 3639 |        Flop & Latch |
+| MUXF7      | 2758 |               MuxFx |
+| LUT5       | 1271 |                 LUT |
+| MUXF8      | 1209 |               MuxFx |
+| FDCE       |  816 |        Flop & Latch |
+| LUT3       |  791 |                 LUT |
+| LUT4       |  685 |                 LUT |
+| LUT2       |  472 |                 LUT |
+| SRL16E     |  267 |  Distributed Memory |
+| CARRY4     |  243 |          CarryLogic |
 | RAMD32     |  160 |  Distributed Memory |
 | RAMS64E    |  120 |  Distributed Memory |
-| LUT1       |  114 |                 LUT |
+| LUT1       |  115 |                 LUT |
 | FDSE       |   91 |        Flop & Latch |
 | SRLC32E    |   76 |  Distributed Memory |
 | RAMB36E1   |   48 |        Block Memory |
 | RAMS32     |   32 |  Distributed Memory |
-| FDPE       |   25 |        Flop & Latch |
-| MUXF8      |   24 |               MuxFx |
+| FDPE       |   29 |        Flop & Latch |
 | OBUF       |   18 |                  IO |
 | IBUF       |   16 |                  IO |
 | SRLC16E    |   10 |  Distributed Memory |

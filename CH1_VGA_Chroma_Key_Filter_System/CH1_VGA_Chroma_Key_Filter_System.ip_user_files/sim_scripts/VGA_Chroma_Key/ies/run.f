@@ -115,13 +115,13 @@
   "../../../bd/VGA_Chroma_Key/ipshared/cce8/hdl/sccbip_v1_0.v" \
   "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_sccbip_0_0/sim/VGA_Chroma_Key_sccbip_0_0.v" \
   "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_VGA_OV7670_0_0/src/ila_0/sim/ila_0.v" \
-  "../../../bd/VGA_Chroma_Key/ipshared/d94e/hdl/VGA_OV7670_v1_0_S00_AXI.v" \
+  "../../../bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_v1_0_S00_AXI.v" \
 -endlib
 -makelib ies_lib/xil_defaultlib -sv \
-  "../../../bd/VGA_Chroma_Key/ipshared/d94e/hdl/VGA_OV7670_top.sv" \
+  "../../../bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv" \
 -endlib
 -makelib ies_lib/xil_defaultlib \
-  "../../../bd/VGA_Chroma_Key/ipshared/d94e/hdl/VGA_OV7670_v1_0.v" \
+  "../../../bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_v1_0.v" \
   "../../../bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_VGA_OV7670_0_0/sim/VGA_Chroma_Key_VGA_OV7670_0_0.v" \
   "../../../bd/VGA_Chroma_Key/sim/VGA_Chroma_Key.v" \
 -endlib

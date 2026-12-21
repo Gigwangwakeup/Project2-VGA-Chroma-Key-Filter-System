@@ -2915,7 +2915,7 @@
           <spirit:name>FREQ_HZ</spirit:name>
           <spirit:displayName>LMB_Clk frequency</spirit:displayName>
           <spirit:description>LMB_Clk frequency</spirit:description>
-          <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="BUSIFPARAM_VALUE.CLK.LMB_CLK.FREQ_HZ">100000000</spirit:value>
+          <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="BUSIFPARAM_VALUE.CLK.LMB_CLK.FREQ_HZ">50000000</spirit:value>
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>FREQ_TOLERANCE_HZ</spirit:name>
@@ -3033,7 +3033,7 @@
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:27f9be02</spirit:value>
+            <spirit:value>9:a64b5d51</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -3044,7 +3044,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:27f9be02</spirit:value>
+            <spirit:value>9:a64b5d51</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -3060,11 +3060,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Thu Dec 17 04:40:36 UTC 2026</spirit:value>
+            <spirit:value>Mon Dec 21 00:55:05 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:27f9be02</spirit:value>
+            <spirit:value>9:a64b5d51</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -3084,7 +3084,7 @@
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:3721905e</spirit:value>
+            <spirit:value>9:5ec9afb9</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -3100,11 +3100,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Thu Dec 17 04:40:36 UTC 2026</spirit:value>
+            <spirit:value>Mon Dec 21 00:55:05 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:3721905e</spirit:value>
+            <spirit:value>9:5ec9afb9</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>

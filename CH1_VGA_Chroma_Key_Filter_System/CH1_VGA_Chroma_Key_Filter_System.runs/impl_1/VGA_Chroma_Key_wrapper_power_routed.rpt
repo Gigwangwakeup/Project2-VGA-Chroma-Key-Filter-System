@@ -1,7 +1,7 @@
 Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-| Date             : Fri Dec 18 15:49:40 2026
+| Date             : Mon Dec 21 13:39:13 2026
 | Host             : DESKTOP-7CFQ9ND running 64-bit major release  (build 9200)
 | Command          : report_power -file VGA_Chroma_Key_wrapper_power_routed.rpt -pb VGA_Chroma_Key_wrapper_power_summary_routed.pb -rpx VGA_Chroma_Key_wrapper_power_routed.rpx
 | Design           : VGA_Chroma_Key_wrapper
@@ -30,14 +30,14 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.310        |
+| Total On-Chip Power (W)  | 0.256        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.236        |
-| Device Static (W)        | 0.075        |
+| Dynamic (W)              | 0.181        |
+| Device Static (W)        | 0.074        |
 | Effective TJA (C/W)      | 5.0          |
-| Max Ambient (C)          | 83.4         |
-| Junction Temperature (C) | 26.6         |
+| Max Ambient (C)          | 83.7         |
+| Junction Temperature (C) | 26.3         |
 | Confidence Level         | Low          |
 | Setting File             | ---          |
 | Simulation Activity File | ---          |
@@ -52,22 +52,22 @@ Table of Contents
 +--------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
-| Clocks                   |     0.023 |       13 |       --- |             --- |
-| Slice Logic              |     0.010 |    11667 |       --- |             --- |
-|   LUT as Logic           |     0.008 |     4152 |     20800 |           19.96 |
+| Clocks                   |     0.016 |       13 |       --- |             --- |
+| Slice Logic              |     0.012 |    22386 |       --- |             --- |
+|   LUT as Logic           |     0.010 |    10520 |     20800 |           50.58 |
+|   F7/F8 Muxes            |    <0.001 |     3967 |     32600 |           12.17 |
 |   LUT as Distributed RAM |    <0.001 |      240 |      9600 |            2.50 |
-|   CARRY4                 |    <0.001 |      249 |      8150 |            3.06 |
-|   Register               |    <0.001 |     4765 |     41600 |           11.45 |
-|   F7/F8 Muxes            |    <0.001 |      202 |     32600 |            0.62 |
-|   LUT as Shift Register  |    <0.001 |      185 |      9600 |            1.93 |
+|   CARRY4                 |    <0.001 |      255 |      8150 |            3.13 |
+|   Register               |    <0.001 |     5263 |     41600 |           12.65 |
+|   LUT as Shift Register  |    <0.001 |      210 |      9600 |            2.19 |
 |   BUFG                   |    <0.001 |        1 |        32 |            3.13 |
-|   Others                 |    <0.001 |      728 |       --- |             --- |
-| Signals                  |     0.012 |     8462 |       --- |             --- |
-| Block RAM                |     0.077 |     48.5 |        50 |           97.00 |
+|   Others                 |    <0.001 |      735 |       --- |             --- |
+| Signals                  |     0.011 |    11570 |       --- |             --- |
+| Block RAM                |     0.032 |     48.5 |        50 |           97.00 |
 | MMCM                     |     0.106 |        1 |         5 |           20.00 |
-| I/O                      |     0.008 |       34 |       106 |           32.08 |
-| Static Power             |     0.075 |          |           |                 |
-| Total                    |     0.310 |          |           |                 |
+| I/O                      |     0.005 |       34 |       106 |           32.08 |
+| Static Power             |     0.074 |          |           |                 |
+| Total                    |     0.256 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -77,8 +77,8 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.127 |       0.116 |      0.011 |       NA    | Unspecified | NA         |
-| Vccaux    |       1.800 |     0.072 |       0.059 |      0.013 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.079 |       0.068 |      0.011 |       NA    | Unspecified | NA         |
+| Vccaux    |       1.800 |     0.071 |       0.059 |      0.013 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.003 |       0.002 |      0.001 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco18    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -86,7 +86,7 @@ Table of Contents
 | Vcco135   |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco12    |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccaux_io |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
-| Vccbram   |       1.000 |     0.008 |       0.007 |      0.001 |       NA    | Unspecified | NA         |
+| Vccbram   |       1.000 |     0.004 |       0.003 |      0.001 |       NA    | Unspecified | NA         |
 | MGTAVcc   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccadc    |       1.800 |     0.020 |       0.000 |      0.020 |       NA    | Unspecified | NA         |
@@ -135,8 +135,8 @@ Table of Contents
 +--------------------------------------------------------------------------------------------+----------------------------------------------------------------------+-----------------+
 | VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK                             | VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/DRCK                        |            33.3 |
 | VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE                           | VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0                |            33.3 |
-| clk_out1_VGA_Chroma_Key_clk_wiz_0                                                          | VGA_Chroma_Key_i/clk_wiz/inst/clk_out1_VGA_Chroma_Key_clk_wiz_0      |            10.0 |
-| clk_out1_VGA_Chroma_Key_clk_wiz_0_1                                                        | VGA_Chroma_Key_i/clk_wiz/inst/clk_out1_VGA_Chroma_Key_clk_wiz_0      |            10.0 |
+| clk_out1_VGA_Chroma_Key_clk_wiz_0                                                          | VGA_Chroma_Key_i/clk_wiz/inst/clk_out1_VGA_Chroma_Key_clk_wiz_0      |            20.0 |
+| clk_out1_VGA_Chroma_Key_clk_wiz_0_1                                                        | VGA_Chroma_Key_i/clk_wiz/inst/clk_out1_VGA_Chroma_Key_clk_wiz_0      |            20.0 |
 | clk_out2_VGA_Chroma_Key_clk_wiz_0                                                          | VGA_Chroma_Key_i/clk_wiz/inst/clk_out2_VGA_Chroma_Key_clk_wiz_0      |            40.0 |
 | clk_out2_VGA_Chroma_Key_clk_wiz_0_1                                                        | VGA_Chroma_Key_i/clk_wiz/inst/clk_out2_VGA_Chroma_Key_clk_wiz_0      |            40.0 |
 | clkfbout_VGA_Chroma_Key_clk_wiz_0                                                          | VGA_Chroma_Key_i/clk_wiz/inst/clkfbout_VGA_Chroma_Key_clk_wiz_0      |            10.0 |
@@ -153,26 +153,20 @@ Table of Contents
 3.1 By Hierarchy
 ----------------
 
-+-------------------------------+-----------+
-| Name                          | Power (W) |
-+-------------------------------+-----------+
-| VGA_Chroma_Key_wrapper        |     0.236 |
-|   VGA_Chroma_Key_i            |     0.225 |
-|     VGA_OV7670_0              |     0.099 |
-|       inst                    |     0.099 |
-|     clk_wiz                   |     0.106 |
-|       inst                    |     0.106 |
-|     microblaze_0              |     0.011 |
-|       U0                      |     0.011 |
-|     microblaze_0_axi_intc     |     0.001 |
-|       U0                      |     0.001 |
-|     microblaze_0_local_memory |     0.002 |
-|       lmb_bram                |     0.002 |
-|     sccbip_0                  |     0.001 |
-|       inst                    |     0.001 |
-|   dbg_hub                     |     0.003 |
-|     inst                      |     0.003 |
-|       BSCANID.u_xsdbm_id      |     0.003 |
-+-------------------------------+-----------+
++--------------------------+-----------+
+| Name                     | Power (W) |
++--------------------------+-----------+
+| VGA_Chroma_Key_wrapper   |     0.181 |
+|   VGA_Chroma_Key_i       |     0.174 |
+|     VGA_OV7670_0         |     0.057 |
+|       inst               |     0.057 |
+|     clk_wiz              |     0.106 |
+|       inst               |     0.106 |
+|     microblaze_0         |     0.006 |
+|       U0                 |     0.006 |
+|   dbg_hub                |     0.002 |
+|     inst                 |     0.002 |
+|       BSCANID.u_xsdbm_id |     0.002 |
++--------------------------+-----------+
 
 
