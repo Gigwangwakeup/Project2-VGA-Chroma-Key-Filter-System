@@ -9,17 +9,15 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="2043fs"></ZoomStartTime>
-      <ZoomEndTime time="2049fs"></ZoomEndTime>
-      <Cursor1Time time="2048fs"></Cursor1Time>
+      <ZoomStartTime time="0fs"></ZoomStartTime>
+      <ZoomEndTime time="4fs"></ZoomEndTime>
+      <Cursor1Time time="2fs"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="210"></NameColumnWidth>
-      <ValueColumnWidth column_width="73"></ValueColumnWidth>
+      <ValueColumnWidth column_width="69"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="3" />
-   <wave_markers>
-   </wave_markers>
    <wvobject fp_name="VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/e_rgb" type="array">
       <obj_property name="DisplayName">FullPathName</obj_property>
       <obj_property name="ElementShortName">VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/e_rgb[11:0]</obj_property>

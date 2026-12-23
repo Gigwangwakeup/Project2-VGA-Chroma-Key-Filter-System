@@ -2,8 +2,8 @@
 # Vivado v2020.2 (64-bit)
 # SW Build 3064766 on Wed Nov 18 09:12:45 MST 2020
 # IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
-# Start of session at: Mon Dec 21 13:29:45 2026
-# Process ID: 118552
+# Start of session at: Wed Dec 23 09:15:40 2026
+# Process ID: 66284
 # Current directory: V:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.runs/synth_1
 # Command line: vivado.exe -log VGA_Chroma_Key_wrapper.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source VGA_Chroma_Key_wrapper.tcl
 # Log file: V:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.runs/synth_1/VGA_Chroma_Key_wrapper.vds
@@ -20,33 +20,33 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t
 INFO: [Device 21-403] Loading part xc7a35tcpg236-1
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 101704
+INFO: [Synth 8-7075] Helper process launched with PID 204756
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 1102.887 ; gain = 0.000
+Starting RTL Elaboration : Time (s): cpu = 00:00:09 ; elapsed = 00:00:11 . Memory (MB): peak = 1104.211 ; gain = 0.000
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'VGA_Chroma_Key_wrapper' [V:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/hdl/VGA_Chroma_Key_wrapper.v:12]
 INFO: [Synth 8-6157] synthesizing module 'VGA_Chroma_Key' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/synth/VGA_Chroma_Key.v:13]
 INFO: [Synth 8-6157] synthesizing module 'VGA_Chroma_Key_VGA_OV7670_0_0' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_VGA_OV7670_0_0/synth/VGA_Chroma_Key_VGA_OV7670_0_0.v:57]
-INFO: [Synth 8-6157] synthesizing module 'VGA_OV7670_v1_0' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_v1_0.v:4]
+INFO: [Synth 8-6157] synthesizing module 'VGA_OV7670_v1_0' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_v1_0.v:4]
 	Parameter C_S00_AXI_DATA_WIDTH bound to: 32 - type: integer 
 	Parameter C_S00_AXI_ADDR_WIDTH bound to: 4 - type: integer 
-INFO: [Synth 8-6157] synthesizing module 'VGA_OV7670_v1_0_S00_AXI' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_v1_0_S00_AXI.v:4]
+INFO: [Synth 8-6157] synthesizing module 'VGA_OV7670_v1_0_S00_AXI' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_v1_0_S00_AXI.v:4]
 	Parameter C_S_AXI_DATA_WIDTH bound to: 32 - type: integer 
 	Parameter C_S_AXI_ADDR_WIDTH bound to: 4 - type: integer 
 	Parameter ADDR_LSB bound to: 2 - type: integer 
 	Parameter OPT_MEM_ADDR_BITS bound to: 1 - type: integer 
-INFO: [Synth 8-226] default block is never used [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_v1_0_S00_AXI.v:240]
-INFO: [Synth 8-226] default block is never used [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_v1_0_S00_AXI.v:381]
-INFO: [Synth 8-6155] done synthesizing module 'VGA_OV7670_v1_0_S00_AXI' (1#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_v1_0_S00_AXI.v:4]
-INFO: [Synth 8-6157] synthesizing module 'vga_ov7670_top' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:5]
+INFO: [Synth 8-226] default block is never used [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_v1_0_S00_AXI.v:240]
+INFO: [Synth 8-226] default block is never used [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_v1_0_S00_AXI.v:381]
+INFO: [Synth 8-6155] done synthesizing module 'VGA_OV7670_v1_0_S00_AXI' (1#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_v1_0_S00_AXI.v:4]
+INFO: [Synth 8-6157] synthesizing module 'vga_ov7670_top' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:5]
 	Parameter COL bound to: 800 - type: integer 
 	Parameter ROW bound to: 525 - type: integer 
-INFO: [Synth 8-6157] synthesizing module 'vga_filter_top' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:255]
+INFO: [Synth 8-6157] synthesizing module 'vga_filter_top' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:184]
 	Parameter COL bound to: 800 - type: integer 
 	Parameter ROW bound to: 525 - type: integer 
-INFO: [Synth 8-6157] synthesizing module 'vga_ov7670_pixel' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:2604]
-INFO: [Synth 8-6155] done synthesizing module 'vga_ov7670_pixel' (2#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:2604]
-INFO: [Synth 8-6157] synthesizing module 'vga_ov7670_3x3' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:321]
+INFO: [Synth 8-6157] synthesizing module 'vga_ov7670_pixel' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1181]
+INFO: [Synth 8-6155] done synthesizing module 'vga_ov7670_pixel' (2#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1181]
+INFO: [Synth 8-6157] synthesizing module 'vga_ov7670_3x3' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:250]
 	Parameter COL bound to: 800 - type: integer 
 	Parameter ROW bound to: 525 - type: integer 
 	Parameter MODE_GAUSSIAN bound to: 3'b011 
@@ -54,17 +54,17 @@ INFO: [Synth 8-6157] synthesizing module 'vga_ov7670_3x3' [v:/CH1_VGA_Chroma_Key
 	Parameter MODE_EMBOSS bound to: 3'b101 
 	Parameter MODE_MEDIAN bound to: 3'b110 
 	Parameter MODE_CARTOON bound to: 3'b111 
-INFO: [Synth 8-6157] synthesizing module 'vga_ov7670_median' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:818]
-INFO: [Synth 8-6157] synthesizing module 'median9_ch' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:902]
-INFO: [Synth 8-6157] synthesizing module 'median_sort3' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:1018]
-INFO: [Synth 8-6157] synthesizing module 'median_sort2' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:1059]
-INFO: [Synth 8-6155] done synthesizing module 'median_sort2' (3#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:1059]
-INFO: [Synth 8-6155] done synthesizing module 'median_sort3' (4#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:1018]
-INFO: [Synth 8-6155] done synthesizing module 'median9_ch' (5#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:902]
-INFO: [Synth 8-6155] done synthesizing module 'vga_ov7670_median' (6#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:818]
-INFO: [Synth 8-6157] synthesizing module 'vga_ov7670_cartoon' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:1074]
-INFO: [Synth 8-6155] done synthesizing module 'vga_ov7670_cartoon' (7#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:1074]
-INFO: [Synth 8-6157] synthesizing module 'vga_ov7670_conv' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:522]
+INFO: [Synth 8-6157] synthesizing module 'vga_ov7670_median' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:747]
+INFO: [Synth 8-6157] synthesizing module 'median9_ch' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:831]
+INFO: [Synth 8-6157] synthesizing module 'median_sort3' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:947]
+INFO: [Synth 8-6157] synthesizing module 'median_sort2' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:988]
+INFO: [Synth 8-6155] done synthesizing module 'median_sort2' (3#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:988]
+INFO: [Synth 8-6155] done synthesizing module 'median_sort3' (4#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:947]
+INFO: [Synth 8-6155] done synthesizing module 'median9_ch' (5#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:831]
+INFO: [Synth 8-6155] done synthesizing module 'vga_ov7670_median' (6#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:747]
+INFO: [Synth 8-6157] synthesizing module 'vga_ov7670_cartoon' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1003]
+INFO: [Synth 8-6155] done synthesizing module 'vga_ov7670_cartoon' (7#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1003]
+INFO: [Synth 8-6157] synthesizing module 'vga_ov7670_conv' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:451]
 	Parameter MODE_GAUSSIAN bound to: 3'b011 
 	Parameter MODE_SHARPEN bound to: 3'b100 
 	Parameter MODE_EMBOSS bound to: 3'b101 
@@ -95,50 +95,50 @@ INFO: [Synth 8-6157] synthesizing module 'vga_ov7670_conv' [v:/CH1_VGA_Chroma_Ke
 	Parameter E_K20 bound to: 4'sb0000 
 	Parameter E_K21 bound to: 4'sb0001 
 	Parameter E_K22 bound to: 4'sb0010 
-INFO: [Synth 8-6157] synthesizing module 'conv_3x3_ch' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:742]
-INFO: [Synth 8-6155] done synthesizing module 'conv_3x3_ch' (8#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:742]
-INFO: [Synth 8-6155] done synthesizing module 'vga_ov7670_conv' (9#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:522]
-INFO: [Synth 8-6155] done synthesizing module 'vga_ov7670_3x3' (10#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:321]
-INFO: [Synth 8-6155] done synthesizing module 'vga_filter_top' (11#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:255]
-INFO: [Synth 8-6157] synthesizing module 'chromakey' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:2852]
-INFO: [Synth 8-6157] synthesizing module 'bg_rom' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3067]
+INFO: [Synth 8-6157] synthesizing module 'conv_3x3_ch' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:671]
+INFO: [Synth 8-6155] done synthesizing module 'conv_3x3_ch' (8#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:671]
+INFO: [Synth 8-6155] done synthesizing module 'vga_ov7670_conv' (9#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:451]
+INFO: [Synth 8-6155] done synthesizing module 'vga_ov7670_3x3' (10#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:250]
+INFO: [Synth 8-6155] done synthesizing module 'vga_filter_top' (11#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:184]
+INFO: [Synth 8-6157] synthesizing module 'chromakey' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1236]
+INFO: [Synth 8-6157] synthesizing module 'bg_rom' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1346]
 	Parameter MEM_FILE bound to: bg_beach.mem - type: string 
 	Parameter W bound to: 160 - type: integer 
 	Parameter H bound to: 120 - type: integer 
-INFO: [Synth 8-3876] $readmem data file 'bg_beach.mem' is read successfully [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3078]
-INFO: [Synth 8-6155] done synthesizing module 'bg_rom' (12#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3067]
-INFO: [Synth 8-6157] synthesizing module 'bg_rom__parameterized0' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3067]
+INFO: [Synth 8-3876] $readmem data file 'bg_beach.mem' is read successfully [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1357]
+INFO: [Synth 8-6155] done synthesizing module 'bg_rom' (12#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1346]
+INFO: [Synth 8-6157] synthesizing module 'bg_rom__parameterized0' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1346]
 	Parameter MEM_FILE bound to: bg_sky.mem - type: string 
 	Parameter W bound to: 160 - type: integer 
 	Parameter H bound to: 120 - type: integer 
-INFO: [Synth 8-3876] $readmem data file 'bg_sky.mem' is read successfully [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3078]
-INFO: [Synth 8-6155] done synthesizing module 'bg_rom__parameterized0' (12#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3067]
-INFO: [Synth 8-6155] done synthesizing module 'chromakey' (13#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:2852]
-INFO: [Synth 8-6157] synthesizing module 'vga_ov7670_pipeline' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3091]
-INFO: [Synth 8-6155] done synthesizing module 'vga_ov7670_pipeline' (14#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3091]
-INFO: [Synth 8-6157] synthesizing module 'ov7670_controller' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3153]
+INFO: [Synth 8-3876] $readmem data file 'bg_sky.mem' is read successfully [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1357]
+INFO: [Synth 8-6155] done synthesizing module 'bg_rom__parameterized0' (12#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1346]
+INFO: [Synth 8-6155] done synthesizing module 'chromakey' (13#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1236]
+INFO: [Synth 8-6157] synthesizing module 'vga_ov7670_pipeline' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1370]
+INFO: [Synth 8-6155] done synthesizing module 'vga_ov7670_pipeline' (14#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1370]
+INFO: [Synth 8-6157] synthesizing module 'ov7670_controller' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1416]
 	Parameter PIXEL_COL bound to: 320 - type: integer 
 	Parameter PIXEL_ROW bound to: 240 - type: integer 
-INFO: [Synth 8-6155] done synthesizing module 'ov7670_controller' (15#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3153]
-INFO: [Synth 8-6157] synthesizing module 'framebuffer' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3221]
+INFO: [Synth 8-6155] done synthesizing module 'ov7670_controller' (15#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1416]
+INFO: [Synth 8-6157] synthesizing module 'framebuffer' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1482]
 	Parameter DEPTH bound to: 32'sb00000000000000010010110000000000 
 	Parameter LO_DEPTH bound to: 32'sb00000000000000010000000000000000 
 	Parameter HI_DEPTH bound to: 32'sb00000000000000000010110000000000 
-INFO: [Synth 8-6155] done synthesizing module 'framebuffer' (16#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3221]
-INFO: [Synth 8-6157] synthesizing module 'framebuffer_reader' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3349]
+INFO: [Synth 8-6155] done synthesizing module 'framebuffer' (16#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1482]
+INFO: [Synth 8-6157] synthesizing module 'framebuffer_reader' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1530]
 	Parameter COL bound to: 800 - type: integer 
 	Parameter ROW bound to: 525 - type: integer 
-INFO: [Synth 8-6155] done synthesizing module 'framebuffer_reader' (17#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3349]
-INFO: [Synth 8-6157] synthesizing module 'vga_ov7670_decoder' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3653]
+INFO: [Synth 8-6155] done synthesizing module 'framebuffer_reader' (17#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1530]
+INFO: [Synth 8-6157] synthesizing module 'vga_ov7670_decoder' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1651]
 	Parameter COL bound to: 800 - type: integer 
 	Parameter ROW bound to: 525 - type: integer 
-INFO: [Synth 8-6157] synthesizing module 'pclk_gen' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3814]
-INFO: [Synth 8-6155] done synthesizing module 'pclk_gen' (18#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3814]
-INFO: [Synth 8-6157] synthesizing module 'pixel_counter' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3767]
+INFO: [Synth 8-6157] synthesizing module 'pclk_gen' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1812]
+INFO: [Synth 8-6155] done synthesizing module 'pclk_gen' (18#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1812]
+INFO: [Synth 8-6157] synthesizing module 'pixel_counter' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1765]
 	Parameter COL bound to: 800 - type: integer 
 	Parameter ROW bound to: 525 - type: integer 
-INFO: [Synth 8-6155] done synthesizing module 'pixel_counter' (19#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3767]
-INFO: [Synth 8-6157] synthesizing module 'counter_decoder' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3709]
+INFO: [Synth 8-6155] done synthesizing module 'pixel_counter' (19#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1765]
+INFO: [Synth 8-6157] synthesizing module 'counter_decoder' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1707]
 	Parameter COL bound to: 800 - type: integer 
 	Parameter COL_VISIBLE_AREA bound to: 640 - type: integer 
 	Parameter COL_FRONT_PORCH bound to: 16 - type: integer 
@@ -149,9 +149,9 @@ INFO: [Synth 8-6157] synthesizing module 'counter_decoder' [v:/CH1_VGA_Chroma_Ke
 	Parameter ROW_FRONT_PORCH bound to: 10 - type: integer 
 	Parameter ROW_SYNC_PULSE bound to: 2 - type: integer 
 	Parameter ROW_BACK_PORCH bound to: 33 - type: integer 
-INFO: [Synth 8-6155] done synthesizing module 'counter_decoder' (20#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3709]
-INFO: [Synth 8-6155] done synthesizing module 'vga_ov7670_decoder' (21#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:3653]
-WARNING: [Synth 8-4446] all outputs are unconnected for this instance and logic may be removed [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:245]
+INFO: [Synth 8-6155] done synthesizing module 'counter_decoder' (20#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1707]
+INFO: [Synth 8-6155] done synthesizing module 'vga_ov7670_decoder' (21#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:1651]
+WARNING: [Synth 8-4446] all outputs are unconnected for this instance and logic may be removed [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:174]
 INFO: [Synth 8-6157] synthesizing module 'ila_0' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_VGA_OV7670_0_0/src/ila_0/synth/ila_0.v:84]
 INFO: [Synth 8-6157] synthesizing module 'CFGLUT5' [C:/Xilinx/Vivado/2020.2/scripts/rt/data/unisim_comp.v:1524]
 INFO: [Synth 8-6155] done synthesizing module 'CFGLUT5' (29#1) [C:/Xilinx/Vivado/2020.2/scripts/rt/data/unisim_comp.v:1524]
@@ -173,15 +173,15 @@ WARNING: [Synth 8-7071] port 'trig_out' of module 'ila_v6_2_11_ila' is unconnect
 WARNING: [Synth 8-7071] port 'trig_out_ack' of module 'ila_v6_2_11_ila' is unconnected for instance 'inst' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_VGA_OV7670_0_0/src/ila_0/synth/ila_0.v:3213]
 WARNING: [Synth 8-7023] instance 'inst' of module 'ila_v6_2_11_ila' has 1033 connections declared, but only 1027 given [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_VGA_OV7670_0_0/src/ila_0/synth/ila_0.v:3213]
 INFO: [Synth 8-6155] done synthesizing module 'ila_0' (67#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_VGA_OV7670_0_0/src/ila_0/synth/ila_0.v:84]
-INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'U_OV7670_PIPELINE'. This will prevent further optimization [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:179]
-INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'U_ILA_0'. This will prevent further optimization [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:245]
-INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'U_CHROMAKEY'. This will prevent further optimization [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:109]
-INFO: [Synth 8-6155] done synthesizing module 'vga_ov7670_top' (68#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_top.sv:5]
-INFO: [Synth 8-6155] done synthesizing module 'VGA_OV7670_v1_0' (69#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/72ad/hdl/VGA_OV7670_v1_0.v:4]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'U_OV7670_PIPELINE'. This will prevent further optimization [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:108]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'U_ILA_0'. This will prevent further optimization [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:174]
+INFO: [Synth 8-6071] Mark debug on the nets applies keep_hierarchy on instance 'U_CHROMAKEY'. This will prevent further optimization [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:89]
+INFO: [Synth 8-6155] done synthesizing module 'vga_ov7670_top' (68#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_top.sv:5]
+INFO: [Synth 8-6155] done synthesizing module 'VGA_OV7670_v1_0' (69#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/9b6e/hdl/VGA_OV7670_v1_0.v:4]
 INFO: [Synth 8-6155] done synthesizing module 'VGA_Chroma_Key_VGA_OV7670_0_0' (70#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_VGA_OV7670_0_0/synth/VGA_Chroma_Key_VGA_OV7670_0_0.v:57]
 INFO: [Synth 8-638] synthesizing module 'VGA_Chroma_Key_axi_uartlite_0_0' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_0_0/synth/VGA_Chroma_Key_axi_uartlite_0_0.vhd:86]
 	Parameter C_FAMILY bound to: artix7 - type: string 
-	Parameter C_S_AXI_ACLK_FREQ_HZ bound to: 50000000 - type: integer 
+	Parameter C_S_AXI_ACLK_FREQ_HZ bound to: 100000000 - type: integer 
 	Parameter C_S_AXI_ADDR_WIDTH bound to: 4 - type: integer 
 	Parameter C_S_AXI_DATA_WIDTH bound to: 32 - type: integer 
 	Parameter C_BAUDRATE bound to: 9600 - type: integer 
@@ -191,7 +191,7 @@ INFO: [Synth 8-638] synthesizing module 'VGA_Chroma_Key_axi_uartlite_0_0' [v:/CH
 INFO: [Synth 8-3491] module 'axi_uartlite' declared at 'v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/5edb/hdl/axi_uartlite_v2_0_vh_rfs.vhd:2128' bound to instance 'U0' of component 'axi_uartlite' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_0_0/synth/VGA_Chroma_Key_axi_uartlite_0_0.vhd:162]
 INFO: [Synth 8-638] synthesizing module 'axi_uartlite' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/5edb/hdl/axi_uartlite_v2_0_vh_rfs.vhd:2190]
 	Parameter C_FAMILY bound to: artix7 - type: string 
-	Parameter C_S_AXI_ACLK_FREQ_HZ bound to: 50000000 - type: integer 
+	Parameter C_S_AXI_ACLK_FREQ_HZ bound to: 100000000 - type: integer 
 	Parameter C_S_AXI_ADDR_WIDTH bound to: 4 - type: integer 
 	Parameter C_S_AXI_DATA_WIDTH bound to: 32 - type: integer 
 	Parameter C_BAUDRATE bound to: 9600 - type: integer 
@@ -200,13 +200,13 @@ INFO: [Synth 8-638] synthesizing module 'axi_uartlite' [v:/CH1_VGA_Chroma_Key_Fi
 	Parameter C_ODD_PARITY bound to: 0 - type: integer 
 INFO: [Synth 8-638] synthesizing module 'uartlite_core' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/5edb/hdl/axi_uartlite_v2_0_vh_rfs.vhd:1650]
 	Parameter C_FAMILY bound to: artix7 - type: string 
-	Parameter C_S_AXI_ACLK_FREQ_HZ bound to: 50000000 - type: integer 
+	Parameter C_S_AXI_ACLK_FREQ_HZ bound to: 100000000 - type: integer 
 	Parameter C_BAUDRATE bound to: 9600 - type: integer 
 	Parameter C_DATA_BITS bound to: 8 - type: integer 
 	Parameter C_USE_PARITY bound to: 0 - type: integer 
 	Parameter C_ODD_PARITY bound to: 0 - type: integer 
 INFO: [Synth 8-638] synthesizing module 'baudrate' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/5edb/hdl/axi_uartlite_v2_0_vh_rfs.vhd:1453]
-	Parameter C_RATIO bound to: 326 - type: integer 
+	Parameter C_RATIO bound to: 651 - type: integer 
 INFO: [Synth 8-256] done synthesizing module 'baudrate' (71#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/5edb/hdl/axi_uartlite_v2_0_vh_rfs.vhd:1453]
 INFO: [Synth 8-638] synthesizing module 'uartlite_rx' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ipshared/5edb/hdl/axi_uartlite_v2_0_vh_rfs.vhd:927]
 	Parameter C_FAMILY bound to: artix7 - type: string 
@@ -316,7 +316,7 @@ INFO: [Synth 8-256] done synthesizing module 'axi_uartlite' (84#1) [v:/CH1_VGA_C
 INFO: [Synth 8-256] done synthesizing module 'VGA_Chroma_Key_axi_uartlite_0_0' (85#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_0_0/synth/VGA_Chroma_Key_axi_uartlite_0_0.vhd:86]
 INFO: [Synth 8-638] synthesizing module 'VGA_Chroma_Key_axi_uartlite_1_0' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_axi_uartlite_1_0/synth/VGA_Chroma_Key_axi_uartlite_1_0.vhd:86]
 	Parameter C_FAMILY bound to: artix7 - type: string 
-	Parameter C_S_AXI_ACLK_FREQ_HZ bound to: 50000000 - type: integer 
+	Parameter C_S_AXI_ACLK_FREQ_HZ bound to: 100000000 - type: integer 
 	Parameter C_S_AXI_ADDR_WIDTH bound to: 4 - type: integer 
 	Parameter C_S_AXI_DATA_WIDTH bound to: 32 - type: integer 
 	Parameter C_BAUDRATE bound to: 9600 - type: integer 
@@ -341,7 +341,7 @@ INFO: [Synth 8-6157] synthesizing module 'MMCME2_ADV' [C:/Xilinx/Vivado/2020.2/s
 	Parameter CLKFBOUT_USE_FINE_PS bound to: FALSE - type: string 
 	Parameter CLKIN1_PERIOD bound to: 10.000000 - type: double 
 	Parameter CLKIN2_PERIOD bound to: 0.000000 - type: double 
-	Parameter CLKOUT0_DIVIDE_F bound to: 20.000000 - type: double 
+	Parameter CLKOUT0_DIVIDE_F bound to: 10.000000 - type: double 
 	Parameter CLKOUT0_DUTY_CYCLE bound to: 0.500000 - type: double 
 	Parameter CLKOUT0_PHASE bound to: 0.000000 - type: double 
 	Parameter CLKOUT0_USE_FINE_PS bound to: FALSE - type: string 
@@ -667,7 +667,7 @@ INFO: [Synth 8-256] done synthesizing module 'MDM' (101#1) [v:/CH1_VGA_Chroma_Ke
 INFO: [Synth 8-256] done synthesizing module 'VGA_Chroma_Key_mdm_1_0' (102#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_mdm_1_0/synth/VGA_Chroma_Key_mdm_1_0.vhd:74]
 INFO: [Synth 8-638] synthesizing module 'VGA_Chroma_Key_microblaze_0_0' [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_microblaze_0_0/synth/VGA_Chroma_Key_microblaze_0_0.vhd:116]
 	Parameter C_SCO bound to: 0 - type: integer 
-	Parameter C_FREQ bound to: 50000000 - type: integer 
+	Parameter C_FREQ bound to: 100000000 - type: integer 
 	Parameter C_USE_CONFIG_RESET bound to: 0 - type: integer 
 	Parameter C_NUM_SYNC_FF_CLK bound to: 2 - type: integer 
 	Parameter C_NUM_SYNC_FF_CLK_IRQ bound to: 1 - type: integer 
@@ -1852,18 +1852,18 @@ INFO: [Synth 8-6155] done synthesizing module 'VGA_Chroma_Key_sccbip_0_0' (202#1
 INFO: [Synth 8-6155] done synthesizing module 'VGA_Chroma_Key' (203#1) [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/synth/VGA_Chroma_Key.v:13]
 INFO: [Synth 8-6155] done synthesizing module 'VGA_Chroma_Key_wrapper' (204#1) [V:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/hdl/VGA_Chroma_Key_wrapper.v:12]
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:53 ; elapsed = 00:00:59 . Memory (MB): peak = 1802.734 ; gain = 699.848
+Finished RTL Elaboration : Time (s): cpu = 00:00:57 ; elapsed = 00:01:08 . Memory (MB): peak = 1805.391 ; gain = 701.180
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:54 ; elapsed = 00:01:01 . Memory (MB): peak = 1802.734 ; gain = 699.848
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:58 ; elapsed = 00:01:09 . Memory (MB): peak = 1805.391 ; gain = 701.180
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:54 ; elapsed = 00:01:01 . Memory (MB): peak = 1802.734 ; gain = 699.848
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:58 ; elapsed = 00:01:09 . Memory (MB): peak = 1805.391 ; gain = 701.180
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.426 . Memory (MB): peak = 1802.734 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.401 . Memory (MB): peak = 1805.391 ; gain = 0.000
 INFO: [Netlist 29-17] Analyzing 696 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
@@ -1914,7 +1914,7 @@ Parsing XDC File [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_
 Finished Parsing XDC File [v:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.gen/sources_1/bd/VGA_Chroma_Key/ip/VGA_Chroma_Key_microblaze_0_axi_intc_0/VGA_Chroma_Key_microblaze_0_axi_intc_0_clocks.xdc] for cell 'VGA_Chroma_Key_i/microblaze_0_axi_intc/U0'
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1802.734 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.007 . Memory (MB): peak = 1805.391 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 465 instances were transformed.
   CFGLUT5 => CFGLUT5 (SRL16E, SRLC32E): 52 instances
@@ -1929,16 +1929,16 @@ INFO: [Project 1-111] Unisim Transformation Summary:
   RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 16 instances
   SRL16 => SRL16E: 1 instance 
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.198 . Memory (MB): peak = 1802.734 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.194 . Memory (MB): peak = 1805.391 ; gain = 0.000
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:01:06 ; elapsed = 00:01:14 . Memory (MB): peak = 1802.734 ; gain = 699.848
+Finished Constraint Validation : Time (s): cpu = 00:01:09 ; elapsed = 00:01:20 . Memory (MB): peak = 1805.391 ; gain = 701.180
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a35tcpg236-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:01:06 ; elapsed = 00:01:14 . Memory (MB): peak = 1802.734 ; gain = 699.848
+Finished Loading Part and Timing Information : Time (s): cpu = 00:01:09 ; elapsed = 00:01:20 . Memory (MB): peak = 1805.391 ; gain = 701.180
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
@@ -1975,7 +1975,7 @@ Applied set_property KEEP = true for sys_clock. (constraint file  auto generated
 Applied set_property KEEP = true for usb_uart_0_rxd. (constraint file  auto generated constraint).
 Applied set_property KEEP = true for VGA_Chroma_Key_i/axi_uartlite_PC/U0/UARTLITE_CORE_I/UARTLITE_TX_I/TX. (constraint file  auto generated constraint).
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:01:06 ; elapsed = 00:01:14 . Memory (MB): peak = 1802.734 ; gain = 699.848
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:01:09 ; elapsed = 00:01:20 . Memory (MB): peak = 1805.391 ; gain = 701.180
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'current_state_reg' in module 'xsdbs_v1_0_2_reg_p2s'
 INFO: [Synth 8-802] inferred FSM for state register 'current_state_reg' in module 'xsdbs_v1_0_2_reg_p2s__parameterized0'
@@ -2089,7 +2089,7 @@ INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'sccb_state_reg' using encoding 'sequential' in module 'ov7670_sccb'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:01:15 ; elapsed = 00:01:23 . Memory (MB): peak = 1802.734 ; gain = 699.848
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:01:16 ; elapsed = 00:01:28 . Memory (MB): peak = 1805.391 ; gain = 701.180
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -2110,7 +2110,7 @@ Finished Part Resource Summary
 Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:05:16 ; elapsed = 00:05:33 . Memory (MB): peak = 2218.570 ; gain = 1115.684
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:05:05 ; elapsed = 00:05:25 . Memory (MB): peak = 2209.266 ; gain = 1105.055
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
@@ -2118,13 +2118,13 @@ Start Applying XDC Timing Constraints
 INFO: [Synth 8-5578] Moved timing constraint from pin 'microblaze_0/U0/Reset' to pin 'rst_clk_wiz_100M/U0/FDRE_inst/Q'
 INFO: [Synth 8-5819] Moved 1 constraints on hierarchical pins to their respective driving/loading pins
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:05:23 ; elapsed = 00:05:41 . Memory (MB): peak = 2218.570 ; gain = 1115.684
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:05:16 ; elapsed = 00:05:37 . Memory (MB): peak = 2209.266 ; gain = 1105.055
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:05:28 ; elapsed = 00:05:46 . Memory (MB): peak = 2218.570 ; gain = 1115.684
+Finished Timing Optimization : Time (s): cpu = 00:05:23 ; elapsed = 00:05:44 . Memory (MB): peak = 2209.266 ; gain = 1105.055
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
@@ -2155,7 +2155,7 @@ INFO: [Synth 8-7052] The timing for the instance VGA_Chroma_Key_i/VGA_OV7670_0/i
 INFO: [Synth 8-7052] The timing for the instance VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/U_FRAMEBUFFER/mem_hi_reg_7 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/U_VGA_FILTER_TOP/u_conv_filter/r_line2_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:05:35 ; elapsed = 00:05:53 . Memory (MB): peak = 2218.570 ; gain = 1115.684
+Finished Technology Mapping : Time (s): cpu = 00:05:32 ; elapsed = 00:05:53 . Memory (MB): peak = 2209.266 ; gain = 1105.055
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -2213,37 +2213,37 @@ WARNING: [Synth 8-3295] tying undriven pin inst:sl_iport0[0] to constant 0
 WARNING: [Synth 8-3295] tying undriven pin inst:trig_in to constant 0
 WARNING: [Synth 8-3295] tying undriven pin inst:trig_out_ack to constant 0
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:05:38 ; elapsed = 00:05:57 . Memory (MB): peak = 2218.570 ; gain = 1115.684
+Finished IO Insertion : Time (s): cpu = 00:05:36 ; elapsed = 00:05:58 . Memory (MB): peak = 2209.266 ; gain = 1105.055
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:05:38 ; elapsed = 00:05:57 . Memory (MB): peak = 2218.570 ; gain = 1115.684
+Finished Renaming Generated Instances : Time (s): cpu = 00:05:36 ; elapsed = 00:05:58 . Memory (MB): peak = 2209.266 ; gain = 1105.055
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:05:40 ; elapsed = 00:05:59 . Memory (MB): peak = 2218.570 ; gain = 1115.684
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:05:39 ; elapsed = 00:06:01 . Memory (MB): peak = 2209.266 ; gain = 1105.055
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:05:40 ; elapsed = 00:05:59 . Memory (MB): peak = 2218.570 ; gain = 1115.684
+Finished Renaming Generated Ports : Time (s): cpu = 00:05:39 ; elapsed = 00:06:01 . Memory (MB): peak = 2209.266 ; gain = 1105.055
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:05:40 ; elapsed = 00:05:59 . Memory (MB): peak = 2218.570 ; gain = 1115.684
+Finished Handling Custom Attributes : Time (s): cpu = 00:05:39 ; elapsed = 00:06:01 . Memory (MB): peak = 2209.266 ; gain = 1105.055
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:05:40 ; elapsed = 00:05:59 . Memory (MB): peak = 2218.570 ; gain = 1115.684
+Finished Renaming Generated Nets : Time (s): cpu = 00:05:39 ; elapsed = 00:06:01 . Memory (MB): peak = 2209.266 ; gain = 1105.055
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -2264,12 +2264,12 @@ Report Cell Usage:
 |3     |BUFG       |     5|
 |4     |CARRY4     |   205|
 |5     |CFGLUT5    |    59|
-|6     |LUT1       |   115|
-|7     |LUT2       |   471|
+|6     |LUT1       |   113|
+|7     |LUT2       |   475|
 |8     |LUT3       |   791|
 |9     |LUT4       |   685|
-|10    |LUT5       |  1191|
-|11    |LUT6       |  7627|
+|10    |LUT5       |  1193|
+|11    |LUT6       |  7633|
 |13    |MMCME2_ADV |     1|
 |14    |MULT_AND   |     1|
 |15    |MUXCY_L    |   135|
@@ -2286,11 +2286,11 @@ Report Cell Usage:
 |30    |SRLC16E    |    10|
 |31    |SRLC32E    |    17|
 |32    |XORCY      |    94|
-|33    |FDCE       |   815|
+|33    |FDCE       |   816|
 |34    |FDC        |     1|
 |35    |FDPE       |    29|
 |36    |FDR        |   101|
-|37    |FDRE       |  3538|
+|37    |FDRE       |  3540|
 |39    |FDS        |     1|
 |40    |FDSE       |    90|
 |41    |IBUF       |    15|
@@ -2298,19 +2298,19 @@ Report Cell Usage:
 |43    |OBUF       |    18|
 +------+-----------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:05:40 ; elapsed = 00:05:59 . Memory (MB): peak = 2218.570 ; gain = 1115.684
+Finished Writing Synthesis Report : Time (s): cpu = 00:05:39 ; elapsed = 00:06:01 . Memory (MB): peak = 2209.266 ; gain = 1105.055
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 40 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:04:39 ; elapsed = 00:05:50 . Memory (MB): peak = 2218.570 ; gain = 1115.684
-Synthesis Optimization Complete : Time (s): cpu = 00:05:41 ; elapsed = 00:05:59 . Memory (MB): peak = 2218.570 ; gain = 1115.684
+Synthesis Optimization Runtime : Time (s): cpu = 00:04:33 ; elapsed = 00:05:54 . Memory (MB): peak = 2209.266 ; gain = 1105.055
+Synthesis Optimization Complete : Time (s): cpu = 00:05:39 ; elapsed = 00:06:02 . Memory (MB): peak = 2209.266 ; gain = 1105.055
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.250 . Memory (MB): peak = 2218.570 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.349 . Memory (MB): peak = 2209.266 ; gain = 0.000
 INFO: [Netlist 29-17] Analyzing 4697 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Chipscope 16-324] Core: VGA_Chroma_Key_i/VGA_OV7670_0/inst/U_VGA_OV7670_TOP/U_ILA_0 UUID: a4709fb8-cd4e-51a9-b091-fbf2e289d5dd 
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 2218.570 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.012 . Memory (MB): peak = 2209.266 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 368 instances were transformed.
   (MUXCY,XORCY) => CARRY4: 38 instances
@@ -2332,9 +2332,9 @@ INFO: [Project 1-111] Unisim Transformation Summary:
 INFO: [Common 17-83] Releasing license: Synthesis
 453 Infos, 58 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:05:50 ; elapsed = 00:06:20 . Memory (MB): peak = 2218.570 ; gain = 1115.684
+synth_design: Time (s): cpu = 00:05:51 ; elapsed = 00:06:15 . Memory (MB): peak = 2209.266 ; gain = 1105.055
 INFO: [Common 17-600] The following parameters have non-default value.
 tcl.collectionResultDisplayLimit
 INFO: [Common 17-1381] The checkpoint 'V:/CH1_VGA_Chroma_Key_Filter_System/CH1_VGA_Chroma_Key_Filter_System.runs/synth_1/VGA_Chroma_Key_wrapper.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_utilization -file VGA_Chroma_Key_wrapper_utilization_synth.rpt -pb VGA_Chroma_Key_wrapper_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Mon Dec 21 13:36:19 2026...
+INFO: [Common 17-206] Exiting Vivado at Wed Dec 23 09:22:07 2026...

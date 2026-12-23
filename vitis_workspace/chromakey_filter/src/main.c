@@ -7,7 +7,6 @@
 
 /* define */
 #define UART_BT_BASE    XPAR_AXI_UARTLITE_MOBILE_BASEADDR  // Bluetooth UART (0x40600000)
-/* Added: PC UART used by ComMaster. */
 #define UART_PC_BASE    XPAR_AXI_UARTLITE_PC_BASEADDR	// 0x40610000U
 #define VGA_BASE        XPAR_VGA_OV7670_0_S00_AXI_BASEADDR  // 0x44A00000
 #define VGA_CONTROL     (*(volatile uint32_t *)(VGA_BASE))
@@ -175,19 +174,19 @@ int main(void)
 			XUartLite_SendByte(UART_PC_BASE, rx_data);
 		switch (rx_data) {
 		/* VGA IP: filter selection in bits [2:0]. */
-		case 'G': set_filter(1); break;   // gray
-		case 'I': set_filter(2); break;   // invert
-		case 'B': set_filter(3); break;   // blur
-		case 'S': set_filter(4); break;
-		case 'E': set_filter(5); break;
-		case 'M': set_filter(6); break;
-		case 'A': set_filter(7); break;
+		case 'G': set_filter(1); break;   	// gray
+		case 'I': set_filter(2); break;   	// invert
+		case 'B': set_filter(3); break;   	// blur
+		case 'S': set_filter(4); break;		// Sharpening
+		case 'E': set_filter(5); break;		// Embossing
+		case 'M': set_filter(6); break;		// Median
+		case 'A': set_filter(7); break;		// Cartoon
 
 
 		/* VGA IP: chroma key mode in bits [4:3]. */
-		case 'W': set_chroma(1); break;
-		case 'X': set_chroma(2); break;
-		case 'Y': set_chroma(3); break;
+		case 'W': set_chroma(1); break;		// White
+		case 'X': set_chroma(2); break;		// Sky
+		case 'Y': set_chroma(3); break;		// Beach
 
 		case 'R': VGA_CONTROL &= ~(FILTER_MASK | CHROMA_MASK); break;  // Disable processing and keep RGB thresholds.
 

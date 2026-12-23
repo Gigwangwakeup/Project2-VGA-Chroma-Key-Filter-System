@@ -1,7 +1,7 @@
 Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-| Date         : Mon Dec 21 13:39:15 2026
+| Date         : Wed Dec 23 09:25:42 2026
 | Host         : DESKTOP-7CFQ9ND running 64-bit major release  (build 9200)
 | Command      : report_clock_utilization -file VGA_Chroma_Key_wrapper_clock_utilization_routed.rpt
 | Design       : VGA_Chroma_Key_wrapper
@@ -54,11 +54,11 @@ Table of Contents
 +-----------+-----------+-----------------+------------+----------------+--------------+-------------------+-------------+-----------------+--------------+--------------------------------------------------------------------------------------------+---------------------------------------------------------------------------+---------------------------------------------------------------------+
 | Global Id | Source Id | Driver Type/Pin | Constraint | Site           | Clock Region | Load Clock Region | Clock Loads | Non-Clock Loads | Clock Period | Clock                                                                                      | Driver Pin                                                                | Net                                                                 |
 +-----------+-----------+-----------------+------------+----------------+--------------+-------------------+-------------+-----------------+--------------+--------------------------------------------------------------------------------------------+---------------------------------------------------------------------------+---------------------------------------------------------------------+
-| g0        | src0      | BUFG/O          | None       | BUFGCTRL_X0Y1  | n/a          |                 4 |        4885 |               0 |       20.000 | clk_out1_VGA_Chroma_Key_clk_wiz_0                                                          | VGA_Chroma_Key_i/clk_wiz/inst/clkout1_buf/O                               | VGA_Chroma_Key_i/clk_wiz/inst/clk_out1                              |
+| g0        | src0      | BUFG/O          | None       | BUFGCTRL_X0Y1  | n/a          |                 4 |        4888 |               0 |       10.000 | clk_out1_VGA_Chroma_Key_clk_wiz_0                                                          | VGA_Chroma_Key_i/clk_wiz/inst/clkout1_buf/O                               | VGA_Chroma_Key_i/clk_wiz/inst/clk_out1                              |
 | g1        | src1      | BUFG/O          | None       | BUFGCTRL_X0Y2  | n/a          |                 2 |         461 |               0 |       33.000 | dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK | dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O      | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i                              |
 | g2        | src2      | BUFG/O          | None       | BUFGCTRL_X0Y3  | n/a          |                 2 |         232 |               0 |       33.333 | VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK                             | VGA_Chroma_Key_i/mdm_1/U0/No_Dbg_Reg_Access.BUFG_DRCK/Using_FPGA.Native/O | VGA_Chroma_Key_i/mdm_1/U0/No_Dbg_Reg_Access.BUFG_DRCK/Dbg_Clk_0     |
 | g3        | src3      | BUFG/O          | None       | BUFGCTRL_X0Y16 | n/a          |                 4 |         127 |               0 |              |                                                                                            | i_cam_clk_IBUF_BUFG_inst/O                                                | i_cam_clk_IBUF_BUFG                                                 |
-| g4        | src4      | BUFG/O          | None       | BUFGCTRL_X0Y4  | n/a          |                 1 |          39 |               1 |       33.333 | VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE                           | VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG_inst/O         | VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG          |
+| g4        | src4      | BUFG/O          | None       | BUFGCTRL_X0Y4  | n/a          |                 2 |          39 |               1 |       33.333 | VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE                           | VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG_inst/O         | VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG          |
 | g5        | src5      | BUFG/O          | None       | BUFGCTRL_X0Y5  | n/a          |                 1 |           1 |               0 |       10.000 | clkfbout_VGA_Chroma_Key_clk_wiz_0                                                          | VGA_Chroma_Key_i/clk_wiz/inst/clkf_buf/O                                  | VGA_Chroma_Key_i/clk_wiz/inst/clkfbout_buf_VGA_Chroma_Key_clk_wiz_0 |
 | g6        | src6      | BUFG/O          | None       | BUFGCTRL_X0Y0  | n/a          |                 1 |           0 |               1 |       40.000 | clk_out2_VGA_Chroma_Key_clk_wiz_0                                                          | VGA_Chroma_Key_i/clk_wiz/inst/clkout2_buf/O                               | VGA_Chroma_Key_i/clk_wiz/inst/clk_out2                              |
 +-----------+-----------+-----------------+------------+----------------+--------------+-------------------+-------------+-----------------+--------------+--------------------------------------------------------------------------------------------+---------------------------------------------------------------------------+---------------------------------------------------------------------+
@@ -72,7 +72,7 @@ Table of Contents
 +-----------+-----------+---------------------+------------+-----------------+--------------+-------------+-----------------+---------------------+--------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------+----------------------------------------------------------------------+
 | Source Id | Global Id | Driver Type/Pin     | Constraint | Site            | Clock Region | Clock Loads | Non-Clock Loads | Source Clock Period | Source Clock                                                                               | Driver Pin                                                                                 | Net                                                                  |
 +-----------+-----------+---------------------+------------+-----------------+--------------+-------------+-----------------+---------------------+--------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------+----------------------------------------------------------------------+
-| src0      | g0        | MMCME2_ADV/CLKOUT0  | None       | MMCME2_ADV_X1Y0 | X1Y0         |           1 |               0 |              20.000 | Multiple                                                                                   | VGA_Chroma_Key_i/clk_wiz/inst/mmcm_adv_inst/CLKOUT0                                        | VGA_Chroma_Key_i/clk_wiz/inst/clk_out1_VGA_Chroma_Key_clk_wiz_0      |
+| src0      | g0        | MMCME2_ADV/CLKOUT0  | None       | MMCME2_ADV_X1Y0 | X1Y0         |           1 |               0 |              10.000 | Multiple                                                                                   | VGA_Chroma_Key_i/clk_wiz/inst/mmcm_adv_inst/CLKOUT0                                        | VGA_Chroma_Key_i/clk_wiz/inst/clk_out1_VGA_Chroma_Key_clk_wiz_0      |
 | src1      | g1        | BSCANE2/TCK         | None       | BSCAN_X0Y0      | X0Y0         |           1 |               0 |              33.000 | dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK | dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/TCK | dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/tck_bs |
 | src2      | g2        | BSCANE2/DRCK        | None       | BSCAN_X0Y1      | X0Y0         |           1 |               0 |              33.333 | VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK                             | VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK                             | VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/DRCK                        |
 | src3      | g3        | IBUF/O              | IOB_X0Y124 | IOB_X0Y124      | X0Y2         |           1 |               0 |                     |                                                                                            | i_cam_clk_IBUF_inst/O                                                                      | i_cam_clk_IBUF                                                       |
@@ -92,10 +92,10 @@ Table of Contents
 +-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+
 | Clock Region Name | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail |
 +-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+
-| X0Y0              |    3 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 |  697 |  1200 |  258 |   400 |    0 |    20 |    9 |    10 |    0 |    20 |
-| X1Y0              |    4 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 2392 |  1500 |  754 |   450 |    0 |    40 |   20 |    20 |    0 |    20 |
-| X0Y1              |    3 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 |  541 |  1200 |  187 |   400 |    0 |    20 |    8 |    10 |    0 |    20 |
-| X1Y1              |    4 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 1633 |  1500 |  518 |   450 |    0 |    40 |   11 |    20 |    0 |    20 |
+| X0Y0              |    3 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 1030 |  1200 |  404 |   400 |    0 |    20 |    9 |    10 |    0 |    20 |
+| X1Y0              |    4 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 2023 |  1500 |  637 |   450 |    0 |    40 |   20 |    20 |    0 |    20 |
+| X0Y1              |    4 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 |  471 |  1200 |  166 |   400 |    0 |    20 |    6 |    10 |    0 |    20 |
+| X1Y1              |    4 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 1742 |  1500 |  607 |   450 |    0 |    40 |   13 |    20 |    0 |    20 |
 | X0Y2              |    1 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 |    0 |  1800 |    0 |   400 |    0 |    20 |    0 |    10 |    0 |    20 |
 | X1Y2              |    0 |    12 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     4 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |   950 |    0 |   300 |    0 |    10 |    0 |     5 |    0 |    20 |
 +-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+
@@ -110,7 +110,7 @@ All Modules
 |    | X0 | X1 |
 +----+----+----+
 | Y2 |  1 |  0 |
-| Y1 |  3 |  4 |
+| Y1 |  4 |  4 |
 | Y0 |  3 |  4 |
 +----+----+----+
 
@@ -118,11 +118,11 @@ All Modules
 6. Device Cell Placement Summary for Global Clock g0
 ----------------------------------------------------
 
-+-----------+-----------------+-------------------+----------+-------------+----------------+-------------+----------+----------------+----------+----------------------------------------+
-| Global Id | Driver Type/Pin | Driver Region (D) | Clock    | Period (ns) | Waveform (ns)  | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                    |
-+-----------+-----------------+-------------------+----------+-------------+----------------+-------------+----------+----------------+----------+----------------------------------------+
-| g0        | BUFG/O          | n/a               | Multiple |      20.000 | {0.000 10.000} |        4738 |        0 |              0 |        0 | VGA_Chroma_Key_i/clk_wiz/inst/clk_out1 |
-+-----------+-----------------+-------------------+----------+-------------+----------------+-------------+----------+----------------+----------+----------------------------------------+
++-----------+-----------------+-------------------+----------+-------------+---------------+-------------+----------+----------------+----------+----------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock    | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                    |
++-----------+-----------------+-------------------+----------+-------------+---------------+-------------+----------+----------------+----------+----------------------------------------+
+| g0        | BUFG/O          | n/a               | Multiple |      10.000 | {0.000 5.000} |        4741 |        0 |              0 |        0 | VGA_Chroma_Key_i/clk_wiz/inst/clk_out1 |
++-----------+-----------------+-------------------+----------+-------------+---------------+-------------+----------+----------------+----------+----------------------------------------+
 * Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
 ** IO Loads column represents load cell count of IO types
 *** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
@@ -133,8 +133,8 @@ All Modules
 |    | X0   | X1    | HORIZONTAL PROG DELAY |
 +----+------+-------+-----------------------+
 | Y2 |    0 |     0 |                     0 |
-| Y1 |  545 |  1508 |                     0 |
-| Y0 |  511 |  2174 |                     0 |
+| Y1 |  422 |  1675 |                     0 |
+| Y0 |  733 |  1911 |                     0 |
 +----+------+-------+-----------------------+
 
 
@@ -157,7 +157,7 @@ All Modules
 +----+------+------+-----------------------+
 | Y2 |    0 |    0 |                     0 |
 | Y1 |    0 |    0 |                     0 |
-| Y0 |  194 |  264 |                     0 |
+| Y0 |  253 |  205 |                     0 |
 +----+------+------+-----------------------+
 
 
@@ -179,7 +179,7 @@ All Modules
 |    | X0  | X1   | HORIZONTAL PROG DELAY |
 +----+-----+------+-----------------------+
 | Y2 |   0 |    0 |                     0 |
-| Y1 |  29 |  203 |                     0 |
+| Y1 |  62 |  170 |                     0 |
 | Y0 |   0 |    0 |                     0 |
 +----+-----+------+-----------------------+
 
@@ -202,8 +202,8 @@ All Modules
 |    | X0  | X1  | HORIZONTAL PROG DELAY |
 +----+-----+-----+-----------------------+
 | Y2 |   0 |   0 |                     0 |
-| Y1 |  12 |   8 |                     0 |
-| Y0 |  29 |  78 |                     0 |
+| Y1 |   6 |   9 |                     0 |
+| Y0 |  88 |  24 |                     0 |
 +----+-----+-----+-----------------------+
 
 
@@ -221,13 +221,13 @@ All Modules
 **** GT Loads column represents load cell count of GT types
 
 
-+----+----+-----+-----------------------+
-|    | X0 | X1  | HORIZONTAL PROG DELAY |
-+----+----+-----+-----------------------+
-| Y2 |  0 |   0 |                     0 |
-| Y1 |  0 |  40 |                     0 |
-| Y0 |  0 |   0 |                     0 |
-+----+----+-----+-----------------------+
++----+-----+-----+-----------------------+
+|    | X0  | X1  | HORIZONTAL PROG DELAY |
++----+-----+-----+-----------------------+
+| Y2 |   0 |   0 |                     0 |
+| Y1 |  28 |  12 |                     0 |
+| Y0 |   0 |   0 |                     0 |
++----+-----+-----+-----------------------+
 
 
 11. Device Cell Placement Summary for Global Clock g5
@@ -282,9 +282,9 @@ All Modules
 +-----------+-------+-----------------+------------+-------------+-----------------+-----+--------+------+-----+----+------+-----+---------+----------------------------------------+
 | Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF  | LUTRAM | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                    |
 +-----------+-------+-----------------+------------+-------------+-----------------+-----+--------+------+-----+----+------+-----+---------+----------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |         511 |               0 | 483 |     18 |    9 |   0 |  0 |    0 |   0 |       0 | VGA_Chroma_Key_i/clk_wiz/inst/clk_out1 |
-| g1        | n/a   | BUFG/O          | None       |         194 |               0 | 194 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i |
-| g3        | n/a   | BUFG/O          | None       |          29 |               0 |  20 |      0 |    9 |   0 |  0 |    0 |   0 |       0 | i_cam_clk_IBUF_BUFG                    |
+| g0        | n/a   | BUFG/O          | None       |         733 |               0 | 698 |     25 |    9 |   0 |  0 |    0 |   0 |       0 | VGA_Chroma_Key_i/clk_wiz/inst/clk_out1 |
+| g1        | n/a   | BUFG/O          | None       |         253 |               0 | 253 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i |
+| g3        | n/a   | BUFG/O          | None       |          88 |               0 |  79 |      0 |    9 |   0 |  0 |    0 |   0 |       0 | i_cam_clk_IBUF_BUFG                    |
 +-----------+-------+-----------------+------------+-------------+-----------------+-----+--------+------+-----+----+------+-----+---------+----------------------------------------+
 * Clock Loads column represents the clock pin loads (pin count)
 ** Non-Clock Loads column represents the non-clock pin loads (pin count)
@@ -297,9 +297,9 @@ All Modules
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+---------------------------------------------------------------------+
 | Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | LUTRAM | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                                 |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+---------------------------------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |        2174 |               0 | 2066 |     88 |   20 |   0 |  0 |    0 |   0 |       0 | VGA_Chroma_Key_i/clk_wiz/inst/clk_out1                              |
-| g1        | n/a   | BUFG/O          | None       |         264 |               0 |  264 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i                              |
-| g3        | n/a   | BUFG/O          | None       |          78 |               0 |   62 |      0 |   16 |   0 |  0 |    0 |   0 |       0 | i_cam_clk_IBUF_BUFG                                                 |
+| g0        | n/a   | BUFG/O          | None       |        1911 |               0 | 1810 |     81 |   20 |   0 |  0 |    0 |   0 |       0 | VGA_Chroma_Key_i/clk_wiz/inst/clk_out1                              |
+| g1        | n/a   | BUFG/O          | None       |         205 |               0 |  205 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i                              |
+| g3        | n/a   | BUFG/O          | None       |          24 |               0 |    8 |      0 |   16 |   0 |  0 |    0 |   0 |       0 | i_cam_clk_IBUF_BUFG                                                 |
 | g5        | n/a   | BUFG/O          | None       |           1 |               0 |    0 |      0 |    0 |   0 |  0 |    1 |   0 |       0 | VGA_Chroma_Key_i/clk_wiz/inst/clkfbout_buf_VGA_Chroma_Key_clk_wiz_0 |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+---------------------------------------------------------------------+
 * Clock Loads column represents the clock pin loads (pin count)
@@ -313,9 +313,10 @@ All Modules
 +-----------+-------+-----------------+------------+-------------+-----------------+-----+--------+------+-----+----+------+-----+---------+-----------------------------------------------------------------+
 | Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF  | LUTRAM | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                             |
 +-----------+-------+-----------------+------------+-------------+-----------------+-----+--------+------+-----+----+------+-----+---------+-----------------------------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |         545 |               0 | 511 |     26 |    8 |   0 |  0 |    0 |   0 |       0 | VGA_Chroma_Key_i/clk_wiz/inst/clk_out1                          |
-| g2        | n/a   | BUFG/O          | None       |          29 |               0 |  26 |      3 |    0 |   0 |  0 |    0 |   0 |       0 | VGA_Chroma_Key_i/mdm_1/U0/No_Dbg_Reg_Access.BUFG_DRCK/Dbg_Clk_0 |
-| g3        | n/a   | BUFG/O          | None       |          12 |               0 |   4 |      0 |    8 |   0 |  0 |    0 |   0 |       0 | i_cam_clk_IBUF_BUFG                                             |
+| g0        | n/a   | BUFG/O          | None       |         422 |               0 | 389 |     27 |    6 |   0 |  0 |    0 |   0 |       0 | VGA_Chroma_Key_i/clk_wiz/inst/clk_out1                          |
+| g2        | n/a   | BUFG/O          | None       |          62 |               0 |  55 |      7 |    0 |   0 |  0 |    0 |   0 |       0 | VGA_Chroma_Key_i/mdm_1/U0/No_Dbg_Reg_Access.BUFG_DRCK/Dbg_Clk_0 |
+| g3        | n/a   | BUFG/O          | None       |           6 |               0 |   0 |      0 |    6 |   0 |  0 |    0 |   0 |       0 | i_cam_clk_IBUF_BUFG                                             |
+| g4        | n/a   | BUFG/O          | None       |          27 |               1 |  27 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG      |
 +-----------+-------+-----------------+------------+-------------+-----------------+-----+--------+------+-----+----+------+-----+---------+-----------------------------------------------------------------+
 * Clock Loads column represents the clock pin loads (pin count)
 ** Non-Clock Loads column represents the non-clock pin loads (pin count)
@@ -328,10 +329,10 @@ All Modules
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+-----------------------------------------------------------------+
 | Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | LUTRAM | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                             |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+-----------------------------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |        1508 |               0 | 1409 |     88 |   11 |   0 |  0 |    0 |   0 |       0 | VGA_Chroma_Key_i/clk_wiz/inst/clk_out1                          |
-| g2        | n/a   | BUFG/O          | None       |         203 |               0 |  184 |     19 |    0 |   0 |  0 |    0 |   0 |       0 | VGA_Chroma_Key_i/mdm_1/U0/No_Dbg_Reg_Access.BUFG_DRCK/Dbg_Clk_0 |
-| g3        | n/a   | BUFG/O          | None       |           8 |               0 |    1 |      0 |    7 |   0 |  0 |    0 |   0 |       0 | i_cam_clk_IBUF_BUFG                                             |
-| g4        | n/a   | BUFG/O          | None       |          39 |               1 |   39 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG      |
+| g0        | n/a   | BUFG/O          | None       |        1675 |               0 | 1575 |     87 |   13 |   0 |  0 |    0 |   0 |       0 | VGA_Chroma_Key_i/clk_wiz/inst/clk_out1                          |
+| g2        | n/a   | BUFG/O          | None       |         170 |               0 |  155 |     15 |    0 |   0 |  0 |    0 |   0 |       0 | VGA_Chroma_Key_i/mdm_1/U0/No_Dbg_Reg_Access.BUFG_DRCK/Dbg_Clk_0 |
+| g3        | n/a   | BUFG/O          | None       |           9 |               0 |    0 |      0 |    9 |   0 |  0 |    0 |   0 |       0 | i_cam_clk_IBUF_BUFG                                             |
+| g4        | n/a   | BUFG/O          | None       |          12 |               0 |   12 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG      |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+-----------------------------------------------------------------+
 * Clock Loads column represents the clock pin loads (pin count)
 ** Non-Clock Loads column represents the non-clock pin loads (pin count)
@@ -386,7 +387,7 @@ resize_pblock [get_pblocks {CLKAG_dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i}] -add 
 #startgroup
 create_pblock {CLKAG_VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG}
 add_cells_to_pblock [get_pblocks  {CLKAG_VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG"}]]]
-resize_pblock [get_pblocks {CLKAG_VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG}] -add {CLOCKREGION_X1Y1:CLOCKREGION_X1Y1}
+resize_pblock [get_pblocks {CLKAG_VGA_Chroma_Key_i/mdm_1/U0/Use_E2.BSCAN_I/Dbg_Update_0_BUFG}] -add {CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1}
 #endgroup
 
 # Clock net "VGA_Chroma_Key_i/mdm_1/U0/No_Dbg_Reg_Access.BUFG_DRCK/Dbg_Clk_0" driven by instance "VGA_Chroma_Key_i/mdm_1/U0/No_Dbg_Reg_Access.BUFG_DRCK/Using_FPGA.Native" located at site "BUFGCTRL_X0Y3"
