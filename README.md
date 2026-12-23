@@ -6,7 +6,7 @@ Basys3 FPGA에서 OV7670 카메라 영상을 실시간으로 처리해 VGA로 �
 > [팀 원본 저장소](https://github.com/Park-Yul/Project2-VGA-Chroma-Key-Filter-System)의 Fork입니다. 실행 방법과 핀 배치는 원본 README에 있습니다.
 
 - 발표 자료: [VGA_Chroma_Key_Filter_System_v1_blog.pptx](VGA_Chroma_Key_Filter_System_v1_blog.pptx)
-- 데모 영상: https://youtu.be/YHLcrjRnqfE
+- 데모 영상: https://youtu.be/2BxC12OzazU
 - 팀 블로그: https://hw-sw-connection.tistory.com/84
 - 홈페이지: https://gigwangwakeup.github.io/
 
