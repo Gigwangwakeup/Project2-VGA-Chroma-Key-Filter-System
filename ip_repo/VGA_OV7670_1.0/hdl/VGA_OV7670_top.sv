@@ -1826,7 +1826,7 @@ module pclk_gen (
             r_counter <= 0;
             o_pclk <= 1'b0;
         end else begin
-            if (r_counter == 2'd1) begin
+            if (r_counter == 2'd3) begin
                 r_counter <= 0;
                 o_pclk    <= 1'b1;
             end else begin

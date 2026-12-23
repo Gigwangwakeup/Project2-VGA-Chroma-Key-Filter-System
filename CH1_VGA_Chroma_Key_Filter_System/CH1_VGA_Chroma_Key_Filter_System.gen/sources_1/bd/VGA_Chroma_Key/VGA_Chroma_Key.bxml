@@ -2,10 +2,10 @@
 <Root MajorVersion="0" MinorVersion="39">
   <CompositeFile CompositeFileTopName="VGA_Chroma_Key" CanBeSetAsTop="true" CanDisplayChildGraph="true">
     <Description>Composite Fileset</Description>
-    <Generation Name="SYNTHESIS" State="GENERATED" Timestamp="1797827316"/>
-    <Generation Name="IMPLEMENTATION" State="GENERATED" Timestamp="1797827316"/>
-    <Generation Name="SIMULATION" State="GENERATED" Timestamp="1797827316"/>
-    <Generation Name="HW_HANDOFF" State="GENERATED" Timestamp="1797827316"/>
+    <Generation Name="SYNTHESIS" State="GENERATED" Timestamp="1797984838"/>
+    <Generation Name="IMPLEMENTATION" State="GENERATED" Timestamp="1797984838"/>
+    <Generation Name="SIMULATION" State="GENERATED" Timestamp="1797984838"/>
+    <Generation Name="HW_HANDOFF" State="GENERATED" Timestamp="1797984838"/>
     <FileCollection Name="SOURCES" Type="SOURCES">
       <File Name="synth\VGA_Chroma_Key.v" Type="Verilog">
         <Properties IsEditable="false" IsVisible="true" Timestamp="0" IsTrackable="false" IsStatusTracked="false"/>
